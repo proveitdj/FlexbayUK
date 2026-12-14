@@ -341,12 +341,12 @@
 
                         <div>
                             <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Work Email Address *</label>
-                            <input type="email" id="login-email" required maxlength="100" value="ops@manchesterfreight.co.uk" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 outline-none text-base font-semibold bg-white">
+                            <input type="email" id="login-email" required maxlength="100" placeholder="you@yourcompany.co.uk" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 outline-none text-base font-semibold bg-white">
                         </div>
 
                         <div>
                             <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Password *</label>
-                            <input type="password" id="login-password" required minlength="8" maxlength="64" autocomplete="current-password" value="FlexBay2026!" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 outline-none text-base bg-white">
+                            <input type="password" id="login-password" required minlength="8" maxlength="64" autocomplete="current-password" placeholder="Enter your password" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 outline-none text-base bg-white">
                         </div>
 
                         <button type="submit" id="login-submit-btn" class="w-full py-4 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-extrabold text-base shadow-lg transition">
@@ -372,7 +372,7 @@
                             BUYER ACCOUNT
                         </span>
                         <span id="ws-business-title" class="text-lg sm:text-xl font-black text-slate-950">
-                            Manchester Northern Freight Ltd
+                            UK Business Account
                         </span>
                     </div>
                     <p class="text-xs text-slate-500 font-medium">
@@ -383,7 +383,7 @@
                 <!-- 3 Primary Workspace Tabs -->
                 <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
                     <button type="button" id="nav-tab-search" onclick="switchWorkspaceTab('search')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition">
-                        1. Buyer Search Engine (<span id="search-count-pill">6</span>)
+                        1. Buyer Search Engine (<span id="search-count-pill">0</span>)
                     </button>
                     <button type="button" id="nav-tab-lender" onclick="switchWorkspaceTab('lender')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-white transition">
                         2. Lender: List Your Space
@@ -470,6 +470,11 @@
                         </select>
 
                         <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-blue-400 cursor-pointer text-xs font-extrabold text-slate-800">
+                            <input type="checkbox" id="flt-hgv-artic" onchange="renderSearchResults()" class="w-4 h-4 accent-blue-600">
+                            <span>44t Class 1 Artic Access</span>
+                        </label>
+
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-blue-400 cursor-pointer text-xs font-extrabold text-slate-800">
                             <input type="checkbox" id="flt-loading-bay" onchange="renderSearchResults()" class="w-4 h-4 accent-blue-600">
                             <span>Has Loading Bay(s)</span>
                         </label>
@@ -515,7 +520,7 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                 <div>
                                     <label class="block text-xs font-extrabold text-slate-800 mb-1">Lender Business Name *</label>
-                                    <input type="text" id="lnd-business" required maxlength="100" value="Avonmouth Cold & Ambient Logistics Ltd" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
+                                    <input type="text" id="lnd-business" required maxlength="100" placeholder="e.g. Midlands Logistics Ltd" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-extrabold text-slate-800 mb-1">Motorway Corridor *</label>
@@ -533,33 +538,33 @@
                                 </div>
                                 <div>
                                     <label class="block text-xs font-extrabold text-slate-800 mb-1">Site Name, City &amp; Postcode *</label>
-                                    <input type="text" id="lnd-site" required maxlength="100" placeholder="e.g. Bristol Avonmouth Unit 4 (BS11 8AQ)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
+                                    <input type="text" id="lnd-site" required maxlength="100" placeholder="e.g. Unit 4 Industrial Estate (BS11 8AQ)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-extrabold text-slate-800 mb-1">Contact Email (Masked Until Booking) *</label>
-                                    <input type="email" id="lnd-email" required maxlength="100" value="depot@avonmouthlogistics.co.uk" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
+                                    <input type="email" id="lnd-email" required maxlength="100" placeholder="depot@yourcompany.co.uk" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                            <div class="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-extrabold text-blue-800 mb-1">Available From Date *</label>
-                                    <input type="date" id="lnd-avail-from" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 font-mono text-sm font-bold bg-white">
+                                    <label class="block text-xs font-extrabold text-emerald-900 mb-1">Contract Term Offered *</label>
+                                    <select id="lnd-contract-term" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-400 text-sm font-extrabold bg-white text-slate-950">
+                                        <option value="All Terms (Daily, 1-Month Rolling &amp; 3-Month Upfront)">All Terms (Daily, 1-Month Rolling &amp; 3-Month Upfront)</option>
+                                        <option value="1 Month Rolling">1 Month Rolling</option>
+                                        <option value="3-Month Upfront">3-Month Upfront</option>
+                                        <option value="Flexible Daily / Weekly">Flexible Daily / Weekly</option>
+                                    </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-extrabold text-blue-800 mb-1">Available To Date *</label>
-                                    <input type="date" id="lnd-avail-to" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 font-mono text-sm font-bold bg-white">
+                                    <label class="block text-xs font-extrabold text-slate-800 mb-1">HGV Yard Access &amp; Site Security *</label>
+                                    <select id="lnd-hgv-access" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white text-slate-950">
+                                        <option value="44t Class 1 Artic Turning Circle • 24/7 CCTV Gatehouse">44t Class 1 Artic Turning Circle • 24/7 CCTV Gatehouse</option>
+                                        <option value="44t Class 1 Artic Access • Mon–Sat 06:00–22:00">44t Class 1 Artic Access • Mon–Sat 06:00–22:00</option>
+                                        <option value="18t Rigid / Luton Van Access Only • Fenced CCTV Yard">18t Rigid / Luton Van Access Only • Fenced CCTV Yard</option>
+                                    </select>
                                 </div>
-                            </div>
-
-                            <div class="pt-1">
-                                <label class="block text-xs font-extrabold text-emerald-900 mb-1">Contract Term Offered *</label>
-                                <select id="lnd-contract-term" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-400 text-sm font-extrabold bg-white text-slate-950">
-                                    <option value="All Terms (Daily, 1-Month Rolling &amp; 3-Month Upfront)">All Terms (Daily, 1-Month Rolling &amp; 3-Month Upfront)</option>
-                                    <option value="1 Month Rolling">1 Month Rolling</option>
-                                    <option value="3-Month Upfront">3-Month Upfront</option>
-                                    <option value="Flexible Daily / Weekly">Flexible Daily / Weekly</option>
-                                </select>
                             </div>
                         </div>
 
@@ -650,7 +655,7 @@
 
                         <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer text-xs text-slate-700">
                             <input type="checkbox" required checked class="mt-0.5 w-4 h-4 accent-emerald-600">
-                            <span>I warrant £2M+ Warehouseman's &amp; Public Liability cover, accept the <strong>83% Lender / 17% FlexBay UK</strong> split, agree to the <strong>12-Month Non-Circumvention Clause</strong>, and follow the 4-angle shutter photo check-in protocol.</span>
+                            <span>I warrant £2M+ Warehouseman's &amp; Public Liability cover, accept the <strong>83% Lender / 17% FlexBay UK</strong> split, agree to the <strong>12-Month Non-Circumvention Clause</strong> &amp; <strong>LTA 1954 License Exclusion</strong>, and follow the 4-angle shutter photo check-in protocol.</span>
                         </label>
 
                         <button type="submit" id="btn-publish-lender-space" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-lg transition">
@@ -661,7 +666,7 @@
 
                 <!-- Lender's Active Listings Table -->
                 <div class="bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-7 shadow-sm space-y-4">
-                    <h3 class="text-xl font-black text-slate-950">All Live Spaces Listed on FlexBay UK</h3>
+                    <h3 class="text-xl font-black text-slate-950">Your Published Live Spaces</h3>
                     <div id="lender-managed-list" class="divide-y divide-slate-200"></div>
                 </div>
             </section>
@@ -673,11 +678,14 @@
                 <!-- Live Shared Deals Bar (Cross-Device Supabase Sync) -->
                 <div class="bg-slate-900 text-white rounded-3xl border-2 border-slate-800 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div class="space-y-0.5">
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2 py-0.5 rounded bg-blue-600 font-mono text-[10px] font-extrabold uppercase">SHARED DEAL SYNC</span>
                             <span class="font-mono text-xs font-extrabold text-amber-400" id="active-deal-id-display">DEAL-8492</span>
+                            <button type="button" onclick="copyShareableDealLink()" class="px-2.5 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-mono font-bold text-emerald-300 transition">
+                                Copy Shareable Deal Link
+                            </button>
                         </div>
-                        <p class="text-xs text-slate-300">Share this Deal ID with the other party so both Buyer and Lender can sign off from separate devices.</p>
+                        <p class="text-xs text-slate-300">Copy the link or Deal ID to send to the other party so both Buyer and Lender can sign off from separate devices.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <input type="text" id="join-deal-id-input" maxlength="20" placeholder="Enter Deal ID (e.g. DEAL-8492)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-white w-44">
@@ -691,16 +699,16 @@
                 <div id="selected-listing-banner" class="bg-white rounded-3xl border-2 border-blue-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span id="sel-lst-corridor" class="px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-mono text-xs font-extrabold">M5</span>
-                            <span id="sel-lst-dates" class="px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 font-mono text-xs font-extrabold">Available: 2026-12-14 to 2027-06-30</span>
+                            <span id="sel-lst-corridor" class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white font-mono text-xs font-extrabold">SELECT SPACE</span>
+                            <span id="sel-lst-dates" class="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-slate-800 font-mono text-xs font-extrabold">Choose a live listing from Buyer Search Engine</span>
                         </div>
-                        <h2 id="sel-lst-title" class="text-xl sm:text-2xl font-black text-slate-950">Bristol Avonmouth Hub (BS11 9HS) — Door 04</h2>
+                        <h2 id="sel-lst-title" class="text-xl sm:text-2xl font-black text-slate-950">No Live Space Selected Yet</h2>
                         <div id="sel-lst-specs" class="text-xs font-mono font-bold text-slate-600">
-                            2 Bays • 2 Loading Bays (Dock Levellers) • 2x Counterbalance (2.5T) + Driver • Racks (120 plts) &amp; Ground (80 plts)
+                            Select a published warehouse, bay, or pallet space in Tab 1 to load live rates and availability.
                         </div>
                     </div>
                     <button type="button" onclick="switchWorkspaceTab('search')" class="px-4 py-2.5 rounded-xl border-2 border-slate-300 hover:border-blue-600 text-xs font-extrabold text-slate-800 transition shrink-0">
-                        &larr; Change Space in Search Engine
+                        &larr; Browse Live Spaces in Search Engine
                     </button>
                 </div>
 
@@ -888,19 +896,19 @@
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Inbound Lorry Reg</label>
-                                <input type="text" id="deal-in-reg" maxlength="16" value="MX72 KLP" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-mono text-xs font-extrabold uppercase">
+                                <input type="text" id="deal-in-reg" maxlength="16" placeholder="e.g. AB12 CDE" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-mono text-xs font-extrabold uppercase">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Outbound Lorry Reg</label>
-                                <input type="text" id="deal-out-reg" maxlength="16" value="WX24 BRV" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-mono text-xs font-extrabold uppercase">
+                                <input type="text" id="deal-out-reg" maxlength="16" placeholder="e.g. XY34 ZAB" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-mono text-xs font-extrabold uppercase">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">PO Number</label>
-                                <input type="text" id="deal-po" maxlength="28" value="PO-88412" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-mono text-xs font-bold">
+                                <input type="text" id="deal-po" maxlength="28" placeholder="e.g. PO-1001" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-mono text-xs font-bold">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">ASN / Seal #</label>
-                                <input type="text" id="deal-asn" maxlength="28" value="ASN-99201" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-mono text-xs font-bold">
+                                <input type="text" id="deal-asn" maxlength="28" placeholder="e.g. ASN-1001" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 font-mono text-xs font-bold">
                             </div>
                         </div>
                     </div>
@@ -931,7 +939,10 @@
                             </div>
 
                             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
-                                <div class="text-xs font-mono uppercase text-slate-400">Total Payable</div>
+                                <div>
+                                    <div class="text-xs font-mono uppercase text-slate-400">Total Payable</div>
+                                    <div class="text-[10px] font-mono text-slate-400 mt-0.5">Shown ex-VAT (20% UK VAT applies if Lender is VAT-reg)</div>
+                                </div>
                                 <div id="deal-grand-total" class="text-3xl font-black font-mono text-white">£643.50</div>
                             </div>
                         </div>
@@ -965,12 +976,20 @@
                                 </div>
                             </div>
 
-                            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs text-slate-700">
-                                <input type="checkbox" id="deal-terms-checkbox" checked onchange="updateAgreementUi()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>
-                                    Both parties accept the <button type="button" onclick="openLegalModal()" class="underline font-extrabold text-slate-950">FlexBay UK Terms, 12-Month Non-Circumvention &amp; Pallet Damage Shield</button>.
-                                </span>
-                            </label>
+                            <div class="space-y-2">
+                                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs text-slate-700">
+                                    <input type="checkbox" id="deal-terms-checkbox" checked onchange="updateAgreementUi()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                    <span>
+                                        Both parties accept the <button type="button" onclick="openLegalModal()" class="underline font-extrabold text-slate-950">FlexBay UK Terms, LTA 1954 License Exclusion, 12-Month Non-Circumvention &amp; Pallet Damage Shield</button>.
+                                    </span>
+                                </label>
+                                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer text-xs text-slate-800">
+                                    <input type="checkbox" id="deal-prohibited-goods-checkbox" checked onchange="updateAgreementUi()" class="mt-0.5 w-4 h-4 accent-amber-600 shrink-0">
+                                    <span>
+                                        <strong>Prohibited Goods Declaration:</strong> Buyer warrants goods are dry, non-ADR ambient freight (no hazardous chemicals, lithium batteries, perishables, excise-unpaid goods, or undeclared items &gt;£10,000/pallet).
+                                    </span>
+                                </label>
+                            </div>
 
                             <button type="button" id="btn-pay-stripe" onclick="executeAgreedPayment()" disabled class="w-full py-4 px-5 rounded-2xl bg-slate-300 text-slate-500 font-extrabold text-sm cursor-not-allowed transition">
                                 &#128274; Locked — Requires Both Buyer &amp; Lender Agreement
@@ -983,7 +1002,7 @@
                 <div class="bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-sm space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="text-lg font-black text-slate-950">Cleared Deals &amp; Printable Gate Passes</h3>
-                        <span id="completed-deals-count" class="px-3 py-1 rounded-full bg-slate-100 font-mono text-xs font-extrabold text-slate-700">1 Cleared Pass</span>
+                        <span id="completed-deals-count" class="px-3 py-1 rounded-full bg-slate-100 font-mono text-xs font-extrabold text-slate-700">0 Cleared Passes</span>
                     </div>
                     <div id="completed-deals-list" class="divide-y divide-slate-200"></div>
                 </div>
@@ -997,10 +1016,10 @@
     <footer class="bg-white border-t-2 border-slate-200 text-slate-600 text-xs mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div id="uk-footer-legal-line" class="font-medium">
-                <strong>FlexBay UK Ltd</strong> • Harbourside Commercial Park, Bristol, BS1 5DB • 83% Lender / 17% Platform Fee
+                <strong>FlexBay UK Ltd</strong> • Harbourside Commercial Park, Bristol, BS1 5DB • 83% Lender / 17% Platform Fee • UK GDPR &amp; HMRC Compliant
             </div>
             <button type="button" onclick="openLegalModal()" class="text-blue-600 font-bold hover:underline">
-                UK Terms, 12-Month Non-Circumvention &amp; Pallet Damage Shield
+                UK Terms, LTA 1954 License, Non-Circumvention &amp; Privacy Notice
             </button>
         </div>
     </footer>
@@ -1090,6 +1109,18 @@
                     <div id="gp-custom-refs-grid" class="px-4 pb-4 grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs"></div>
                 </div>
 
+                <!-- 4-Angle Arrival Shutter Photo Check-In Protocol -->
+                <div class="rounded-2xl border border-slate-300 bg-slate-50 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-900">4-Angle Shutter Photo Check-In Evidence</div>
+                            <div class="text-[11px] text-slate-600">Warehouse operative captures 4 arrival angles at the roller shutter to verify pallet wrap &amp; condition.</div>
+                        </div>
+                        <span id="gp-photo-count-badge" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 font-mono text-[11px] font-extrabold">0 / 4 Angles Logged</span>
+                    </div>
+                    <div id="gp-photo-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                </div>
+
                 <!-- Dual Digital Signature Pads -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="p-4 rounded-2xl border border-slate-300 bg-white space-y-2.5">
@@ -1146,16 +1177,19 @@
          MODAL 2: UK TERMS, 12-MONTH NON-CIRCUMVENTION & PALLET DAMAGE SHIELD
     ====================================================================== -->
     <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-2 border-slate-200 space-y-4 relative my-8">
-            <button type="button" onclick="closeModal('legal-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
-            <div class="text-xs font-mono uppercase text-blue-600 font-extrabold">FlexBay UK Legal &amp; Damage Governance</div>
-            <h2 class="text-2xl font-black text-slate-950">Terms, Non-Circumvention &amp; Pallet Damage Shield</h2>
-            <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
-                <p><strong>1. Two-Sided Agreement:</strong> Both Buyer and Lender must confirm the selected spaces, equipment, dates, and per-lift / per-day / per-month prices before Stripe Connect checkout.</p>
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-2 border-slate-200 space-y-4 relative my-8 max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('legal-modal')" class="sticky top-0 float-right w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
+            <div class="text-xs font-mono uppercase text-blue-600 font-extrabold">FlexBay UK Commercial Governance, Terms &amp; Privacy</div>
+            <h2 class="text-2xl font-black text-slate-950">UK Terms, License to Occupy, Non-Circumvention &amp; Privacy</h2>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p><strong>1. Two-Sided Agreement &amp; UK VAT:</strong> Both Buyer and Lender must confirm the selected spaces, equipment, dates, and per-lift / per-day / per-month prices before Stripe Connect checkout. All rates are quoted exclusive of 20% UK VAT (applicable where the Lender is VAT-registered).</p>
                 <p><strong>2. Stripe Connect 83% / 17% Split:</strong> FlexBay UK retains a 17% platform facilitation fee and disburses 83% directly to the Lender.</p>
                 <p><strong>3. Non-Bailee Status &amp; 4-Angle Photo Protocol:</strong> FlexBay UK is an introduction and payment venue only and never takes physical custody of goods. Lenders capture 4-angle shutter photos upon lorry arrival and record any damage on the Gate Pass ePOD within 48 hours.</p>
-                <p><strong>4. Mandatory Insurance &amp; License to Occupy:</strong> Lenders maintain £2M+ Warehouseman's &amp; Public Liability cover; Buyers maintain Goods-in-Storage cover. Bay licenses exclude Landlord &amp; Tenant Act 1954 security of tenure.</p>
+                <p><strong>4. License to Occupy &amp; Landlord &amp; Tenant Act 1954 Exclusion:</strong> Every bay or warehouse booking operates strictly as a personal, non-assignable commercial License to Occupy without exclusive possession. Both parties expressly agree that Sections 24–28 of the Landlord and Tenant Act 1954 (security of tenure) are excluded. Lenders maintain £2M+ Warehouseman's &amp; Public Liability cover; Buyers maintain Goods-in-Storage cover.</p>
                 <p class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-slate-900"><strong>5. 12-Month Non-Circumvention &amp; 17% Commission Protection:</strong> For twelve (12) months following any introduction or booking initiated through FlexBay UK, neither Buyer nor Lender may bypass the platform to arrange direct off-platform storage, bay hire, or cross-docking with each other. Any off-platform transaction entered into within that 12-month window remains subject to FlexBay UK's standard <strong>17% liquidated facilitation commission (minimum £750)</strong> payable immediately upon invoice under English law.</p>
+                <p><strong>6. Prohibited &amp; Hazardous Goods Indemnity:</strong> Unless expressly agreed in writing by the Lender prior to arrival, Buyers warrant that consignments contain no ADR hazardous materials, lithium batteries, flammable/toxic substances, chilled/frozen perishables, livestock, excise-unpaid/bonded alcohol or tobacco, or undeclared single pallets exceeding £10,000 replacement value. Buyer fully indemnifies Lender and FlexBay UK against any loss, fine, or insurance invalidation arising from breach.</p>
+                <p><strong>7. Overstay Holdover &amp; Warehouseman's Lien:</strong> Stock remaining on-site past the agreed collection date incurs automatic holdover charges at <strong>150% of the daily spot rate</strong>. Under RHA/UKWA lien principles, Lender holds a general lien over uncollected stock and may, after 28 days' written notice, sell or dispose of abandoned goods to recover unpaid charges.</p>
+                <p><strong>8. UK GDPR Privacy &amp; HMRC Record Retention:</strong> FlexBay UK Ltd processes business contact details, vehicle registrations, and ePOD signatures under UK GDPR (Contractual Necessity &amp; Legal Obligation) and retains transaction/VAT records for 6 years in accordance with HMRC statutory rules.</p>
             </div>
         </div>
     </div>
@@ -1270,7 +1304,7 @@
                     }
                     const rows = await res.json();
                     this.setStatus(true, 'Cloud Sync: Live');
-                    if (Array.isArray(rows) && rows.length > 0) {
+                    if (Array.isArray(rows)) {
                         const cloudItems = rows.map(r => ({
                             id: r.id,
                             corridor: r.corridor || 'M5',
@@ -1280,6 +1314,7 @@
                             availFrom: r.avail_from || getOffsetDate(0),
                             availTo: r.avail_to || getOffsetDate(180),
                             contractTerm: r.contract_term || 'All Terms (Daily, 1-Month Rolling & 3-Month Upfront)',
+                            hgvAccess: r.hgv_access || '44t Class 1 Artic Turning Circle • 24/7 CCTV Gatehouse',
                             baysCount: r.bays_count || '2',
                             sqft: Number(r.sqft || 5000),
                             loadingBays: r.loading_bays || '2 Loading Bays (Dock Levellers)',
@@ -1293,11 +1328,28 @@
                             bayDayRate: Number(r.bay_day_rate || 85),
                             bayMonthRate: Number(r.bay_month_rate || 1850)
                         }));
-                        const existingIds = new Set(cloudItems.map(x => x.id));
-                        STATE.listings = [...cloudItems, ...DEFAULT_LISTINGS.filter(d => !existingIds.has(d.id))];
+                        STATE.listings = cloudItems;
                         saveListingsToStorage(STATE.listings);
                         renderSearchResults();
                         renderLenderManagedList();
+                        if (STATE.selectedListingId) {
+                            selectListingForDeal(STATE.selectedListingId, false);
+                        }
+                    }
+
+                    // Also hydrate persisted Gate Passes from flexbay_epods
+                    const epodRes = await fetch(
+                        `${FLEXBAY_CONFIG.supabaseUrl}/rest/v1/flexbay_epods?select=*&order=created_at.desc&limit=25`,
+                        { headers: this.headers() }
+                    );
+                    if (epodRes.ok) {
+                        const epodRows = await epodRes.json();
+                        if (Array.isArray(epodRows) && epodRows.length) {
+                            STATE.completedDeals = epodRows
+                                .filter(r => r.epod_payload)
+                                .map(r => r.epod_payload);
+                            renderCompletedDeals();
+                        }
                     }
                 } catch {
                     this.setStatus(false, 'Local Mode (Offline)');
@@ -1343,9 +1395,9 @@
                         headers: this.headers({ 'Prefer': 'resolution=merge-duplicates' }),
                         body: JSON.stringify({
                             id: dealId,
-                            listing_id: dealObj.listing.id,
-                            buyer_name: (STATE.user && STATE.user.role === 'buyer') ? STATE.user.businessName : 'Manchester Northern Freight Ltd',
-                            lender_name: dealObj.listing.businessName,
+                            listing_id: dealObj.listing ? dealObj.listing.id : '',
+                            buyer_name: (STATE.user && STATE.user.role === 'buyer') ? STATE.user.businessName : 'UK Buyer',
+                            lender_name: dealObj.listing ? dealObj.listing.businessName : 'UK Lender',
                             gross_total: dealObj.subtotal,
                             lender_net: dealObj.lenderNet,
                             platform_fee: dealObj.fee,
@@ -1400,7 +1452,7 @@
             }
         };
 
-        const STORAGE_KEY = 'flexbay_uk_listings_v4';
+        const STORAGE_KEY = 'flexbay_uk_listings_live_v1';
 
         function getOffsetDate(days) {
             const d = new Date();
@@ -1415,150 +1467,15 @@
             return Math.max(1, Math.round((e - s) / (1000 * 60 * 60 * 24)));
         }
 
-        const DEFAULT_LISTINGS = [
-            {
-                id: 'LST-101',
-                corridor: 'M5',
-                siteName: 'Bristol Avonmouth Hub (BS11 9HS) — Door 04',
-                businessName: 'Avonmouth Cold & Ambient Logistics Ltd',
-                email: 'depot@avonmouthlogistics.co.uk',
-                availFrom: getOffsetDate(0),
-                availTo: getOffsetDate(180),
-                contractTerm: 'All Terms (Daily, 1-Month Rolling & 3-Month Upfront)',
-                baysCount: '2',
-                sqft: 5000,
-                loadingBays: '2 Loading Bays (Dock Levellers)',
-                forklift: '2x Counterbalance (2.5T) + Driver',
-                storageMode: 'BOTH',
-                rackedPallets: 120,
-                groundPallets: 80,
-                liftRate: 8.00,
-                palletDayRate: 1.25,
-                groundDayRate: 0.95,
-                bayDayRate: 85.00,
-                bayMonthRate: 1850.00
-            },
-            {
-                id: 'LST-102',
-                corridor: 'M6',
-                siteName: 'Manchester / Warrington Standalone Warehouse (WA5 3XA) — Door 02',
-                businessName: 'NorthWest Transshipment Ltd',
-                email: 'ops@nwtransshipment.co.uk',
-                availFrom: getOffsetDate(0),
-                availTo: getOffsetDate(240),
-                contractTerm: '1 Month Rolling',
-                baysCount: 'FULL',
-                sqft: 18000,
-                loadingBays: '3+ Loading Bays (HGV Yard)',
-                forklift: '1x Counterbalance + 1x Reach Truck + Driver',
-                storageMode: 'RACKS',
-                rackedPallets: 650,
-                groundPallets: 0,
-                liftRate: 8.00,
-                palletDayRate: 1.20,
-                groundDayRate: 0.90,
-                bayDayRate: 180.00,
-                bayMonthRate: 4500.00
-            },
-            {
-                id: 'LST-103',
-                corridor: 'M1',
-                siteName: 'Northampton DIRFT Hub (NN6 7GX) — Door 07',
-                businessName: 'Midlands Central Cross-Dock Ltd',
-                email: 'bookings@midlandscrossdock.co.uk',
-                availFrom: getOffsetDate(0),
-                availTo: getOffsetDate(150),
-                contractTerm: '3-Month Upfront',
-                baysCount: '2',
-                sqft: 5400,
-                loadingBays: '2 Loading Bays (Dock Levellers)',
-                forklift: '2x Counterbalance (2.5T) + Driver',
-                storageMode: 'BOTH',
-                rackedPallets: 180,
-                groundPallets: 60,
-                liftRate: 8.00,
-                palletDayRate: 1.30,
-                groundDayRate: 0.95,
-                bayDayRate: 90.00,
-                bayMonthRate: 1950.00
-            },
-            {
-                id: 'LST-104',
-                corridor: 'M4',
-                siteName: 'Swindon / Reading Freight Park (SN3 4TJ) — Door 01',
-                businessName: 'Thames Valley Storage & Haulage Ltd',
-                email: 'yard@thamesvalleystorage.co.uk',
-                availFrom: getOffsetDate(0),
-                availTo: getOffsetDate(120),
-                contractTerm: 'Flexible Daily / Weekly',
-                baysCount: '1',
-                sqft: 2400,
-                loadingBays: '1 Loading Bay (Roller Shutter)',
-                forklift: '1x Electric Forklift On-Site',
-                storageMode: 'GROUND',
-                rackedPallets: 0,
-                groundPallets: 110,
-                liftRate: 8.00,
-                palletDayRate: 1.15,
-                groundDayRate: 0.85,
-                bayDayRate: 75.00,
-                bayMonthRate: 1650.00
-            },
-            {
-                id: 'LST-105',
-                corridor: 'M2 / M20',
-                siteName: 'Dartford & Ashford Channel Hub (DA1 5PP) — Door 03',
-                businessName: 'Kent Portside Logistics Ltd',
-                email: 'ops@kentportside.co.uk',
-                availFrom: getOffsetDate(0),
-                availTo: getOffsetDate(200),
-                contractTerm: '3-Month Upfront',
-                baysCount: '3',
-                sqft: 7500,
-                loadingBays: '3+ Loading Bays (HGV Yard)',
-                forklift: '2x Counterbalance (2.5T) + Driver',
-                storageMode: 'RACKS',
-                rackedPallets: 320,
-                groundPallets: 0,
-                liftRate: 8.00,
-                palletDayRate: 1.35,
-                groundDayRate: 1.00,
-                bayDayRate: 95.00,
-                bayMonthRate: 2100.00
-            },
-            {
-                id: 'LST-106',
-                corridor: 'M8 / M74',
-                siteName: 'Glasgow Eurocentral Logistics Park (ML1 4UF) — Door 05',
-                businessName: 'Clyde Valley Warehousing Ltd',
-                email: 'dispatch@clydevalleywarehouse.co.uk',
-                availFrom: getOffsetDate(0),
-                availTo: getOffsetDate(180),
-                contractTerm: '1 Month Rolling',
-                baysCount: '2',
-                sqft: 4800,
-                loadingBays: '2 Loading Bays (Dock Levellers)',
-                forklift: '1x Counterbalance + 1x Reach Truck',
-                storageMode: 'BOTH',
-                rackedPallets: 140,
-                groundPallets: 90,
-                liftRate: 8.00,
-                palletDayRate: 1.20,
-                groundDayRate: 0.90,
-                bayDayRate: 80.00,
-                bayMonthRate: 1750.00
-            }
-        ];
-
         function loadListingsFromStorage() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                    if (Array.isArray(parsed)) return parsed;
                 }
             } catch {}
-            return [...DEFAULT_LISTINGS];
+            return [];
         }
 
         function saveListingsToStorage(list) {
@@ -1570,9 +1487,9 @@
         const STATE = {
             user: null,
             activeTab: 'search',
-            activeDealId: 'DEAL-8492',
+            activeDealId: 'DEAL-' + Math.floor(1000 + Math.random() * 9000),
             listings: loadListingsFromStorage(),
-            selectedListingId: 'LST-101',
+            selectedListingId: null,
             selectedServices: {
                 warehouse: false,
                 bay: false,
@@ -1615,12 +1532,10 @@
             if (role === 'buyer') {
                 bBtn.className = 'py-3 rounded-xl text-sm font-extrabold bg-white text-blue-700 shadow-sm border border-slate-200 transition';
                 lBtn.className = 'py-3 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 transition';
-                document.getElementById('login-email').value = 'ops@manchesterfreight.co.uk';
                 subBtn.textContent = 'Enter Workspace as Buyer →';
             } else {
                 lBtn.className = 'py-3 rounded-xl text-sm font-extrabold bg-white text-emerald-700 shadow-sm border border-slate-200 transition';
                 bBtn.className = 'py-3 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-950 transition';
-                document.getElementById('login-email').value = 'depot@avonmouthlogistics.co.uk';
                 subBtn.textContent = 'Enter Workspace as Lender →';
             }
         }
@@ -1641,10 +1556,12 @@
         }
 
         function quickDemoLogin(role) {
+            const existingEmail = SECURITY.cleanText(document.getElementById('login-email').value, 100);
+            const existingBiz = SECURITY.cleanText(document.getElementById('reg-business').value, 100);
             enterWorkspace({
                 role,
-                businessName: role === 'buyer' ? 'Manchester Northern Freight Ltd' : 'Avonmouth Cold & Ambient Logistics Ltd',
-                email: role === 'buyer' ? 'ops@manchesterfreight.co.uk' : 'depot@avonmouthlogistics.co.uk'
+                businessName: existingBiz || (role === 'buyer' ? 'UK Buyer Account' : 'UK Warehouse Lender'),
+                email: existingEmail || ''
             });
         }
 
@@ -1655,9 +1572,8 @@
 
             const email = SECURITY.cleanText(document.getElementById('login-email').value, 100);
             const customBiz = SECURITY.cleanText(document.getElementById('reg-business').value, 100);
-            const biz = customBiz || (loginFormRole === 'buyer'
-                ? 'Manchester Northern Freight Ltd'
-                : 'Avonmouth Cold & Ambient Logistics Ltd');
+            const emailPrefix = email.includes('@') ? email.split('@')[0].replace(/[._-]+/g, ' ').toUpperCase() : '';
+            const biz = customBiz || (emailPrefix ? `${emailPrefix} (${loginFormRole === 'buyer' ? 'Buyer' : 'Lender'})` : (loginFormRole === 'buyer' ? 'UK Buyer Account' : 'UK Warehouse Lender'));
 
             enterWorkspace({ role: loginFormRole, businessName: biz, email });
         }
@@ -1686,7 +1602,13 @@
             updateTopHeader();
             renderSearchResults();
             renderLenderManagedList();
-            selectListingForDeal(STATE.selectedListingId, false);
+            if (STATE.selectedListingId) {
+                selectListingForDeal(STATE.selectedListingId, false);
+            } else if (STATE.listings.length > 0) {
+                selectListingForDeal(STATE.listings[0].id, false);
+            } else {
+                onDealParamChange();
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1751,6 +1673,7 @@
             document.getElementById('flt-to-date').value = '';
             document.getElementById('flt-contract-term').value = 'ANY';
             document.getElementById('flt-bays-min').value = '0';
+            document.getElementById('flt-hgv-artic').checked = false;
             document.getElementById('flt-loading-bay').checked = false;
             document.getElementById('flt-forklift').checked = false;
             document.getElementById('flt-handling').checked = false;
@@ -1771,6 +1694,7 @@
             const toDate = document.getElementById('flt-to-date').value;
             const contractTermFlt = document.getElementById('flt-contract-term').value;
             const baysMin = document.getElementById('flt-bays-min').value;
+            const reqHgvArtic = document.getElementById('flt-hgv-artic').checked;
             const reqLoadingBay = document.getElementById('flt-loading-bay').checked;
             const reqForklift = document.getElementById('flt-forklift').checked;
             const reqHandling = document.getElementById('flt-handling').checked;
@@ -1779,7 +1703,7 @@
                 if (corridor !== 'ALL' && item.corridor !== corridor) return false;
 
                 if (kw) {
-                    const hay = `${item.siteName} ${item.businessName} ${item.corridor} ${item.forklift} ${item.loadingBays} ${item.contractTerm || ''}`.toLowerCase();
+                    const hay = `${item.siteName} ${item.businessName} ${item.corridor} ${item.forklift} ${item.loadingBays} ${item.contractTerm || ''} ${item.hgvAccess || ''}`.toLowerCase();
                     if (!hay.includes(kw)) return false;
                 }
 
@@ -1801,6 +1725,7 @@
                 if (baysMin === '1' && item.baysCount !== 'FULL' && parseInt(item.baysCount, 10) < 1) return false;
                 if (baysMin === '2' && item.baysCount !== 'FULL' && parseInt(item.baysCount, 10) < 2) return false;
 
+                if (reqHgvArtic && (item.hgvAccess || '').toLowerCase().includes('18t rigid')) return false;
                 if (reqLoadingBay && item.loadingBays.toLowerCase().includes('ground level shutter only')) return false;
                 if (reqForklift && item.forklift.toLowerCase().startsWith('no forklift')) return false;
                 if (reqHandling && item.forklift.toLowerCase().startsWith('no forklift')) return false;
@@ -1811,10 +1736,28 @@
             document.getElementById('search-count-pill').textContent = filtered.length;
             const grid = document.getElementById('search-results-grid');
 
+            if (!STATE.listings.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl border-2 border-slate-200 p-10 sm:p-12 text-center space-y-4">
+                        <div class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 font-mono text-xs font-extrabold uppercase">Live Exchange Directory</div>
+                        <div class="text-xl sm:text-2xl font-black text-slate-950">No Live Warehouse Spaces Listed Yet</div>
+                        <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+                            Be the first Warehouse Lender to publish available bays, loading docks, forklifts, or racked/ground pallet space — or check back shortly as UK operators add live availability.
+                        </p>
+                        <div class="pt-1">
+                            <button type="button" onclick="switchWorkspaceTab('lender')" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition">
+                                + Publish Your Warehouse Space as a Lender &rarr;
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
             if (!filtered.length) {
                 grid.innerHTML = `
                     <div class="col-span-full bg-white rounded-3xl border-2 border-slate-200 p-10 text-center space-y-3">
-                        <div class="text-lg font-black text-slate-900">No spaces match those exact filters</div>
+                        <div class="text-lg font-black text-slate-900">No live spaces match those exact filters</div>
                         <p class="text-xs text-slate-600">Try clearing the date range or switching Storage Placement to "Any (Racks or Ground)".</p>
                         <button type="button" onclick="resetSearchFilters()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold">Reset All Filters</button>
                     </div>
@@ -1838,6 +1781,9 @@
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 font-mono text-[11px] font-extrabold">
                                     Term: ${SECURITY.escapeHtml(item.contractTerm || 'All Terms')}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-slate-800 font-mono text-[11px] font-bold">
+                                    ${SECURITY.escapeHtml(item.hgvAccess || '44t Class 1 Artic Access')}
                                 </span>
                             </div>
 
@@ -1908,6 +1854,7 @@
                 availFrom,
                 availTo,
                 contractTerm: SECURITY.cleanText(document.getElementById('lnd-contract-term').value, 70),
+                hgvAccess: SECURITY.cleanText(document.getElementById('lnd-hgv-access').value, 70),
                 baysCount: SECURITY.cleanText(document.getElementById('lnd-bays-count').value, 12),
                 sqft: Math.max(100, parseInt(document.getElementById('lnd-sqft').value || '2500', 10)),
                 loadingBays: SECURITY.cleanText(document.getElementById('lnd-loading-bays').value, 60),
@@ -1918,26 +1865,34 @@
                 liftRate: Math.max(FLEXBAY_CONFIG.minForkliftLiftRate, parseFloat(document.getElementById('lnd-lift-rate').value || '8.00')),
                 palletDayRate: Math.max(0, parseFloat(document.getElementById('lnd-pallet-day').value || '1.25')),
                 groundDayRate: Math.max(0, parseFloat(document.getElementById('lnd-ground-day').value || '0.95')),
-                bayDayRate: Math.max(1, parseFloat(document.getElementById('lnd-bay-day').value || '85')),
-                bayMonthRate: Math.max(10, parseFloat(document.getElementById('lnd-bay-month').value || '1850'))
+                bayDayRate: Math.max(0, parseFloat(document.getElementById('lnd-bay-day').value || '85.00')),
+                bayMonthRate: Math.max(0, parseFloat(document.getElementById('lnd-bay-month').value || '1850.00'))
             };
 
             STATE.listings.unshift(newListing);
             saveListingsToStorage(STATE.listings);
             await CloudDB.saveListing(newListing);
+
             renderSearchResults();
             renderLenderManagedList();
-            showToast(`Published "${newListing.siteName}" — now live in the Buyer Search Engine!`);
-            switchWorkspaceTab('search');
+            selectListingForDeal(newListing.id, false);
+            showToast(`Published ${newListing.siteName} live to Buyer Search Engine!`);
         }
 
-        function removeListing(id) {
-            if (STATE.listings.length <= 1) {
-                showToast('At least one active listing must remain in the directory.');
-                return;
-            }
+        async function removeListing(id) {
             STATE.listings = STATE.listings.filter(x => x.id !== id);
             saveListingsToStorage(STATE.listings);
+            if (CloudDB.isConfigured()) {
+                try {
+                    await fetch(`${FLEXBAY_CONFIG.supabaseUrl}/rest/v1/flexbay_listings?id=eq.${encodeURIComponent(id)}`, {
+                        method: 'DELETE',
+                        headers: CloudDB.headers()
+                    });
+                } catch {}
+            }
+            if (STATE.selectedListingId === id) {
+                STATE.selectedListingId = STATE.listings.length ? STATE.listings[0].id : null;
+            }
             renderSearchResults();
             renderLenderManagedList();
             showToast('Listing removed from directory.');
@@ -1946,6 +1901,14 @@
         function renderLenderManagedList() {
             const box = document.getElementById('lender-managed-list');
             if (!box) return;
+            if (!STATE.listings.length) {
+                box.innerHTML = `
+                    <div class="py-8 text-center text-xs sm:text-sm text-slate-500 font-medium">
+                        No spaces published yet. Use the form above to publish your first warehouse bay, loading dock, or pallet storage availability.
+                    </div>
+                `;
+                return;
+            }
             box.innerHTML = STATE.listings.map(item => `
                 <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div class="space-y-0.5">
@@ -2022,7 +1985,15 @@
 
         function selectListingForDeal(listingId, switchTab = true) {
             const item = STATE.listings.find(x => x.id === listingId) || STATE.listings[0];
-            if (!item) return;
+            if (!item) {
+                STATE.selectedListingId = null;
+                document.getElementById('sel-lst-corridor').textContent = 'SELECT SPACE';
+                document.getElementById('sel-lst-dates').textContent = 'Choose a live listing from Buyer Search Engine';
+                document.getElementById('sel-lst-title').textContent = 'No Live Space Selected Yet';
+                document.getElementById('sel-lst-specs').textContent = 'Select a published warehouse, bay, or pallet space in Tab 1 to load live rates and availability.';
+                onDealParamChange();
+                return;
+            }
             STATE.selectedListingId = item.id;
             STATE.activeDealId = 'DEAL-' + Math.floor(1000 + Math.random() * 9000);
             const dealIdEl = document.getElementById('active-deal-id-display');
@@ -2064,7 +2035,7 @@
         }
 
         function onPlacementChoiceChange(triggerRecalc = true) {
-            const item = STATE.listings.find(x => x.id === STATE.selectedListingId) || STATE.listings[0];
+            const item = STATE.listings.find(x => x.id === STATE.selectedListingId);
             const isGround = document.getElementById('plt-placement-choice').value.includes('Ground');
             const rackRate = Number(item?.palletDayRate || 1.25);
             const gndRate = Number(item?.groundDayRate || 0.95);
@@ -2102,7 +2073,7 @@
         }
 
         function computeCurrentDeal() {
-            const listing = STATE.listings.find(x => x.id === STATE.selectedListingId) || STATE.listings[0];
+            const listing = STATE.listings.find(x => x.id === STATE.selectedListingId) || null;
             const startDate = document.getElementById('deal-start-date').value || getOffsetDate(2);
             const endDate = document.getElementById('deal-end-date').value || getOffsetDate(9);
             const days = calcDays(startDate, endDate);
@@ -2197,7 +2168,7 @@
 
             return {
                 listing,
-                hub: `${listing.corridor} — ${listing.siteName}`,
+                hub: listing ? `${listing.corridor} — ${listing.siteName}` : 'Custom UK Warehouse Deal (No Space Selected)',
                 startDate: SECURITY.cleanText(startDate, 16),
                 endDate: SECURITY.cleanText(endDate, 16),
                 days,
@@ -2291,6 +2262,7 @@
         function updateAgreementUi() {
             const deal = computeCurrentDeal();
             const termsChecked = document.getElementById('deal-terms-checkbox').checked;
+            const goodsChecked = Boolean(document.getElementById('deal-prohibited-goods-checkbox')?.checked);
 
             const bBadge = document.getElementById('signoff-badge-buyer');
             const bBtn = document.getElementById('btn-sign-buyer');
@@ -2309,7 +2281,7 @@
             lBtn.textContent = STATE.agreements.lenderSigned ? 'Lender Signed ✓' : 'Lender: Agree →';
 
             const payBtn = document.getElementById('btn-pay-stripe');
-            const unlocked = STATE.agreements.buyerSigned && STATE.agreements.lenderSigned && termsChecked && deal.subtotal > 0;
+            const unlocked = STATE.agreements.buyerSigned && STATE.agreements.lenderSigned && termsChecked && goodsChecked && deal.subtotal > 0;
             payBtn.disabled = !unlocked;
             if (unlocked) {
                 payBtn.className = 'w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg cursor-pointer transition';
@@ -2317,6 +2289,23 @@
             } else {
                 payBtn.className = 'w-full py-4 px-5 rounded-2xl bg-slate-300 text-slate-500 font-extrabold text-sm cursor-not-allowed transition';
                 payBtn.innerHTML = `&#128274; Locked — Requires Both Buyer &amp; Lender Agreement`;
+            }
+        }
+
+        function copyShareableDealLink() {
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('deal', STATE.activeDealId);
+                const shareStr = url.toString();
+                const tmp = document.createElement('textarea');
+                tmp.value = shareStr;
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand('copy');
+                document.body.removeChild(tmp);
+                showToast(`Copied shareable link for ${STATE.activeDealId} to clipboard!`);
+            } catch {
+                showToast(`Share Deal ID: ${STATE.activeDealId}`);
             }
         }
 
@@ -2336,8 +2325,13 @@
 
         async function executeAgreedPayment() {
             const deal = computeCurrentDeal();
+            if (!deal.listing) {
+                showToast('Please select a live warehouse space from the Buyer Search Engine first.');
+                switchWorkspaceTab('search');
+                return;
+            }
             const passId = 'FBUK-GP-' + Math.floor(1000 + Math.random() * 9000);
-            const buyerName = (STATE.user && STATE.user.role === 'buyer') ? STATE.user.businessName : 'Manchester Northern Freight Ltd';
+            const buyerName = (STATE.user && STATE.user.role === 'buyer') ? STATE.user.businessName : 'UK Buyer';
             const lenderName = deal.listing.businessName;
             const stripeCheckoutUrl = resolveStripePaymentUrl({ passId });
 
@@ -2348,8 +2342,8 @@
                 lenderName,
                 stripeCheckoutUrl,
                 customRefs: [
-                    { label: 'PO Number', value: deal.poNumber },
-                    { label: 'ASN / Seal #', value: deal.asnNumber },
+                    ...(deal.poNumber ? [{ label: 'PO Number', value: deal.poNumber }] : []),
+                    ...(deal.asnNumber ? [{ label: 'ASN / Seal #', value: deal.asnNumber }] : []),
                     { label: 'Forklift', value: deal.listing.forklift },
                     { label: 'Loading Bays', value: deal.listing.loadingBays }
                 ],
@@ -2374,6 +2368,15 @@
             const countEl = document.getElementById('completed-deals-count');
             const listEl = document.getElementById('completed-deals-list');
             countEl.textContent = `${STATE.completedDeals.length} Cleared Pass${STATE.completedDeals.length === 1 ? '' : 'es'}`;
+
+            if (!STATE.completedDeals.length) {
+                listEl.innerHTML = `
+                    <div class="py-6 text-center text-xs sm:text-sm text-slate-500 font-medium">
+                        No Gate Passes issued yet. Once both Buyer and Lender agree on a live deal above, your printable QR &amp; Code 128B Gate Pass appears here.
+                    </div>
+                `;
+                return;
+            }
 
             listEl.innerHTML = STATE.completedDeals.map(d => `
                 <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2487,9 +2490,64 @@
             if (tcsBox) tcsBox.checked = Boolean(deal.epodTcsAccepted);
 
             renderGatePassRefsAndCodes(deal);
+            renderGatePassPhotoSlots(deal);
             initSignaturePads();
             updateGatePassSignoffUi();
             document.getElementById('gate-pass-modal').classList.remove('hidden');
+        }
+
+        const SHUTTER_ANGLES = [
+            '1. Rear Doors Open',
+            '2. Left Side Load',
+            '3. Right Side Load',
+            '4. Pallet Wrap & Seal'
+        ];
+
+        function renderGatePassPhotoSlots(deal) {
+            const grid = document.getElementById('gp-photo-slots-grid');
+            const badge = document.getElementById('gp-photo-count-badge');
+            if (!grid) return;
+            if (!deal.shutterPhotos) deal.shutterPhotos = {};
+            const loggedCount = Object.keys(deal.shutterPhotos).length;
+            if (badge) {
+                badge.textContent = `${loggedCount} / 4 Angles Logged`;
+                badge.className = loggedCount === 4
+                    ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-mono text-[11px] font-extrabold'
+                    : 'px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 font-mono text-[11px] font-extrabold';
+            }
+            grid.innerHTML = SHUTTER_ANGLES.map((angle, idx) => {
+                const info = deal.shutterPhotos[idx];
+                if (info) {
+                    return `
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-left space-y-1">
+                            <div class="text-[10px] font-mono font-extrabold text-emerald-900 uppercase">${SECURITY.escapeHtml(angle)}</div>
+                            <div class="text-[11px] font-bold text-slate-900 truncate">${SECURITY.escapeHtml(info.fileName)}</div>
+                            <div class="text-[10px] font-mono text-emerald-700">Verified • ${SECURITY.escapeHtml(info.loggedAt)}</div>
+                        </div>
+                    `;
+                }
+                return `
+                    <label class="p-2.5 rounded-xl bg-white border-2 border-dashed border-slate-300 hover:border-blue-500 cursor-pointer flex flex-col justify-between gap-1.5 transition">
+                        <span class="text-[10px] font-mono font-extrabold text-slate-700 uppercase">${SECURITY.escapeHtml(angle)}</span>
+                        <span class="text-[11px] font-bold text-blue-600">+ Capture / Upload Photo</span>
+                        <input type="file" accept="image/*" capture="environment" onchange="handleShutterPhotoUpload(event, ${idx})" class="hidden">
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function handleShutterPhotoUpload(e, idx) {
+            const file = e.target && e.target.files && e.target.files[0];
+            if (!file) return;
+            const deal = STATE.completedDeals.find(d => d.passId === activePassId) || STATE.completedDeals[0];
+            if (!deal) return;
+            if (!deal.shutterPhotos) deal.shutterPhotos = {};
+            deal.shutterPhotos[idx] = {
+                fileName: SECURITY.cleanText(file.name, 40),
+                loggedAt: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+            };
+            renderGatePassPhotoSlots(deal);
+            showToast(`Logged ${SHUTTER_ANGLES[idx]} on Gate Pass ${deal.passId}.`);
         }
 
         function renderGatePassRefsAndCodes(deal) {
@@ -2688,20 +2746,8 @@
                 document.getElementById('deal-end-date').value = getOffsetDate(9);
                 document.getElementById('lnd-avail-from').value = getOffsetDate(0);
                 document.getElementById('lnd-avail-to').value = getOffsetDate(180);
-
-                const initialDeal = computeCurrentDeal();
-                STATE.completedDeals.push({
-                    passId: 'FBUK-GP-8492',
-                    issuedAt: new Date().toLocaleString('en-GB'),
-                    buyerName: 'Manchester Northern Freight Ltd',
-                    lenderName: initialDeal.listing.businessName,
-                    stripeCheckoutUrl: resolveStripePaymentUrl({ passId: 'FBUK-GP-8492' }),
-                    customRefs: [
-                        { label: 'PO Number', value: 'PO-88412' },
-                        { label: 'ASN / Seal #', value: 'ASN-99201' }
-                    ],
-                    ...initialDeal
-                });
+                const dealIdEl = document.getElementById('active-deal-id-display');
+                if (dealIdEl) dealIdEl.textContent = STATE.activeDealId;
 
                 updateTopHeader();
                 renderSearchResults();
@@ -2709,7 +2755,18 @@
                 renderServiceCardStates();
                 onDealParamChange();
                 renderCompletedDeals();
-                CloudDB.init();
+                CloudDB.init().then(() => {
+                    try {
+                        const params = new URLSearchParams(window.location.search);
+                        const sharedDealId = SECURITY.cleanText(params.get('deal') || '', 20).toUpperCase();
+                        if (sharedDealId) {
+                            quickDemoLogin('lender');
+                            switchWorkspaceTab('deal');
+                            document.getElementById('join-deal-id-input').value = sharedDealId;
+                            loadSharedDealById();
+                        }
+                    } catch {}
+                });
             } catch (err) {
                 console.error('FlexBay startup guard:', err);
             }
