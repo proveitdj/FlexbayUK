@@ -389,6 +389,14 @@
                     <input id="lnd-pallets" type="number" min="1" required value="48" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Available From</label>
+                    <input id="lnd-from" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Available To (Optional — leave blank if ongoing)</label>
+                    <input id="lnd-to" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                </div>
+                <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">What Can Be Stored Here?</label>
                     <select id="lnd-commodity-policy" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
                         <option value="AMBIENT">Dry General Ambient Only</option>
@@ -481,6 +489,10 @@
                         <label class="block text-xs font-bold text-slate-700 mb-1">Days</label>
                         <input id="deal-days" type="number" min="1" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
                     </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Booking Start Date</label>
+                    <input id="deal-start-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">HGV Registration Plate</label>
@@ -592,6 +604,16 @@
             }
         }
 
+        function todayISO() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function formatAvailability(from, to) {
+            if (!from) return 'Available Immediately (Flexible)';
+            if (!to) return 'From ' + from + ' (Ongoing)';
+            return from + ' to ' + to;
+        }
+
         function policyLabel(pol) {
             if (pol === 'ALCOHOL_DP') return 'Duty-Paid Alcohol (AWRS)';
             if (pol === 'COSHH_ADR') return 'Bunded COSHH / ADR';
@@ -655,6 +677,10 @@
                     : 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition';
             });
             if (tab === 'search') renderListings();
+            if (tab === 'lender') {
+                const fromInput = document.getElementById('lnd-from');
+                if (fromInput && !fromInput.value) fromInput.value = todayISO();
+            }
             if (tab === 'messages') renderMessages();
             if (tab === 'passes') renderPasses();
         }
@@ -825,6 +851,8 @@
                 bays: parseInt(document.getElementById('lnd-bays').value, 10) || 1,
                 pallets: parseInt(document.getElementById('lnd-pallets').value, 10) || 1,
                 rate: parseFloat(document.getElementById('lnd-rate').value) || 4.5,
+                availableFrom: document.getElementById('lnd-from').value || todayISO(),
+                availableTo: document.getElementById('lnd-to').value || '',
                 privateEmail: document.getElementById('lnd-email').value.trim() || (session ? session.email : ''),
                 policy: document.getElementById('lnd-commodity-policy').value,
                 verified,
@@ -867,6 +895,7 @@
 
             container.innerHTML = listings.map(l => {
                 const bays = l.bays || 3;
+                const availText = formatAvailability(l.availableFrom, l.availableTo);
                 return `
                 <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-400 transition flex flex-col justify-between gap-4">
                     <div class="space-y-2 cursor-pointer" onclick="openMessageModal('${l.id}')">
@@ -877,6 +906,7 @@
                         <h3 class="font-black text-slate-900 text-base">${l.name}</h3>
                         <p class="text-xs font-bold text-slate-800">1 Warehouse &middot; ${bays} ${bays === 1 ? 'Bay' : 'Bays'} &middot; ${l.pallets} pallets/lane for rent</p>
                         <p class="text-xs font-semibold text-slate-500">${l.location}</p>
+                        <p class="text-[11px] font-bold text-emerald-700">Available: ${availText}</p>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
                         <div>
@@ -961,8 +991,9 @@
             const found = listings.find(l => l.id === listingId);
             if (!found) return;
             activeDealListingId = listingId;
-            document.getElementById('deal-modal-subtitle').textContent = found.name + ' (' + policyLabel(found.policy) + ')';
+            document.getElementById('deal-modal-subtitle').textContent = found.name + ' (' + formatAvailability(found.availableFrom, found.availableTo) + ')';
             document.getElementById('deal-cargo').value = '';
+            document.getElementById('deal-start-date').value = found.availableFrom && found.availableFrom > todayISO() ? found.availableFrom : todayISO();
             document.getElementById('cargo-risk-alert').classList.add('hidden');
             document.getElementById('deal-submit-btn').disabled = false;
             document.getElementById('deal-modal').classList.remove('hidden');
@@ -1012,6 +1043,7 @@
 
             const pallets = parseInt(document.getElementById('deal-pallets').value, 10) || 1;
             const days = parseInt(document.getElementById('deal-days').value, 10) || 1;
+            const startDate = document.getElementById('deal-start-date').value || todayISO();
             const hgv = document.getElementById('deal-hgv').value.trim().toUpperCase();
             const subtotal = pallets * found.rate * days;
             const vat = found.vatRegistered ? subtotal * 0.20 : 0;
@@ -1025,6 +1057,7 @@
                 cargo,
                 pallets,
                 days,
+                startDate,
                 subtotal,
                 vat,
                 total,
@@ -1051,7 +1084,7 @@
                     <div class="space-y-1">
                         <div class="text-xs font-black text-emerald-700">${p.dealId} &middot; ${p.issuedAt}</div>
                         <div class="font-black text-slate-900 text-base">${p.siteName}</div>
-                        <div class="text-xs text-slate-600">${p.location} &middot; HGV: <strong>${p.hgv}</strong> &middot; ${p.pallets} pallets &middot; ${p.days} day(s)</div>
+                        <div class="text-xs text-slate-600">${p.location} &middot; Start: <strong>${p.startDate || 'Flexible'}</strong> &middot; HGV: <strong>${p.hgv}</strong> &middot; ${p.pallets} pallets &middot; ${p.days} day(s)</div>
                         <div class="text-[11px] text-slate-500">Cargo: ${p.cargo}</div>
                     </div>
                     <div class="text-left sm:text-right shrink-0 space-y-2">
@@ -1092,7 +1125,7 @@
                         <div>
                             <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Vehicle &amp; Allocation</div>
                             <div style="font-weight: 800; margin-top: 2px;">HGV: ${p.hgv}</div>
-                            <div style="color: #334155;">${p.pallets} pallets &middot; ${p.days} day(s)</div>
+                            <div style="color: #334155;">Start: ${p.startDate || 'Flexible'} &middot; ${p.pallets} pallets &middot; ${p.days} day(s)</div>
                         </div>
                     </div>
                     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px;">
