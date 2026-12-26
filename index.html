@@ -43,6 +43,21 @@
             cursor: pointer;
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
         }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #single-print-area, #single-print-area * {
+                visibility: visible;
+            }
+            #single-print-area {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                padding: 24px;
+                background: #ffffff;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
@@ -540,6 +555,9 @@
             <button type="button" onclick="openLegalModal()" class="font-semibold text-slate-600 hover:text-slate-900 underline">UK Legal, Statutory &amp; VAT Terms</button>
         </div>
     </footer>
+
+    <!-- ISOLATED SINGLE GATE PASS PRINT CONTAINER -->
+    <div id="single-print-area" class="hidden print:block"></div>
 
     <script>
         const STORAGE_KEYS = {
@@ -1041,10 +1059,52 @@
                             <div class="font-black text-lg text-slate-900">£${p.total.toFixed(2)}</div>
                             <div class="text-[11px] text-slate-500">Ex-VAT £${p.subtotal.toFixed(2)} + VAT £${p.vat.toFixed(2)}</div>
                         </div>
-                        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Print Gate Pass</button>
+                        <button type="button" onclick="printSinglePass('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Print Gate Pass</button>
                     </div>
                 </div>
             `).join('');
+        }
+
+        // Print ONLY the selected single Gate Pass (prevents other deals from showing)
+        function printSinglePass(dealId) {
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            const p = passes.find(x => x.dealId === dealId);
+            if (!p) return;
+            const printArea = document.getElementById('single-print-area');
+            printArea.innerHTML = `
+                <div style="border: 2px solid #0f172a; border-radius: 16px; padding: 28px; max-width: 680px; margin: 0 auto; font-family: 'Inter', sans-serif; color: #0f172a;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px;">
+                        <div>
+                            <div style="font-size: 20px; font-weight: 900;">FlexBay UK — Official Gate Pass</div>
+                            <div style="font-size: 12px; color: #475569; margin-top: 2px;">B2B Flexible Warehouse &amp; Cross-Dock Exchange</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 15px; font-weight: 900; color: #047857;">${p.dealId}</div>
+                            <div style="font-size: 11px; color: #64748b;">Issued: ${p.issuedAt}</div>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; font-size: 13px;">
+                        <div>
+                            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Site / Warehouse</div>
+                            <div style="font-weight: 800; margin-top: 2px;">${p.siteName}</div>
+                            <div style="color: #334155;">${p.location}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Vehicle &amp; Allocation</div>
+                            <div style="font-weight: 800; margin-top: 2px;">HGV: ${p.hgv}</div>
+                            <div style="color: #334155;">${p.pallets} pallets &middot; ${p.days} day(s)</div>
+                        </div>
+                    </div>
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px;">
+                        <span style="font-weight: 700; color: #475569;">Declared Cargo:</span> ${p.cargo}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #e2e8f0; padding-top: 16px;">
+                        <div style="font-size: 12px; color: #475569;">Ex-VAT: £${p.subtotal.toFixed(2)} &middot; UK VAT: £${p.vat.toFixed(2)}</div>
+                        <div style="font-size: 20px; font-weight: 900;">Total: £${p.total.toFixed(2)}</div>
+                    </div>
+                </div>
+            `;
+            window.print();
         }
 
         function openLegalModal() {
