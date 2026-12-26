@@ -120,7 +120,7 @@
                             Book spare UK warehouse bays &amp; pallet space — or earn <span class="text-emerald-600">83%</span> lending yours.
                         </h1>
                         <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                            Fast 24-hour cross-docking, short-term pallet storage, and dedicated bays for UK hauliers, importers, and 3PLs. Protected in-app enquiries, 20% UK VAT transparency, and instant Gate Passes.
+                            Fast 24-hour cross-docking, short-term pallet storage, and dedicated bays for UK hauliers, importers, and 3PLs. Protected in-app enquiries, dual-signed contracts before Stripe payment, and instant Gate Passes.
                         </p>
                         <div class="flex flex-col sm:flex-row gap-3 pt-1">
                             <button type="button" onclick="openWorkspace('search')" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition">
@@ -132,7 +132,7 @@
                         </div>
                         <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-xs font-semibold text-slate-600">
                             <span>&#10003; 83% Lender Payout</span>
-                            <span>&#10003; Insured &amp; Verified Sites</span>
+                            <span>&#10003; Dual-Signed Contracts</span>
                             <span>&#10003; Zero Listing Fee</span>
                             <span>&#10003; Anti-Circumvention Protected</span>
                         </div>
@@ -196,21 +196,21 @@
                         <div class="w-7 h-7 rounded-lg bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">1</div>
                         <div>
                             <div class="font-extrabold text-sm text-slate-900">List or Search Space</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Filter by town, postcode, motorway, racking, and site commodity policy.</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Filter by town, postcode, motorway, racking, and available dates.</div>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="w-7 h-7 rounded-lg bg-blue-600 text-white font-black text-xs flex items-center justify-center shrink-0">2</div>
                         <div>
-                            <div class="font-extrabold text-sm text-slate-900">Protected In-App Enquiry</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Ask questions safely inside FlexBay UK — contact details stay masked until booked.</div>
+                            <div class="font-extrabold text-sm text-slate-900">Message &amp; Dual-Sign Contract</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Both Buyer &amp; Seller electronically sign the booking terms before payment.</div>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">3</div>
                         <div>
-                            <div class="font-extrabold text-sm text-slate-900">Issue Gate Pass &amp; Load</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Generate a printable Gate Pass with HGV reg, deal ID &amp; 20% VAT summary.</div>
+                            <div class="font-extrabold text-sm text-slate-900">Pay via Stripe &amp; Gate Pass</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Once both sign, unlock Stripe checkout (83%/17% split) &amp; print Gate Pass.</div>
                         </div>
                     </div>
                 </div>
@@ -283,7 +283,6 @@
                     </div>
 
                     <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
-                        <!-- Role Selector: Buyer vs Seller -->
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">I am logging in as a...</label>
                             <div class="grid grid-cols-2 gap-2">
@@ -312,7 +311,7 @@
                         </button>
                     </form>
                     <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">
-                        Accounts, listings, masked messages, and Gate Passes save directly in your browser (<strong>localStorage</strong>) with zero demo data.
+                        Accounts, listings, masked messages, dual-signed contracts, and Gate Passes save directly in your browser (<strong>localStorage</strong>).
                     </p>
                 </div>
             </div>
@@ -333,7 +332,7 @@
                 <button type="button" id="tab-btn-search" onclick="switchWorkspaceTab('search')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold transition">Find Space</button>
                 <button type="button" id="tab-btn-lender" onclick="switchWorkspaceTab('lender')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">List Space</button>
                 <button type="button" id="tab-btn-messages" onclick="switchWorkspaceTab('messages')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">Messages</button>
-                <button type="button" id="tab-btn-passes" onclick="switchWorkspaceTab('passes')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">Saved Gate Passes</button>
+                <button type="button" id="tab-btn-passes" onclick="switchWorkspaceTab('passes')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">Contracts &amp; Passes</button>
             </div>
         </div>
 
@@ -356,7 +355,7 @@
             <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- TAB: LENDER PUBLISH SPACE (FAST & FRICTION-FREE, EMAIL KEPT PRIVATE) -->
+        <!-- TAB: LENDER PUBLISH SPACE -->
         <section id="tab-lender" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
             <h2 class="text-lg font-black text-slate-900 mb-1">Publish Live UK Warehouse Space</h2>
             <p class="text-xs text-slate-500 mb-5">List in under 30 seconds — your contact email stays <strong>hidden from Buyers</strong> to protect your bookings on FlexBay UK.</p>
@@ -429,13 +428,16 @@
         <!-- TAB: PROTECTED IN-APP MESSAGES -->
         <section id="tab-messages" class="hidden space-y-4">
             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
-                <strong>Commission Protection Active:</strong> Email addresses and phone numbers typed into messages are automatically masked as <code>[Contact hidden until booked]</code> so all deals stay protected inside FlexBay UK.
+                <strong>Two-Way Protected Messaging:</strong> Buyers and Sellers message each other right here. Email addresses and phone numbers are automatically masked as <code>[Contact hidden until booked]</code> so deals stay protected on FlexBay UK.
             </div>
             <div id="messages-list" class="space-y-3"></div>
         </section>
 
-        <!-- TAB: SAVED GATE PASSES -->
+        <!-- TAB: CONTRACTS & GATE PASSES -->
         <section id="tab-passes" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-900 font-medium">
+                <strong>Dual-Signature Workflow:</strong> Buyer signs the booking contract first &rarr; Seller reviews and agrees with their signature &rarr; <strong>Proceed to Stripe Checkout</strong> unlocks only after both signatures are complete.
+            </div>
             <div id="passes-list" class="space-y-3"></div>
         </section>
     </main>
@@ -445,7 +447,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full overflow-hidden shadow-2xl">
             <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
                 <div>
-                    <h3 class="font-black text-sm sm:text-base">Protected Enquiry to Seller</h3>
+                    <h3 class="font-black text-sm sm:text-base">Protected Message</h3>
                     <p id="msg-modal-subtitle" class="text-[11px] text-emerald-300 font-semibold"></p>
                 </div>
                 <button type="button" onclick="closeMessageModal()" class="text-white/70 hover:text-white font-bold text-xl leading-none">&times;</button>
@@ -453,28 +455,29 @@
             <form onsubmit="submitProtectedMessage(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
                 <p class="text-[11px] text-slate-500">Direct emails and phone numbers are automatically hidden until a booking is confirmed and paid through FlexBay UK.</p>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Message (Pallets, Dates, Access Questions)</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Message</label>
                     <textarea id="msg-body" rows="4" required placeholder="Hi, do you have 2 bays available from Monday for 48 pallets/lane?" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeMessageModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Cancel</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Send In-App Enquiry</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Send In-App Message</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- DEAL / GATE PASS BOOKING MODAL -->
+    <!-- STEP 1: BUYER CONTRACT & SIGNATURE MODAL -->
     <div id="deal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full overflow-hidden shadow-2xl">
-            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between sticky top-0">
                 <div>
-                    <h3 class="font-black text-sm sm:text-base">Book Space &amp; Issue Gate Pass</h3>
+                    <h3 class="font-black text-sm sm:text-base">Step 1: Buyer Contract &amp; Signature</h3>
                     <p id="deal-modal-subtitle" class="text-[11px] text-emerald-300 font-semibold"></p>
                 </div>
                 <button type="button" onclick="closeDealModal()" class="text-white/70 hover:text-white font-bold text-xl leading-none">&times;</button>
             </div>
-            <form onsubmit="submitGatePass(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+            <form onsubmit="submitBuyerContract(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+                <div id="deal-contract-terms" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Goods / Cargo Description (Auto-Screened)</label>
                     <input id="deal-cargo" type="text" required placeholder="e.g. Dry boxed retail goods on UK pallets" oninput="checkCargoBanner()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
@@ -498,9 +501,49 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1">HGV Registration Plate</label>
                     <input id="deal-hgv" type="text" required placeholder="e.g. AB24 XYZ" class="w-full px-3 py-2 rounded-xl border border-slate-300 uppercase">
                 </div>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+                    <label class="flex items-start gap-2 text-xs font-bold text-emerald-950 cursor-pointer">
+                        <input id="deal-buyer-agree" type="checkbox" required class="mt-0.5 rounded text-emerald-600">
+                        <span>I agree to the Seller's stated terms above and FlexBay UK's B2B Licence to Occupy (LTA 1954 exclusion).</span>
+                    </label>
+                    <div>
+                        <label class="block text-[11px] font-bold text-emerald-900 mb-1">Buyer Digital Signature (Type Full Name)</label>
+                        <input id="deal-buyer-sig" type="text" required placeholder="e.g. John Smith" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm italic">
+                    </div>
+                </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeDealModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Cancel</button>
-                    <button type="submit" id="deal-submit-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Issue Gate Pass</button>
+                    <button type="submit" id="deal-submit-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Sign &amp; Send to Seller</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- STEP 2: SELLER COUNTER-SIGNATURE MODAL -->
+    <div id="seller-sign-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-black text-sm sm:text-base">Step 2: Seller Review &amp; Signature</h3>
+                    <p id="seller-sign-subtitle" class="text-[11px] text-emerald-300 font-semibold"></p>
+                </div>
+                <button type="button" onclick="closeSellerSignModal()" class="text-white/70 hover:text-white font-bold text-xl leading-none">&times;</button>
+            </div>
+            <form onsubmit="submitSellerSignature(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+                <div id="seller-sign-summary" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
+                    <label class="flex items-start gap-2 text-xs font-bold text-blue-950 cursor-pointer">
+                        <input id="seller-agree-check" type="checkbox" required class="mt-0.5 rounded text-blue-600">
+                        <span>As Seller, I confirm this space is available on the stated dates and agree to honour this signed contract once paid via Stripe.</span>
+                    </label>
+                    <div>
+                        <label class="block text-[11px] font-bold text-blue-900 mb-1">Seller Digital Signature (Type Full Name)</label>
+                        <input id="seller-sig-input" type="text" required placeholder="e.g. Sarah Jones" class="w-full px-3 py-2 rounded-xl border border-blue-300 bg-white text-sm italic">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeSellerSignModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">Agree &amp; Unlock Stripe</button>
                 </div>
             </form>
         </div>
@@ -568,7 +611,7 @@
         </div>
     </footer>
 
-    <!-- ISOLATED SINGLE GATE PASS PRINT CONTAINER -->
+    <!-- ISOLATED SINGLE CONTRACT / GATE PASS PRINT CONTAINER -->
     <div id="single-print-area" class="hidden print:block"></div>
 
     <script>
@@ -586,6 +629,7 @@
         let quickFilter = 'ALL';
         let activeDealListingId = null;
         let activeMsgListingId = null;
+        let activeSellerSignDealId = null;
 
         function readStore(key, fallback) {
             try {
@@ -620,7 +664,6 @@
             return 'Dry Ambient Only';
         }
 
-        // Automatically masks email addresses & UK phone numbers to prevent off-platform bypass
         function maskContactDetails(text) {
             return String(text || '')
                 .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[Contact hidden until booked]')
@@ -696,7 +739,6 @@
             renderListings();
         }
 
-        // Live Cost & 83% Calculator
         function setCalcMode(mode) {
             calcMode = mode;
             const bBtn = document.getElementById('calc-mode-buyer');
@@ -740,7 +782,6 @@
             }
         }
 
-        // Auth logic
         function setAuthRole(role) {
             authRole = role;
             const bBtn = document.getElementById('role-btn-buyer');
@@ -816,7 +857,6 @@
             showStage('login');
         }
 
-        // Statutory Cargo Screener
         function screenCargoRisk(text, policy) {
             const t = (text || '').toLowerCase();
             if (/(firework|pyrotechnic|explosive|gunpowder|ammo|ammunition)/.test(t)) {
@@ -837,7 +877,6 @@
             return { blocked: false, msg: 'PASS: Eligible for declaration under site policy.' };
         }
 
-        // Publish live listing (email stored privately, never rendered on card)
         function publishListing(e) {
             e.preventDefault();
             const verified = document.getElementById('lnd-insured').checked;
@@ -866,6 +905,18 @@
             e.target.reset();
             showToast('Live listing published: ' + listing.name);
             switchWorkspaceTab('search');
+        }
+
+        // Delete a listing you no longer have space for or made a mistake on
+        function deleteListing(listingId) {
+            const listings = readStore(STORAGE_KEYS.listings, []);
+            const found = listings.find(l => l.id === listingId);
+            if (!found) return;
+            if (!confirm('Delete "' + found.name + '"? This cannot be undone.')) return;
+            const updated = listings.filter(l => l.id !== listingId);
+            writeStore(STORAGE_KEYS.listings, updated);
+            renderListings();
+            showToast('Listing removed: ' + found.name);
         }
 
         function renderListings() {
@@ -898,15 +949,20 @@
                 const availText = formatAvailability(l.availableFrom, l.availableTo);
                 return `
                 <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-400 transition flex flex-col justify-between gap-4">
-                    <div class="space-y-2 cursor-pointer" onclick="openMessageModal('${l.id}')">
-                        <div class="flex flex-wrap items-center gap-2">
-                            ${l.verified ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; INSURED SITE</span>' : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Standard Listing</span>'}
-                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[10px] font-bold">${policyLabel(l.policy)}</span>
+                    <div class="space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${l.verified ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; INSURED SITE</span>' : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Standard Listing</span>'}
+                                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[10px] font-bold">${policyLabel(l.policy)}</span>
+                            </div>
+                            <button type="button" onclick="deleteListing('${l.id}')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-red-600 hover:bg-red-50 transition shrink-0" title="Delete listing">Delete</button>
                         </div>
-                        <h3 class="font-black text-slate-900 text-base">${l.name}</h3>
-                        <p class="text-xs font-bold text-slate-800">1 Warehouse &middot; ${bays} ${bays === 1 ? 'Bay' : 'Bays'} &middot; ${l.pallets} pallets/lane for rent</p>
-                        <p class="text-xs font-semibold text-slate-500">${l.location}</p>
-                        <p class="text-[11px] font-bold text-emerald-700">Available: ${availText}</p>
+                        <div class="cursor-pointer space-y-1" onclick="openMessageModal('${l.id}')">
+                            <h3 class="font-black text-slate-900 text-base">${l.name}</h3>
+                            <p class="text-xs font-bold text-slate-800">1 Warehouse &middot; ${bays} ${bays === 1 ? 'Bay' : 'Bays'} &middot; ${l.pallets} pallets/lane for rent</p>
+                            <p class="text-xs font-semibold text-slate-500">${l.location}</p>
+                            <p class="text-[11px] font-bold text-emerald-700">Available: ${availText}</p>
+                        </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
                         <div>
@@ -914,8 +970,8 @@
                             <div class="text-[10px] font-semibold text-slate-500">${l.vatRegistered ? '+ 20% UK VAT' : '0% VAT (Non-VAT)'}</div>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="openMessageModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Message Seller</button>
-                            <button type="button" onclick="openDealModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Book &amp; Gate Pass</button>
+                            <button type="button" onclick="openMessageModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Message</button>
+                            <button type="button" onclick="openDealModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Book &amp; Contract</button>
                         </div>
                     </div>
                 </article>
@@ -923,7 +979,7 @@
             }).join('');
         }
 
-        // Protected In-App Messaging
+        // Two-way Protected In-App Messaging
         function openMessageModal(listingId) {
             const listings = readStore(STORAGE_KEYS.listings, []);
             const found = listings.find(l => l.id === listingId);
@@ -943,7 +999,6 @@
             e.preventDefault();
             const listings = readStore(STORAGE_KEYS.listings, []);
             const found = listings.find(l => l.id === activeMsgListingId);
-            if (!found) return;
             const session = readStore(STORAGE_KEYS.session, null);
             const rawBody = document.getElementById('msg-body').value.trim();
             const safeBody = maskContactDetails(rawBody);
@@ -952,17 +1007,17 @@
             const messages = readStore(STORAGE_KEYS.messages, []);
             messages.unshift({
                 id: 'MSG-' + Math.floor(100000 + Math.random() * 900000),
-                listingId: found.id,
-                siteName: found.name,
-                location: found.location,
-                sender: session ? session.company : 'Guest Buyer',
+                listingId: found ? found.id : '',
+                siteName: found ? found.name : 'Warehouse Enquiry',
+                location: found ? found.location : '',
+                sender: session ? (session.company + ' (' + (session.role || 'buyer').toUpperCase() + ')') : 'Guest User',
                 body: safeBody,
                 wasMasked,
                 sentAt: new Date().toLocaleString('en-GB')
             });
             writeStore(STORAGE_KEYS.messages, messages);
             closeMessageModal();
-            showToast(wasMasked ? 'Enquiry sent (direct contact details were masked).' : 'Protected enquiry sent to seller.');
+            showToast(wasMasked ? 'Message sent (direct contact details were masked).' : 'Protected message sent.');
             switchWorkspaceTab('messages');
         }
 
@@ -970,30 +1025,41 @@
             const container = document.getElementById('messages-list');
             const messages = readStore(STORAGE_KEYS.messages, []);
             if (messages.length === 0) {
-                container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No messages yet. Click <strong>Message Seller</strong> on any warehouse card to start a protected enquiry.</div>';
+                container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No messages yet. Click <strong>Message</strong> on any warehouse card to start a protected enquiry.</div>';
                 return;
             }
             container.innerHTML = messages.map(m => `
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="text-xs font-black text-slate-900">${m.siteName} <span class="font-semibold text-slate-500">&middot; ${m.location}</span></div>
                         <div class="text-[11px] font-semibold text-slate-500">${m.sentAt}</div>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-700">${m.body}</p>
-                    <div class="text-[11px] font-bold text-emerald-700">From: ${m.sender}${m.wasMasked ? ' · Contact info auto-redacted' : ''}</div>
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <div class="text-[11px] font-bold text-emerald-700">From: ${m.sender}${m.wasMasked ? ' · Contact info auto-redacted' : ''}</div>
+                        ${m.listingId ? `<button type="button" onclick="openMessageModal('${m.listingId}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold">Reply</button>` : ''}
+                    </div>
                 </div>
             `).join('');
         }
 
-        // Deal & Gate Pass logic
+        // STEP 1: Buyer creates & signs contract
         function openDealModal(listingId) {
             const listings = readStore(STORAGE_KEYS.listings, []);
             const found = listings.find(l => l.id === listingId);
             if (!found) return;
             activeDealListingId = listingId;
-            document.getElementById('deal-modal-subtitle').textContent = found.name + ' (' + formatAvailability(found.availableFrom, found.availableTo) + ')';
+            document.getElementById('deal-modal-subtitle').textContent = found.name + ' (' + found.location + ')';
+            document.getElementById('deal-contract-terms').innerHTML = `
+                <div class="font-black text-slate-900">Seller's Stated Card Terms</div>
+                <div><strong>Space:</strong> 1 Warehouse &middot; ${found.bays || 3} Bays &middot; ${found.pallets} pallets/lane</div>
+                <div><strong>Rate:</strong> £${Number(found.rate).toFixed(2)}/pallet/24h (${found.vatRegistered ? '+20% UK VAT' : '0% VAT'})</div>
+                <div><strong>Policy:</strong> ${policyLabel(found.policy)} &middot; <strong>Available:</strong> ${formatAvailability(found.availableFrom, found.availableTo)}</div>
+            `;
             document.getElementById('deal-cargo').value = '';
             document.getElementById('deal-start-date').value = found.availableFrom && found.availableFrom > todayISO() ? found.availableFrom : todayISO();
+            document.getElementById('deal-buyer-agree').checked = false;
+            document.getElementById('deal-buyer-sig').value = '';
             document.getElementById('cargo-risk-alert').classList.add('hidden');
             document.getElementById('deal-submit-btn').disabled = false;
             document.getElementById('deal-modal').classList.remove('hidden');
@@ -1028,7 +1094,7 @@
             }
         }
 
-        function submitGatePass(e) {
+        function submitBuyerContract(e) {
             e.preventDefault();
             const listings = readStore(STORAGE_KEYS.listings, []);
             const found = listings.find(l => l.id === activeDealListingId);
@@ -1045,14 +1111,16 @@
             const days = parseInt(document.getElementById('deal-days').value, 10) || 1;
             const startDate = document.getElementById('deal-start-date').value || todayISO();
             const hgv = document.getElementById('deal-hgv').value.trim().toUpperCase();
+            const buyerSig = document.getElementById('deal-buyer-sig').value.trim();
             const subtotal = pallets * found.rate * days;
             const vat = found.vatRegistered ? subtotal * 0.20 : 0;
             const total = subtotal + vat;
 
-            const pass = {
+            const contract = {
                 dealId: 'DEAL-' + Math.floor(100000 + Math.random() * 900000),
                 siteName: found.name,
                 location: found.location,
+                cardTerms: '1 Warehouse · ' + (found.bays || 3) + ' Bays · ' + found.pallets + ' pallets/lane · £' + Number(found.rate).toFixed(2) + '/plt/24h · ' + policyLabel(found.policy),
                 hgv,
                 cargo,
                 pallets,
@@ -1061,44 +1129,134 @@
                 subtotal,
                 vat,
                 total,
+                buyerSignature: buyerSig,
+                buyerSignedAt: new Date().toLocaleString('en-GB'),
+                sellerSignature: '',
+                sellerSignedAt: '',
+                status: 'PENDING_SELLER',
                 issuedAt: new Date().toLocaleString('en-GB')
             };
 
             const passes = readStore(STORAGE_KEYS.passes, []);
-            passes.unshift(pass);
+            passes.unshift(contract);
             writeStore(STORAGE_KEYS.passes, passes);
             closeDealModal();
-            showToast('Gate Pass issued: ' + pass.dealId);
+            showToast('Contract signed by Buyer (' + contract.dealId + '). Awaiting Seller signature.');
             switchWorkspaceTab('passes');
+        }
+
+        // STEP 2: Seller reviews & counter-signs
+        function openSellerSignModal(dealId) {
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            const p = passes.find(x => x.dealId === dealId);
+            if (!p) return;
+            activeSellerSignDealId = dealId;
+            document.getElementById('seller-sign-subtitle').textContent = p.dealId + ' — ' + p.siteName;
+            document.getElementById('seller-sign-summary').innerHTML = `
+                <div><strong>Card Terms:</strong> ${p.cardTerms || 'Standard FlexBay UK Terms'}</div>
+                <div><strong>Buyer Request:</strong> ${p.pallets} pallets &middot; ${p.days} day(s) &middot; Start: ${p.startDate} &middot; HGV: ${p.hgv}</div>
+                <div><strong>Cargo:</strong> ${p.cargo}</div>
+                <div><strong>Total Value:</strong> £${p.total.toFixed(2)} (Ex-VAT £${p.subtotal.toFixed(2)} + VAT £${p.vat.toFixed(2)})</div>
+                <div class="pt-1 text-emerald-700 font-bold">Signed by Buyer: <em>${p.buyerSignature || '—'}</em> (${p.buyerSignedAt || p.issuedAt})</div>
+            `;
+            document.getElementById('seller-agree-check').checked = false;
+            document.getElementById('seller-sig-input').value = '';
+            document.getElementById('seller-sign-modal').classList.remove('hidden');
+        }
+
+        function closeSellerSignModal() {
+            document.getElementById('seller-sign-modal').classList.add('hidden');
+            activeSellerSignDealId = null;
+        }
+
+        function submitSellerSignature(e) {
+            e.preventDefault();
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            const idx = passes.findIndex(x => x.dealId === activeSellerSignDealId);
+            if (idx === -1) return;
+            passes[idx].sellerSignature = document.getElementById('seller-sig-input').value.trim();
+            passes[idx].sellerSignedAt = new Date().toLocaleString('en-GB');
+            passes[idx].status = 'BOTH_SIGNED';
+            writeStore(STORAGE_KEYS.passes, passes);
+            closeSellerSignModal();
+            showToast('Both signatures complete! Stripe checkout is now unlocked.');
+            renderPasses();
+        }
+
+        // STEP 3: Proceed to Stripe Checkout (only after both signatures)
+        async function proceedToStripe(dealId) {
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            const p = passes.find(x => x.dealId === dealId);
+            if (!p || p.status !== 'BOTH_SIGNED') {
+                showToast('Both Buyer and Seller must sign the contract before paying.', 'error');
+                return;
+            }
+            try {
+                const res = await fetch('/.netlify/functions/create-checkout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        dealId: p.dealId,
+                        siteName: p.siteName,
+                        totalPence: Math.round(p.total * 100),
+                        vatPence: Math.round(p.vat * 100),
+                        lenderStripeAccountId: ''
+                    })
+                });
+                const data = await res.json();
+                if (data && data.url) {
+                    window.location.href = data.url;
+                } else {
+                    showToast('Stripe checkout endpoint ready — add your STRIPE_SECRET_KEY in Netlify to go live.', 'error');
+                }
+            } catch (err) {
+                showToast('Connect your Netlify Function + Stripe keys (see Setup Guide) to launch live card checkout.', 'error');
+            }
         }
 
         function renderPasses() {
             const container = document.getElementById('passes-list');
             const passes = readStore(STORAGE_KEYS.passes, []);
             if (passes.length === 0) {
-                container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No Gate Passes issued yet. Book a live warehouse listing to generate your first Gate Pass.</div>';
+                container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No contracts yet. Click <strong>Book &amp; Contract</strong> on any warehouse listing to create your first dual-signed agreement.</div>';
                 return;
             }
-            container.innerHTML = passes.map(p => `
+            container.innerHTML = passes.map(p => {
+                const isBothSigned = p.status === 'BOTH_SIGNED';
+                const statusBadge = isBothSigned
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; BOTH SIGNED — READY FOR STRIPE</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">AWAITING SELLER SIGNATURE</span>';
+
+                return `
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <div class="text-xs font-black text-emerald-700">${p.dealId} &middot; ${p.issuedAt}</div>
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black text-emerald-700">${p.dealId} &middot; ${p.issuedAt}</span>
+                            ${statusBadge}
+                        </div>
                         <div class="font-black text-slate-900 text-base">${p.siteName}</div>
                         <div class="text-xs text-slate-600">${p.location} &middot; Start: <strong>${p.startDate || 'Flexible'}</strong> &middot; HGV: <strong>${p.hgv}</strong> &middot; ${p.pallets} pallets &middot; ${p.days} day(s)</div>
                         <div class="text-[11px] text-slate-500">Cargo: ${p.cargo}</div>
+                        <div class="text-[11px] text-slate-600 pt-1">
+                            <strong>Buyer Sig:</strong> <em>${p.buyerSignature || '—'}</em> &nbsp;&middot;&nbsp;
+                            <strong>Seller Sig:</strong> <em>${p.sellerSignature || 'Pending'}</em>
+                        </div>
                     </div>
                     <div class="text-left sm:text-right shrink-0 space-y-2">
                         <div>
                             <div class="font-black text-lg text-slate-900">£${p.total.toFixed(2)}</div>
                             <div class="text-[11px] text-slate-500">Ex-VAT £${p.subtotal.toFixed(2)} + VAT £${p.vat.toFixed(2)}</div>
                         </div>
-                        <button type="button" onclick="printSinglePass('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Print Gate Pass</button>
+                        <div class="flex flex-wrap sm:justify-end gap-2">
+                            ${!isBothSigned ? `<button type="button" onclick="openSellerSignModal('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Sign as Seller</button>` : `<button type="button" onclick="proceedToStripe('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Pay via Stripe &rarr;</button>`}
+                            <button type="button" onclick="printSinglePass('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Print</button>
+                        </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
-        // Print ONLY the selected single Gate Pass (prevents other deals from showing)
         function printSinglePass(dealId) {
             const passes = readStore(STORAGE_KEYS.passes, []);
             const p = passes.find(x => x.dealId === dealId);
@@ -1108,15 +1266,15 @@
                 <div style="border: 2px solid #0f172a; border-radius: 16px; padding: 28px; max-width: 680px; margin: 0 auto; font-family: 'Inter', sans-serif; color: #0f172a;">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px;">
                         <div>
-                            <div style="font-size: 20px; font-weight: 900;">FlexBay UK — Official Gate Pass</div>
-                            <div style="font-size: 12px; color: #475569; margin-top: 2px;">B2B Flexible Warehouse &amp; Cross-Dock Exchange</div>
+                            <div style="font-size: 20px; font-weight: 900;">FlexBay UK — Contract &amp; Gate Pass</div>
+                            <div style="font-size: 12px; color: #475569; margin-top: 2px;">B2B Flexible Warehouse Licence Agreement</div>
                         </div>
                         <div style="text-align: right;">
                             <div style="font-size: 15px; font-weight: 900; color: #047857;">${p.dealId}</div>
                             <div style="font-size: 11px; color: #64748b;">Issued: ${p.issuedAt}</div>
                         </div>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; font-size: 13px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 13px;">
                         <div>
                             <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Site / Warehouse</div>
                             <div style="font-weight: 800; margin-top: 2px;">${p.siteName}</div>
@@ -1128,8 +1286,21 @@
                             <div style="color: #334155;">Start: ${p.startDate || 'Flexible'} &middot; ${p.pallets} pallets &middot; ${p.days} day(s)</div>
                         </div>
                     </div>
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px;">
-                        <span style="font-weight: 700; color: #475569;">Declared Cargo:</span> ${p.cargo}
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 12px;">
+                        <div><span style="font-weight: 700; color: #475569;">Agreed Card Terms:</span> ${p.cardTerms || 'Standard FlexBay UK Terms'}</div>
+                        <div style="margin-top: 4px;"><span style="font-weight: 700; color: #475569;">Declared Cargo:</span> ${p.cargo}</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px;">
+                        <div>
+                            <div style="font-weight: 700; color: #64748b;">Buyer Signature</div>
+                            <div style="font-style: italic; font-size: 15px; font-weight: 700; margin-top: 2px;">${p.buyerSignature || '—'}</div>
+                            <div style="font-size: 10px; color: #64748b;">${p.buyerSignedAt || ''}</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; color: #64748b;">Seller Signature</div>
+                            <div style="font-style: italic; font-size: 15px; font-weight: 700; margin-top: 2px;">${p.sellerSignature || 'Pending'}</div>
+                            <div style="font-size: 10px; color: #64748b;">${p.sellerSignedAt || ''}</div>
+                        </div>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #e2e8f0; padding-top: 16px;">
                         <div style="font-size: 12px; color: #475569;">Ex-VAT: £${p.subtotal.toFixed(2)} &middot; UK VAT: £${p.vat.toFixed(2)}</div>
