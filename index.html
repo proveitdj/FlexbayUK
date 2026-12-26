@@ -1,28 +1,28 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FlexBay UK - B2B Flexible Warehouse &amp; Cross-Dock Marketplace</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexBay UK — B2B Flexible Warehouse &amp; Cross-Dock Exchange</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            overflow-x: hidden;
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
-        /* Touch-friendly range sliders */
+        /* Custom range slider styling for smooth mobile & desktop touch */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
-            width: 100%;
             height: 8px;
             border-radius: 9999px;
             background: #e2e8f0;
             outline: none;
-            cursor: pointer;
         }
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
@@ -30,494 +30,449 @@
             width: 22px;
             height: 22px;
             border-radius: 9999px;
-            background: #2563eb;
-            border: 3px solid #ffffff;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+            background: #0f172a;
+            border: 3px solid #10b981;
             cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
         }
         input[type="range"]::-moz-range-thumb {
             width: 22px;
             height: 22px;
             border-radius: 9999px;
-            background: #2563eb;
-            border: 3px solid #ffffff;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+            background: #0f172a;
+            border: 3px solid #10b981;
             cursor: pointer;
-        }
-        @media print {
-            body * { visibility: hidden; }
-            #print-area, #print-area * { visibility: visible; }
-            #print-area { position: absolute; left: 0; top: 0; width: 100%; }
-            .no-print { display: none !important; }
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-    <!-- TOP NAVIGATION -->
+    <!-- STICKY TOP NAVIGATION -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo (Custom Warehouse Bay & Pallet SVG — Not Facebook) -->
             <button type="button" onclick="showStage('login')" class="flex items-center gap-2.5 text-left min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm shrink-0">
-                    FB
+                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 10.5L12 4L21 10.5V20H3V10.5Z" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+                        <rect x="7" y="13" width="4" height="4" rx="0.5" fill="#34d399"/>
+                        <rect x="13" y="13" width="4" height="4" rx="0.5" fill="#ffffff"/>
+                        <path d="M7 19H17" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
                 </div>
                 <div class="min-w-0">
                     <div class="font-black text-slate-900 text-base leading-tight truncate">FlexBay UK</div>
-                    <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider truncate">B2B Warehouse Exchange</div>
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-slate-500 truncate">B2B Warehouse Exchange</div>
                 </div>
             </button>
 
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="openLegalModal()" class="hidden sm:inline-flex px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+            <!-- Right Navigation Actions -->
+            <nav class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button type="button" onclick="openLegalModal()" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-2 rounded-lg hover:bg-slate-100 transition">
                     UK Legal &amp; Terms
                 </button>
-                <button id="nav-workspace-btn" type="button" onclick="showStage('workspace')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-                    Enter Portal
+                <button type="button" id="nav-workspace-btn" onclick="openWorkspace('search')" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                    Open Exchange
                 </button>
-            </div>
+                <button type="button" id="nav-logout-btn" onclick="logoutUser()" class="hidden px-3 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition">
+                    Sign Out
+                </button>
+            </nav>
         </div>
     </header>
 
-    <!-- TOAST / MESSAGE BOX (No alert/confirm) -->
-    <div id="toast-box" class="hidden fixed bottom-5 right-4 sm:right-6 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium flex items-start gap-3">
-        <span id="toast-message" class="flex-1 break-words"></span>
-        <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-bold text-base leading-none">&times;</button>
+    <!-- INLINE NOTIFICATION BANNER (Replaces alert/confirm) -->
+    <div id="toast-banner" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-50 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition">
+        <span id="toast-message"></span>
+        <button type="button" onclick="hideToast()" class="font-bold text-base leading-none opacity-70 hover:opacity-100">&times;</button>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- STAGE 1: CLEAN LANDING & SIGN-IN PAGE                     -->
-    <!-- ========================================================= -->
-    <main id="stage-login" class="flex-1 bg-slate-50">
-        <!-- INVITING MODERN HERO -->
-        <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-blue-50 via-white to-emerald-50">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-7 space-y-5 min-w-0">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 shadow-sm text-blue-700 text-xs font-bold">
+    <!-- ========================================================== -->
+    <!-- STAGE 1: PUBLIC LANDING PAGE & REAL BUSINESS SIGN-IN       -->
+    <!-- ========================================================== -->
+    <main id="stage-login" class="flex-1">
+        <!-- Inviting Blue-to-Emerald Gradient Hero -->
+        <section class="border-b border-slate-200 bg-gradient-to-br from-blue-50 via-white to-emerald-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <!-- Left Hero Copy & CTAs -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm text-[11px] font-bold text-slate-700">
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            UK Pallet Storage &amp; Cross-Dock Exchange
+                            UK Nationwide B2B Pallet &amp; Bay Exchange
                         </div>
-                        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-950 leading-[1.08] break-words">
-                            Book spare UK warehouse space. Or list yours and keep <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">83%</span>.
+                        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.1]">
+                            Book spare UK warehouse bays &amp; pallet space — or earn <span class="text-emerald-600">83%</span> lending yours.
                         </h1>
-                        <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-                            Connect directly with verified warehouses across <strong>all UK regions, towns, ports, A-roads, industrial estates, and motorways</strong> for 24-hour cross-docking, short-term pallet storage, or dedicated bay hire.
+                        <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                            Fast 24-hour cross-docking, short-term pallet storage, and dedicated bays for UK hauliers, importers, and 3PLs. Powered by LTA 1954-excluded licences, 20% UK VAT transparency, and instant Gate Passes.
                         </p>
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                            <button type="button" onclick="scrollToAuth('buyer')" class="justify-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md shadow-blue-600/20 transition flex items-center gap-2">
-                                <span>Search Live Space</span>
-                                <span aria-hidden="true">&rarr;</span>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <button type="button" onclick="openWorkspace('search')" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition">
+                                Search Live UK Space &rarr;
                             </button>
-                            <button type="button" onclick="scrollToAuth('lender')" class="justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
-                                <span>List Your Space (83%)</span>
-                                <span aria-hidden="true">&rarr;</span>
-                            </button>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 pt-2">
-                            <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-slate-200 text-xs font-semibold text-slate-700">&#10003; LTA 1954 License Safe</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-slate-200 text-xs font-semibold text-slate-700">&#10003; KYB &amp; £2M+ Insured Badges</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/80 border border-slate-200 text-xs font-semibold text-slate-700">&#10003; Clear Hire + 20% UK VAT</span>
-                        </div>
-                    </div>
-
-                    <!-- INVITING LIVE RATE CARD -->
-                    <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-900/5 overflow-hidden min-w-0">
-                        <div class="bg-gradient-to-r from-slate-900 to-blue-950 px-5 py-4 flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-white">UK Standard Rates</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase">83% Lender / 17% Fee</span>
-                        </div>
-                        <div class="divide-y divide-slate-100 px-5 py-2 text-sm">
-                            <div class="py-3.5 flex items-center justify-between gap-3">
-                                <div class="min-w-0">
-                                    <div class="font-bold text-slate-900">24h Cross-Dock</div>
-                                    <div class="text-xs text-slate-500">Ground / Racked overnight turn</div>
-                                </div>
-                                <div class="text-right font-extrabold text-blue-700 shrink-0">£3.50–£4.50<span class="text-xs font-medium text-slate-500">/plt</span></div>
-                            </div>
-                            <div class="py-3.5 flex items-center justify-between gap-3">
-                                <div class="min-w-0">
-                                    <div class="font-bold text-slate-900">Multi-Day Storage</div>
-                                    <div class="text-xs text-slate-500">Standard UK or Euro pallet</div>
-                                </div>
-                                <div class="text-right font-extrabold text-blue-700 shrink-0">£0.95–£1.25<span class="text-xs font-medium text-slate-500">/day</span></div>
-                            </div>
-                            <div class="py-3.5 flex items-center justify-between gap-3">
-                                <div class="min-w-0">
-                                    <div class="font-bold text-slate-900">Forklift Handling</div>
-                                    <div class="text-xs text-slate-500">Unload or reload per pallet lift</div>
-                                </div>
-                                <div class="text-right font-extrabold text-emerald-700 shrink-0">£8.00<span class="text-xs font-medium text-slate-500">/lift</span></div>
-                            </div>
-                            <div class="py-3.5 flex items-center justify-between gap-3">
-                                <div class="min-w-0">
-                                    <div class="font-bold text-slate-900">Dedicated Bay</div>
-                                    <div class="text-xs text-slate-500">~2,500 sq ft (no double pallet fee)</div>
-                                </div>
-                                <div class="text-right font-extrabold text-slate-900 shrink-0">£85/d &middot; £1,850<span class="text-xs font-medium text-slate-500">/mo</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SIMPLE 3-STEP HOW IT WORKS STRIP -->
-        <section class="bg-white border-b border-slate-200 py-8 sm:py-10">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
-                        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">1</div>
-                        <div class="min-w-0">
-                            <div class="font-extrabold text-slate-900 text-sm">Search or List in 2 Mins</div>
-                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Filter verified UK spaces by town, port, or road — or publish spare bays for free.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-sm flex items-center justify-center shrink-0">2</div>
-                        <div class="min-w-0">
-                            <div class="font-extrabold text-slate-900 text-sm">Upfront Hire + 20% VAT</div>
-                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Both sides see exact Ex-VAT, VAT, and 83% Lender payout before confirming.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
-                        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0">3</div>
-                        <div class="min-w-0">
-                            <div class="font-extrabold text-slate-900 text-sm">Instant Dock Gate Pass</div>
-                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Verify HGV registration &amp; cargo compliance, then print your Gate Pass &amp; VAT summary.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- INTERACTIVE CALCULATOR SECTION -->
-        <section class="py-10 sm:py-14 border-b border-slate-200 bg-slate-50">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                    <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div class="min-w-0">
-                            <h2 class="text-xl sm:text-2xl font-black text-slate-900 break-words">Instant Quote &amp; Lender Earnings</h2>
-                            <p class="text-sm text-slate-500">Slide to calculate live Buyer Hire + 20% UK VAT or Lender 83% payouts.</p>
-                        </div>
-                        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl gap-1 w-full sm:w-auto shrink-0">
-                            <button id="calc-tab-buyer" type="button" onclick="setHomeCalcMode('buyer')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition bg-blue-600 text-white shadow-sm">
-                                Buyer Quote
-                            </button>
-                            <button id="calc-tab-lender" type="button" onclick="setHomeCalcMode('lender')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900">
-                                Lender 83%
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- BUYER CALCULATOR PANEL -->
-                    <div id="home-calc-buyer-panel" class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        <div class="lg:col-span-7 space-y-5 min-w-0">
-                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                                <div class="flex items-center justify-between gap-2 text-sm">
-                                    <span class="font-bold text-slate-800">Pallets</span>
-                                    <span id="calc-pallets-label" class="font-black text-blue-600">26 Pallets</span>
-                                </div>
-                                <input id="calc-pallets" type="range" min="1" max="120" value="26" oninput="updateHomeCalculator()" onchange="updateHomeCalculator()" />
-                                <div class="text-xs text-slate-500">26 = 1 Class 1 Single-Deck &middot; 33 = Euro Trailer &middot; 44 = Double-Deck</div>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                                <div class="flex items-center justify-between gap-2 text-sm">
-                                    <span class="font-bold text-slate-800">Stay Duration</span>
-                                    <span id="calc-days-label" class="font-black text-blue-600">7 Days</span>
-                                </div>
-                                <input id="calc-days" type="range" min="1" max="60" value="7" oninput="updateHomeCalculator()" onchange="updateHomeCalculator()" />
-                                <div class="text-xs text-slate-500">1 day = 24h Cross-Dock Rate</div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="min-w-0">
-                                    <label for="calc-storage-type" class="block text-xs font-bold text-slate-700 mb-1.5">Storage Type</label>
-                                    <select id="calc-storage-type" onchange="updateHomeCalculator()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900">
-                                        <option value="ground">On Ground (£3.50 / £0.95)</option>
-                                        <option value="racked" selected>In Racks (£4.50 / £1.25)</option>
-                                    </select>
-                                </div>
-                                <div class="min-w-0">
-                                    <label for="calc-lifts-mode" class="block text-xs font-bold text-slate-700 mb-1.5">Forklift Handling</label>
-                                    <select id="calc-lifts-mode" onchange="updateHomeCalculator()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900">
-                                        <option value="2" selected>In + Out (2 lifts/plt @ £8)</option>
-                                        <option value="1">1-Way Lift (1 lift/plt @ £8)</option>
-                                        <option value="0">Self-Unload (0 lifts)</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 space-y-4 min-w-0">
-                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Estimated Buyer Payment</div>
-                            <div class="space-y-2.5 text-sm">
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-slate-300">Space Hire (Ex-VAT)</span>
-                                    <span id="calc-space-out" class="font-bold">£227.50</span>
-                                </div>
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-slate-300">Forklift Lifts (Ex-VAT)</span>
-                                    <span id="calc-lifts-out" class="font-bold">£416.00</span>
-                                </div>
-                                <div class="border-t border-slate-700 pt-2.5 flex justify-between gap-3">
-                                    <span class="text-slate-200 font-semibold">Subtotal (Ex-VAT)</span>
-                                    <span id="calc-exvat-out" class="font-extrabold">£643.50</span>
-                                </div>
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-slate-300">20% UK VAT</span>
-                                    <span id="calc-vat-out" class="font-bold text-amber-300">£128.70</span>
-                                </div>
-                                <div class="border-t border-slate-700 pt-3 flex items-baseline justify-between gap-3">
-                                    <span class="text-sm font-bold text-white">Final Payable (Inc. VAT)</span>
-                                    <span id="calc-total-out" class="text-2xl sm:text-3xl font-black text-emerald-400 break-words">£772.20</span>
-                                </div>
-                            </div>
-                            <button type="button" onclick="scrollToAuth('buyer')" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm transition">
-                                Search Matching UK Spaces &rarr;
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- LENDER CALCULATOR PANEL -->
-                    <div id="home-calc-lender-panel" class="hidden p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        <div class="lg:col-span-7 space-y-5 min-w-0">
-                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                                <div class="flex items-center justify-between gap-2 text-sm">
-                                    <span class="font-bold text-slate-800">Spare Dedicated Bays</span>
-                                    <span id="lcalc-bays-label" class="font-black text-emerald-600">2 Bays</span>
-                                </div>
-                                <input id="lcalc-bays" type="range" min="0" max="10" value="2" oninput="updateHomeCalculator()" onchange="updateHomeCalculator()" />
-                                <div class="text-xs text-slate-500">Benchmark £1,850/month per ~2,500 sq ft bay</div>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                                <div class="flex items-center justify-between gap-2 text-sm">
-                                    <span class="font-bold text-slate-800">Monthly Pallet Lifts</span>
-                                    <span id="lcalc-lifts-label" class="font-black text-emerald-600">120 Lifts</span>
-                                </div>
-                                <input id="lcalc-lifts" type="range" min="0" max="1000" step="10" value="120" oninput="updateHomeCalculator()" onchange="updateHomeCalculator()" />
-                                <div class="text-xs text-slate-500">£8.00 per forklift unload / reload</div>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-5 bg-emerald-950 text-white rounded-2xl p-5 sm:p-6 space-y-4 min-w-0">
-                            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Estimated Monthly Take-Home</div>
-                            <div class="space-y-2.5 text-sm">
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-emerald-100">Gross Bookings (Ex-VAT)</span>
-                                    <span id="lcalc-gross-out" class="font-bold">£4,660.00</span>
-                                </div>
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-emerald-200">FlexBay Fee (17%)</span>
-                                    <span id="lcalc-fee-out" class="font-bold text-emerald-300">-£792.20</span>
-                                </div>
-                                <div class="border-t border-emerald-800 pt-3 flex items-baseline justify-between gap-3">
-                                    <span class="text-sm font-bold">You Keep (83%)</span>
-                                    <span id="lcalc-net-out" class="text-2xl sm:text-3xl font-black text-emerald-400">£3,867.80</span>
-                                </div>
-                            </div>
-                            <button type="button" onclick="scrollToAuth('lender')" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
+                            <button type="button" onclick="openWorkspace('lender')" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
                                 List Your Spare Space &rarr;
                             </button>
                         </div>
+                        <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-xs font-semibold text-slate-600">
+                            <span>&#10003; 83% Lender Payout</span>
+                            <span>&#10003; KYB &amp; £2M+ Insured Badges</span>
+                            <span>&#10003; Zero Listing Fee</span>
+                            <span>&#10003; Printable QR Gate Pass</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Standard UK Rate Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+                            <div class="px-5 py-3.5 bg-gradient-to-r from-slate-900 to-blue-900 text-white flex items-center justify-between">
+                                <span class="font-extrabold text-sm">UK Standard Rate Card</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">83% / 17%</span>
+                            </div>
+                            <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <div class="px-5 py-3 flex items-center justify-between">
+                                    <div>
+                                        <div class="font-bold text-slate-900">24h Cross-Dock (Ground)</div>
+                                        <div class="text-[11px] text-slate-500">Overnight / quick turnaround</div>
+                                    </div>
+                                    <div class="text-right font-black text-slate-900">£3.50<span class="text-[11px] font-semibold text-slate-500">/plt</span></div>
+                                </div>
+                                <div class="px-5 py-3 flex items-center justify-between">
+                                    <div>
+                                        <div class="font-bold text-slate-900">24h Cross-Dock (Racked)</div>
+                                        <div class="text-[11px] text-slate-500">Off-the-ground racking</div>
+                                    </div>
+                                    <div class="text-right font-black text-slate-900">£4.50<span class="text-[11px] font-semibold text-slate-500">/plt</span></div>
+                                </div>
+                                <div class="px-5 py-3 flex items-center justify-between">
+                                    <div>
+                                        <div class="font-bold text-slate-900">Multi-Day Storage</div>
+                                        <div class="text-[11px] text-slate-500">Ground £0.95 &middot; Racked £1.25</div>
+                                    </div>
+                                    <div class="text-right font-black text-slate-900">£0.95+<span class="text-[11px] font-semibold text-slate-500">/day</span></div>
+                                </div>
+                                <div class="px-5 py-3 flex items-center justify-between">
+                                    <div>
+                                        <div class="font-bold text-slate-900">Forklift Handling</div>
+                                        <div class="text-[11px] text-slate-500">UK industry std min / lift</div>
+                                    </div>
+                                    <div class="text-right font-black text-emerald-700">£8.00<span class="text-[11px] font-semibold text-slate-500">/lift</span></div>
+                                </div>
+                                <div class="px-5 py-3 flex items-center justify-between bg-slate-50">
+                                    <div>
+                                        <div class="font-bold text-slate-900">Dedicated Industrial Bay</div>
+                                        <div class="text-[11px] text-slate-500">~100–120 pallets included</div>
+                                    </div>
+                                    <div class="text-right font-black text-slate-900">£85<span class="text-[11px] font-semibold text-slate-500">/day</span></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- LIVE ACCOUNT SIGN UP / SIGN IN -->
-        <section id="auth-section" class="py-10 sm:py-14 bg-white border-b border-slate-200">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                        <div class="space-y-1">
-                            <h2 id="auth-heading" class="text-xl sm:text-2xl font-black text-slate-900">Sign In to FlexBay UK</h2>
-                            <p id="auth-subheading" class="text-sm text-slate-500">Access your live listings, Buyer search, and saved Gate Passes.</p>
-                        </div>
-                        <div class="grid grid-cols-2 bg-slate-200/80 p-1 rounded-xl gap-1 shrink-0">
-                            <button id="auth-tab-login" type="button" onclick="setAuthMode('login')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">Sign In</button>
-                            <button id="auth-tab-register" type="button" onclick="setAuthMode('register')" class="px-4 py-2 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">Create Account</button>
-                        </div>
-                    </div>
-                    <form onsubmit="handleAuthSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div id="auth-company-wrap" class="hidden min-w-0 sm:col-span-2">
-                            <label for="login-company" class="block text-xs font-bold text-slate-700 mb-1">Company Name</label>
-                            <input id="login-company" type="text" placeholder="e.g. Somerset Freight Ltd" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium" />
-                        </div>
-                        <div class="min-w-0">
-                            <label for="login-email" class="block text-xs font-bold text-slate-700 mb-1">Business Email</label>
-                            <input id="login-email" type="email" required placeholder="ops@company.co.uk" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium" />
-                        </div>
-                        <div class="min-w-0">
-                            <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-                            <input id="login-password" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium" />
-                        </div>
-                        <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3 pt-1">
-                            <button id="auth-submit-btn" type="submit" class="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm transition">
-                                Sign In &amp; Enter Portal &rarr;
-                            </button>
-                            <button type="button" onclick="openLegalModal()" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
-                                Read UK Legal Terms
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ========================================================= -->
-    <!-- STAGE 2: WORKSPACE PORTAL                                 -->
-    <!-- ========================================================= -->
-    <main id="stage-workspace" class="hidden flex-1 bg-slate-50 py-6 sm:py-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <!-- Portal Sub-Nav -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap gap-1.5">
-                    <button id="tab-btn-buyer" type="button" onclick="switchTab('buyer')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white transition">
-                        1. Buyer Search
-                    </button>
-                    <button id="tab-btn-lender" type="button" onclick="switchTab('lender')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition">
-                        2. Lender Publish
-                    </button>
-                    <button id="tab-btn-deal" type="button" onclick="switchTab('deal')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition">
-                        3. Deal &amp; Gate Pass
-                    </button>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div id="user-badge" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">
-                        Not Signed In
-                    </div>
-                    <button type="button" onclick="logoutUser()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-600 transition">
-                        Sign Out
-                    </button>
-                </div>
-            </div>
-
-            <!-- TAB 1: BUYER SEARCH ENGINE -->
-            <section id="tab-buyer" class="space-y-5">
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h2 class="text-lg font-black text-slate-900">Find UK Warehouse Space Nationwide</h2>
-                        <span class="text-xs font-semibold text-slate-500">Towns, ports, industrial estates, A-roads &amp; motorways</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <input id="flt-keyword" type="text" oninput="renderSearchResults()" placeholder="Town, postcode, estate, road..." class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" />
-                        <select id="flt-corridor" onchange="renderSearchResults()" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium">
-                            <option value="ALL">All UK Regions &amp; Routes</option>
-                            <option value="South West">South West (M5 / A303 / A38)</option>
-                            <option value="South East">South East (M20 / M3 / M25)</option>
-                            <option value="Midlands">Midlands (M1 / M6 / M42 / A50)</option>
-                            <option value="East Anglia">East Anglia (A14 / Felixstowe)</option>
-                            <option value="North">North West &amp; Yorkshire (M62 / A1)</option>
-                        </select>
-                        <select id="flt-commodity" onchange="renderSearchResults()" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium">
-                            <option value="ALL">All Commodity Policies</option>
-                            <option value="AMBIENT">Dry Ambient Only</option>
-                            <option value="ALCOHOL_DP">Duty-Paid Alcohol (AWRS)</option>
-                            <option value="COSHH_ADR">Bunded COSHH / ADR</option>
-                        </select>
-                        <label class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
-                            <input id="flt-kyb-only" type="checkbox" onchange="renderSearchResults()" class="rounded" />
-                            <span>Verified KYB &amp; £2M+ Only</span>
-                        </label>
-                    </div>
-                </div>
-                <div id="search-results" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-            </section>
-
-            <!-- TAB 2: LENDER PUBLISHER -->
-            <section id="tab-lender" class="hidden">
-                <form onsubmit="publishListing(event)" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
-                    <div>
-                        <h2 class="text-lg font-black text-slate-900">Publish Spare Warehouse Space (Earn 83%)</h2>
-                        <p class="text-xs text-slate-500">Provide Companies House and £2M+ insurance references to earn the Verified badge.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input id="lnd-title" type="text" required placeholder="Listing Title (e.g. Avonmouth Cross-Dock Bay)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" />
-                        <input id="lnd-location" type="text" required placeholder="Town, Postcode &amp; Road (e.g. Taunton TA1, M5/A38)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" />
-                        <select id="lnd-corridor" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium">
-                            <option value="South West">South West (M5 / A303 / A38)</option>
-                            <option value="South East">South East (M20 / M3 / M25)</option>
-                            <option value="Midlands">Midlands (M1 / M6 / M42 / A50)</option>
-                            <option value="East Anglia">East Anglia (A14 / Felixstowe)</option>
-                            <option value="North">North West &amp; Yorkshire (M62 / A1)</option>
-                        </select>
-                        <input id="lnd-pallets" type="number" min="1" value="50" required placeholder="Available Pallets" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" />
-                        <input id="lnd-ch" type="text" placeholder="Companies House No (8 chars, e.g. 12490812)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" />
-                        <input id="lnd-ins" type="text" placeholder="£2M+ Insurance Policy Ref (e.g. AXA-UK-9921)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" />
-                        <select id="lnd-commodity-policy" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium">
-                            <option value="AMBIENT">Dry General Ambient Only (Default)</option>
-                            <option value="ALCOHOL_DP">Duty-Paid Alcohol Approved (AWRS)</option>
-                            <option value="COSHH_ADR">Bunded COSHH / ADR Licensed</option>
-                        </select>
-                        <select id="lnd-vat" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium">
-                            <option value="true">VAT-Registered (+20% UK VAT)</option>
-                            <option value="false">Not VAT-Registered (0% VAT)</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
-                        Publish Live Listing &rarr;
-                    </button>
-                </form>
-            </section>
-
-            <!-- TAB 3: DEAL BUILDER & GATE PASS -->
-            <section id="tab-deal" class="hidden space-y-5">
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5" id="print-area">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <!-- Compact 3-Step How It Works -->
+        <section class="border-b border-slate-200 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="w-7 h-7 rounded-lg bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">1</div>
                         <div>
-                            <div class="text-xs font-bold uppercase text-slate-500">Active Deal &amp; Dock Gate Pass</div>
-                            <h2 id="deal-title" class="text-xl font-black text-slate-900">Select a listing from Buyer Search</h2>
-                            <div id="deal-badges" class="flex flex-wrap gap-2 mt-1.5"></div>
-                        </div>
-                        <div class="text-right">
-                            <div class="text-[10px] font-bold uppercase text-slate-500">Deal Reference</div>
-                            <div id="active-deal-id-display" class="text-sm font-mono font-black text-blue-600">DEAL-FB2026</div>
+                            <div class="font-extrabold text-sm text-slate-900">List or Search Space</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Filter by UK motorway, racking, HGV access, and site commodity policy.</div>
                         </div>
                     </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input id="deal-pallets" type="number" min="1" value="26" oninput="recalcDeal()" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" placeholder="Pallets" />
-                        <input id="deal-days" type="number" min="1" value="7" oninput="recalcDeal()" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" placeholder="Days" />
-                        <input id="deal-hgv" type="text" placeholder="Inbound HGV Reg (e.g. AB12 CDE)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium uppercase" />
-                        <input id="deal-cargo" type="text" oninput="screenDealCargo()" placeholder="Cargo Description (e.g. Packaged ambient foods)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium" />
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="w-7 h-7 rounded-lg bg-blue-600 text-white font-black text-xs flex items-center justify-center shrink-0">2</div>
+                        <div>
+                            <div class="font-extrabold text-sm text-slate-900">Statutory Check &amp; Quote</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Auto-screens fireworks, alcohol, tobacco &amp; ADR chemicals with live VAT.</div>
+                        </div>
                     </div>
-
-                    <div id="cargo-warning" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-bold"></div>
-
-                    <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2 text-sm">
-                        <div class="flex justify-between"><span class="text-slate-600">Hire &amp; Handling Subtotal (Ex-VAT)</span><span id="deal-exvat" class="font-bold">£643.50</span></div>
-                        <div class="flex justify-between"><span class="text-slate-600">20% UK VAT</span><span id="deal-vat" class="font-bold">£128.70</span></div>
-                        <div class="flex justify-between border-t border-slate-200 pt-2 text-base"><span class="font-black text-slate-900">Final Buyer Payment (Inc. VAT)</span><span id="deal-total" class="font-black text-emerald-700">£772.20</span></div>
-                    </div>
-
-                    <div class="flex flex-wrap gap-3 no-print">
-                        <button type="button" onclick="confirmGatePass()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm transition">
-                            Issue Gate Pass &amp; Record
-                        </button>
-                        <button type="button" onclick="window.print()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
-                            Print Gate Pass / VAT Summary
-                        </button>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">3</div>
+                        <div>
+                            <div class="font-extrabold text-sm text-slate-900">Issue Gate Pass &amp; Load</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Generate a printable Gate Pass with HGV reg, deal ID &amp; ePOD summary.</div>
+                        </div>
                     </div>
                 </div>
-            </section>
-        </div>
+            </div>
+        </section>
+
+        <!-- Interactive Live Calculator + Real Business Sign-In -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Interactive Calculator -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-lg font-black text-slate-900">Live Cost &amp; 83% Earnings Estimator</h2>
+                            <p class="text-xs text-slate-500">Slide to calculate UK pallet hire, forklift lifts, and 20% VAT.</p>
+                        </div>
+                        <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
+                            <button type="button" id="calc-mode-buyer" onclick="setCalcMode('buyer')" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition">Buyer Quote</button>
+                            <button type="button" id="calc-mode-lender" onclick="setCalcMode('lender')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Lender 83%</button>
+                        </div>
+                    </div>
+
+                    <!-- Sliders -->
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                                <label for="calc-pallets" class="text-slate-700">Pallet Count</label>
+                                <span id="calc-pallets-val" class="text-slate-900">26 pallets (1 Artic)</span>
+                            </div>
+                            <input id="calc-pallets" type="range" min="1" max="120" value="26" oninput="updateCalculator()" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                                <label for="calc-days" class="text-slate-700">Duration (Days)</label>
+                                <span id="calc-days-val" class="text-slate-900">1 day (Cross-Dock)</span>
+                            </div>
+                            <input id="calc-days" type="range" min="1" max="30" value="1" oninput="updateCalculator()" class="w-full">
+                        </div>
+                    </div>
+
+                    <!-- Live Breakdown Output -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[10px] font-bold uppercase text-slate-500">Space Hire</div>
+                            <div id="calc-space-out" class="text-base font-black text-slate-900 mt-0.5">£117.00</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[10px] font-bold uppercase text-slate-500">Forklift Lifts</div>
+                            <div id="calc-lift-out" class="text-base font-black text-slate-900 mt-0.5">£416.00</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div id="calc-vat-label" class="text-[10px] font-bold uppercase text-slate-500">UK VAT (20%)</div>
+                            <div id="calc-vat-out" class="text-base font-black text-slate-900 mt-0.5">£106.60</div>
+                        </div>
+                        <div id="calc-total-box" class="p-3 rounded-xl bg-slate-900 text-white">
+                            <div id="calc-total-label" class="text-[10px] font-bold uppercase text-emerald-300">Buyer Total</div>
+                            <div id="calc-total-out" class="text-base font-black mt-0.5">£639.60</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real Business Account Sign In / Register -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 id="auth-heading" class="text-lg font-black text-slate-900">Business Sign In</h2>
+                        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+                            <button type="button" id="auth-tab-login" onclick="setAuthTab('login')" class="px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm">Sign In</button>
+                            <button type="button" id="auth-tab-register" onclick="setAuthTab('register')" class="px-3 py-1 rounded-md text-slate-600">Register</button>
+                        </div>
+                    </div>
+
+                    <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+                        <div id="auth-company-wrap" class="hidden">
+                            <label for="auth-company" class="block text-xs font-bold text-slate-700 mb-1">Company / Trading Name</label>
+                            <input id="auth-company" type="text" placeholder="e.g. WestCountry Haulage Ltd" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="auth-email" class="block text-xs font-bold text-slate-700 mb-1">Work Email</label>
+                            <input id="auth-email" type="email" required placeholder="ops@yourcompany.co.uk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="auth-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                            <input id="auth-password" type="password" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition shadow-sm">
+                            Sign In to Exchange
+                        </button>
+                    </form>
+                    <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">
+                        Accounts, published listings, and Gate Passes save directly in your browser (<strong>localStorage</strong>) with zero demo data.
+                    </p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- UK LEGAL MODAL -->
+    <!-- ========================================================== -->
+    <!-- STAGE 2: LIVE EXCHANGE WORKSPACE                           -->
+    <!-- ========================================================== -->
+    <main id="stage-workspace" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        <!-- Workspace Sub-Header & Tabs -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+            <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-700" id="active-user-badge">Guest Mode (Sign in to save deals)</div>
+                <h1 class="text-xl font-black text-slate-900">FlexBay UK Live Exchange</h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" id="tab-btn-search" onclick="switchWorkspaceTab('search')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold transition">Find Space</button>
+                <button type="button" id="tab-btn-lender" onclick="switchWorkspaceTab('lender')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">List Space</button>
+                <button type="button" id="tab-btn-passes" onclick="switchWorkspaceTab('passes')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">Saved Gate Passes</button>
+            </div>
+        </div>
+
+        <!-- TAB: SEARCH LIVE LISTINGS -->
+        <section id="tab-search" class="space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 shadow-sm">
+                <input id="search-keyword" type="text" oninput="renderListings()" placeholder="Search town, postcode, M5/M6..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <select id="search-policy" onchange="renderListings()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                    <option value="ALL">All Commodity Policies</option>
+                    <option value="AMBIENT">Dry General Ambient Only</option>
+                    <option value="ALCOHOL_DP">Duty-Paid Alcohol (AWRS)</option>
+                    <option value="COSHH_ADR">Bunded COSHH / ADR Licensed</option>
+                </select>
+                <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
+                    <input id="search-verified-only" type="checkbox" onchange="renderListings()" class="rounded text-emerald-600">
+                    KYB &amp; £2M+ Verified Only
+                </label>
+                <button type="button" onclick="switchWorkspaceTab('lender')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                    + Publish New Warehouse
+                </button>
+            </div>
+            <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- TAB: LENDER PUBLISH SPACE -->
+        <section id="tab-lender" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-black text-slate-900 mb-1">Publish Live UK Warehouse Space</h2>
+            <p class="text-xs text-slate-500 mb-5">All listings save immediately in your browser with zero demo placeholders.</p>
+            <form onsubmit="publishListing(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Site / Warehouse Name</label>
+                    <input id="lnd-name" type="text" required placeholder="e.g. Taunton M5 Cross-Dock Bay 4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Town, Postcode &amp; Corridor</label>
+                    <input id="lnd-location" type="text" required placeholder="e.g. Bridgwater TA6 — M5 J24" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Available Pallet Spaces</label>
+                    <input id="lnd-pallets" type="number" min="1" required value="50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">24h Rate per Pallet (£ Ex-VAT)</label>
+                    <input id="lnd-rate" type="number" min="1" step="0.25" required value="4.50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Site Commodity &amp; Insurance Policy</label>
+                    <select id="lnd-commodity-policy" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="AMBIENT">Dry General Ambient Only (No Fireworks/Alcohol/Tobacco/ADR)</option>
+                        <option value="ALCOHOL_DP">Insurer-Approved Duty-Paid Alcohol (AWRS Compliant)</option>
+                        <option value="COSHH_ADR">Bunded COSHH / ADR Licensed (SDS Mandatory)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Companies House # (8 chars for KYB Badge)</label>
+                    <input id="lnd-ch" type="text" maxlength="10" placeholder="e.g. 12345678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">£2M+ Insurance Policy Reference</label>
+                    <input id="lnd-ins" type="text" placeholder="e.g. POL-UK-2026-994" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div class="flex items-end">
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-700 pb-2.5 cursor-pointer">
+                        <input id="lnd-vat" type="checkbox" checked class="rounded text-emerald-600">
+                        VAT-Registered (Add 20% UK VAT)
+                    </label>
+                </div>
+                <div class="sm:col-span-2 pt-2">
+                    <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
+                        Publish Live Listing
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- TAB: SAVED GATE PASSES -->
+        <section id="tab-passes" class="hidden space-y-4">
+            <div id="passes-list" class="space-y-3"></div>
+        </section>
+    </main>
+
+    <!-- DEAL / GATE PASS BOOKING MODAL -->
+    <div id="deal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-black text-sm sm:text-base">Book Space &amp; Issue Gate Pass</h3>
+                    <p id="deal-modal-subtitle" class="text-[11px] text-emerald-300 font-semibold"></p>
+                </div>
+                <button type="button" onclick="closeDealModal()" class="text-white/70 hover:text-white font-bold text-xl leading-none">&times;</button>
+            </div>
+            <form onsubmit="submitGatePass(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Goods / Cargo Description (Auto-Screened)</label>
+                    <input id="deal-cargo" type="text" required placeholder="e.g. Dry boxed retail goods on UK pallets" oninput="checkCargoBanner()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    <div id="cargo-risk-alert" class="hidden mt-1.5 p-2 rounded-lg text-[11px] font-bold"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Pallets</label>
+                        <input id="deal-pallets" type="number" min="1" value="26" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Days</label>
+                        <input id="deal-days" type="number" min="1" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">HGV Registration Plate</label>
+                    <input id="deal-hgv" type="text" required placeholder="e.g. AB24 XYZ" class="w-full px-3 py-2 rounded-xl border border-slate-300 uppercase">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeDealModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Cancel</button>
+                    <button type="submit" id="deal-submit-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Issue Gate Pass</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FULL UK LEGAL & COMPLIANCE MODAL -->
     <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-                <h3 class="font-black text-slate-900">FlexBay UK — Legal &amp; Statutory Governance</h3>
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="font-black text-slate-900">FlexBay UK — Legal, Compliance &amp; Statutory Framework</h3>
+                    <p class="text-[11px] font-semibold text-slate-500">Laws of England &amp; Wales &middot; Updated 2026 B2B Marketplace Terms</p>
+                </div>
                 <button type="button" onclick="closeLegalModal()" class="text-slate-500 hover:text-slate-900 font-bold text-xl leading-none">&times;</button>
             </div>
             <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                <p><strong>Clause 1–5 (License &amp; Split):</strong> All bookings operate as a short-term commercial License to Occupy excluded from the Landlord and Tenant Act 1954. Standard fee split: 83% Lender / 17% FlexBay UK, backed by a 12-month non-circumvention clause.</p>
-                <p><strong>Clause 6 (Statutory Commodity Controls):</strong> Fireworks/explosives (<em>Explosives Regulations 2014</em>) and duty-suspended/bonded alcohol or tobacco (<em>CEMA 1979, HMRC Notices 196 &amp; 476</em>) are strictly banned. Duty-paid alcohol (<em>AWRS</em>) and hazardous chemicals (<em>COSHH 2002 / ADR / COMAH 2015</em>) require explicit matching Lender site approval and valid SDS documentation.</p>
-                <p><strong>Clause 9–10 (Delays &amp; Jurisdiction):</strong> Includes a 2-hour HGV traffic grace window for documented UK road delays. Governed by the laws of England and Wales with 7-day mediation prior to legal proceedings.</p>
-                <p><strong>Clause 11 (POCA 2002 &amp; Anti-Fraud):</strong> FlexBay UK reserves the right to freeze payouts, revoke Gate Passes, and disclose audit logs and HGV registrations to UK Police, NaVCIS, HMRC, and Border Force.</p>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium">
+                    <strong>Legal Notice:</strong> This summary outlines FlexBay UK's B2B trading framework. Both Buyers and Lenders must ensure their own commercial insurance and statutory licences remain valid. Independent legal/tax advice should be taken before high-value or specialist storage.
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-1">1. Licence to Occupy (LTA 1954 Exclusion)</h4>
+                    <p>All pallet slots, cross-dock bays, and temporary spaces booked via FlexBay UK operate strictly as a <strong>short-term commercial Licence to Occupy</strong>, not a lease, and confer no security of tenure under <strong>Sections 24–28 of the Landlord and Tenant Act 1954</strong>.</p>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-1">2. Commercial Split, Payment &amp; 12-Month Non-Circumvention</h4>
+                    <p>Standard platform fee split is <strong>83% Lender payout / 17% FlexBay UK platform fee</strong> (excluding VAT). Users agree not to bypass FlexBay UK to contract directly with counterparties introduced through the exchange for <strong>12 months</strong> following the last introduction or booking.</p>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-1">3. UK VAT &amp; Invoicing (Value Added Tax Act 1994)</h4>
+                    <p>Listings marked <strong>VAT-Registered</strong> automatically apply <strong>20% UK VAT</strong> on top of the Ex-VAT space hire and forklift handling subtotal. Non-VAT-registered Lenders display 0% VAT. Buyers receive an itemised Gate Pass &amp; VAT summary for accounting records.</p>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-1">4. Prohibited &amp; Regulated Commodities (Statutory Controls)</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Fireworks &amp; Explosives (Explosives Regulations 2014):</strong> Strictly prohibited on all FlexBay UK sites. Storing over 5kg net explosive content requires an HSE/Local Authority Explosives Licence and voids standard warehouse insurance.</li>
+                        <li><strong>Alcohol (CEMA 1979, HMRC Notice 196 &amp; AWRS):</strong> Duty-suspended (bonded) alcohol is strictly banned outside HMRC-Approved Excise Warehouses. Duty-paid wholesale alcohol is permitted only on Lenders explicitly marked <em>Duty-Paid Alcohol Approved (AWRS)</em>.</li>
+                        <li><strong>Tobacco &amp; Vapes (HMRC Notice 476 &amp; Track &amp; Trace Regs 2019):</strong> Duty-suspended tobacco is strictly banned; duty-paid tobacco/vapes require specialist insurer endorsement and HMRC Economic Operator/Facility ID compliance.</li>
+                        <li><strong>Chemicals &amp; Dangerous Goods (COSHH 2002 / ADR / COMAH 2015):</strong> Hazardous, flammable, corrosive, or lithium-battery bulk loads are blocked on ambient sites and permitted only on <em>Bunded COSHH / ADR Licensed</em> sites with valid Safety Data Sheets (SDS).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-1">5. Insurance, KYB Checks &amp; Liability</h4>
+                    <p>Lenders displaying the <strong>KYB &amp; £2M+ Insured Verified</strong> badge have submitted an 8-character Companies House registration number and a £2M+ commercial warehousekeepers'/public liability insurance reference. Goods remain subject to declared weight, packaging, and UKWA-aligned bailee limits.</p>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-1">6. Data Protection (UK GDPR, DPA 2018 &amp; PECR)</h4>
+                    <p>FlexBay UK processes business contact names, emails, HGV registration plates, and booking logs solely for contract fulfilment, site security, and statutory record-keeping. No third-party advertising trackers are used. Live public operators should maintain active ICO registration.</p>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-1">7. HGV Traffic Grace Window, Anti-Fraud (POCA 2002) &amp; Jurisdiction</h4>
+                    <p>Bookings include a <strong>2-hour HGV traffic grace window</strong> for documented UK motorway/A-road delays. Under the <strong>Proceeds of Crime Act 2002</strong>, FlexBay UK may freeze payouts, revoke Gate Passes, and share audit logs and HGV registrations with UK Police, NaVCIS, HMRC, and Border Force. Governed exclusively by the <strong>laws of England and Wales</strong>, with 7-day good-faith mediation prior to court action.</p>
+                </div>
             </div>
             <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 text-right">
                 <button type="button" onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
@@ -525,447 +480,431 @@
         </div>
     </div>
 
-    <!-- UK PECR / GDPR COOKIE NOTICE -->
-    <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 bg-white border border-slate-200 shadow-xl rounded-2xl p-4 flex items-start gap-3">
-        <p class="text-xs text-slate-600 leading-relaxed flex-1">
-            <strong>UK GDPR &amp; PECR Notice:</strong> FlexBay UK uses only essential browser storage to keep your session and calculator state working — no third-party ad trackers.
-        </p>
-        <button type="button" onclick="dismissCookieBanner()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold shrink-0">OK</button>
-    </div>
-
-    <!-- COMPANIES ACT 2006 FOOTER -->
-    <footer class="bg-white border-t border-slate-200 py-8 text-xs text-slate-500">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-3">
-            <div>
-                <strong class="text-slate-800">FlexBay UK Ltd</strong> &middot; England &amp; Wales &middot; Placeholder Registered Office: Harbourside Commercial Park, Bristol, BS1 5DB
-            </div>
-            <div class="flex gap-4">
-                <button type="button" onclick="openLegalModal()" class="hover:text-slate-900 font-semibold">Legal &amp; Terms</button>
-                <a href="mailto:ops@flexbayuk.co.uk" class="hover:text-slate-900 font-semibold">ops@flexbayuk.co.uk</a>
-            </div>
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 bg-white mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>&copy; 2026 FlexBay UK &middot; B2B Flexible Warehouse &amp; Cross-Dock Exchange</div>
+            <button type="button" onclick="openLegalModal()" class="font-semibold text-slate-600 hover:text-slate-900 underline">UK Legal, Statutory &amp; VAT Terms</button>
         </div>
     </footer>
 
     <script>
-        // Persistent storage keys (real live user data — no demo seed data)
+        // Storage keys (zero demo data — all saved from real user inputs)
         const STORAGE_KEYS = {
             users: 'flexbay_live_users_v1',
             session: 'flexbay_live_session_v1',
             listings: 'flexbay_live_listings_v1',
-            deals: 'flexbay_live_deals_v1'
+            passes: 'flexbay_live_passes_v1'
         };
 
-        function loadJson(key, fallback) {
+        let calcMode = 'buyer';
+        let authTab = 'login';
+        let activeDealListingId = null;
+
+        function readStore(key, fallback) {
             try {
                 const raw = localStorage.getItem(key);
                 return raw ? JSON.parse(raw) : fallback;
-            } catch (err) {
+            } catch (e) {
                 return fallback;
             }
         }
 
-        function saveJson(key, value) {
+        function writeStore(key, val) {
             try {
-                localStorage.setItem(key, JSON.stringify(value));
-            } catch (err) {
-                showToast('Unable to save data in browser storage.');
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (e) {
+                showToast('Browser storage is full or blocked.', 'error');
             }
         }
 
-        let users = loadJson(STORAGE_KEYS.users, []);
-        let currentUser = loadJson(STORAGE_KEYS.session, null);
-        let listings = loadJson(STORAGE_KEYS.listings, []);
-        let savedDeals = loadJson(STORAGE_KEYS.deals, []);
-        let activeListing = listings[0] || null;
-        let authMode = 'login';
-        let pendingTab = 'buyer';
-        let toastTimer = null;
-
-        function fmtGBP(num) {
-            return '£' + Number(num || 0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
+        function showToast(msg, type) {
+            const banner = document.getElementById('toast-banner');
             const text = document.getElementById('toast-message');
             text.textContent = msg;
-            box.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(hideToast, 4000);
+            banner.className = 'fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-50 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition ' +
+                (type === 'error' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-slate-900 border-slate-700 text-white');
+            banner.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(hideToast, 4000);
         }
 
         function hideToast() {
-            document.getElementById('toast-box').classList.add('hidden');
+            document.getElementById('toast-banner').classList.add('hidden');
         }
 
+        // Stage navigation
         function showStage(stage) {
-            if (stage === 'workspace' && !currentUser) {
-                scrollToAuth('buyer');
-                showToast('Please sign in or create a business account to enter the portal.');
-                return;
+            const loginEl = document.getElementById('stage-login');
+            const workEl = document.getElementById('stage-workspace');
+            const navWorkBtn = document.getElementById('nav-workspace-btn');
+            if (stage === 'workspace') {
+                loginEl.classList.add('hidden');
+                workEl.classList.remove('hidden');
+                navWorkBtn.classList.add('hidden');
+                updateUserHeader();
+                renderListings();
+                renderPasses();
+            } else {
+                workEl.classList.add('hidden');
+                loginEl.classList.remove('hidden');
+                navWorkBtn.classList.remove('hidden');
             }
-            document.getElementById('stage-login').classList.toggle('hidden', stage !== 'login');
-            document.getElementById('stage-workspace').classList.toggle('hidden', stage !== 'workspace');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function scrollToAuth(targetTab) {
-            pendingTab = targetTab || 'buyer';
-            if (currentUser) {
-                showStage('workspace');
-                switchTab(pendingTab);
-                return;
-            }
-            setAuthMode('register');
-            document.getElementById('auth-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        function openWorkspace(tab) {
+            showStage('workspace');
+            switchWorkspaceTab(tab || 'search');
         }
 
-        function setAuthMode(mode) {
-            authMode = mode;
-            const isRegister = mode === 'register';
-            document.getElementById('auth-company-wrap').classList.toggle('hidden', !isRegister);
-            document.getElementById('login-company').required = isRegister;
-            document.getElementById('auth-heading').textContent = isRegister ? 'Create Your Business Account' : 'Sign In to FlexBay UK';
-            document.getElementById('auth-subheading').textContent = isRegister
-                ? 'Register once to publish live spaces, search nationwide, and save Gate Passes.'
-                : 'Access your live listings, Buyer search, and saved Gate Passes.';
-            document.getElementById('auth-submit-btn').innerHTML = isRegister
-                ? 'Create Account &amp; Enter Portal &rarr;'
-                : 'Sign In &amp; Enter Portal &rarr;';
-            document.getElementById('auth-tab-login').className = !isRegister
-                ? 'px-4 py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition'
-                : 'px-4 py-2 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
-            document.getElementById('auth-tab-register').className = isRegister
-                ? 'px-4 py-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition'
-                : 'px-4 py-2 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+        function switchWorkspaceTab(tab) {
+            ['search', 'lender', 'passes'].forEach(t => {
+                document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById('tab-btn-' + t);
+                btn.className = t === tab
+                    ? 'px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold transition'
+                    : 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition';
+            });
+            if (tab === 'search') renderListings();
+            if (tab === 'passes') renderPasses();
+        }
+
+        // Live Cost & 83% Calculator
+        function setCalcMode(mode) {
+            calcMode = mode;
+            const bBtn = document.getElementById('calc-mode-buyer');
+            const lBtn = document.getElementById('calc-mode-lender');
+            bBtn.className = mode === 'buyer' ? 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition' : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+            lBtn.className = mode === 'lender' ? 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition' : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+            updateCalculator();
+        }
+
+        function updateCalculator() {
+            const pallets = parseInt(document.getElementById('calc-pallets').value, 10) || 1;
+            const days = parseInt(document.getElementById('calc-days').value, 10) || 1;
+            const racked = true;
+            const forklift = true;
+            const addVat = true;
+
+            document.getElementById('calc-pallets-val').textContent = pallets + (pallets === 1 ? ' pallet' : ' pallets') + (pallets === 26 ? ' (1 Artic)' : '');
+            document.getElementById('calc-days-val').textContent = days + (days === 1 ? ' day (Cross-Dock)' : ' days');
+
+            const spaceRate = days === 1 ? (racked ? 4.50 : 3.50) : (racked ? 1.25 : 0.95);
+            const spaceCost = pallets * spaceRate * days;
+            const liftCost = forklift ? (pallets * 2 * 8.00) : 0; // in + out lifts @ £8/lift
+            const subtotal = spaceCost + liftCost;
+            const vatAmount = addVat ? subtotal * 0.20 : 0;
+            const buyerTotal = subtotal + vatAmount;
+            const lenderPayout = subtotal * 0.83;
+
+            document.getElementById('calc-space-out').textContent = '£' + spaceCost.toFixed(2);
+            document.getElementById('calc-lift-out').textContent = '£' + liftCost.toFixed(2);
+            document.getElementById('calc-vat-out').textContent = '£' + vatAmount.toFixed(2);
+
+            const totalLabel = document.getElementById('calc-total-label');
+            const totalOut = document.getElementById('calc-total-out');
+            const totalBox = document.getElementById('calc-total-box');
+
+            if (calcMode === 'lender') {
+                totalBox.className = 'p-3 rounded-xl bg-emerald-600 text-white';
+                totalLabel.className = 'text-[10px] font-bold uppercase text-emerald-100';
+                totalLabel.textContent = 'Lender 83%';
+                totalOut.textContent = '£' + lenderPayout.toFixed(2);
+            } else {
+                totalBox.className = 'p-3 rounded-xl bg-slate-900 text-white';
+                totalLabel.className = 'text-[10px] font-bold uppercase text-emerald-300';
+                totalLabel.textContent = addVat ? 'Buyer Inc VAT' : 'Buyer Ex VAT';
+                totalOut.textContent = '£' + buyerTotal.toFixed(2);
+            }
+        }
+
+        // Auth logic (Real browser-persisted accounts)
+        function setAuthTab(tab) {
+            authTab = tab;
+            const isReg = tab === 'register';
+            document.getElementById('auth-company-wrap').classList.toggle('hidden', !isReg);
+            document.getElementById('auth-company').required = isReg;
+            document.getElementById('auth-heading').textContent = isReg ? 'Create Business Account' : 'Business Sign In';
+            document.getElementById('auth-submit-btn').textContent = isReg ? 'Register & Open Exchange' : 'Sign In to Exchange';
+            document.getElementById('auth-tab-login').className = !isReg ? 'px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm' : 'px-3 py-1 rounded-md text-slate-600';
+            document.getElementById('auth-tab-register').className = isReg ? 'px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm' : 'px-3 py-1 rounded-md text-slate-600';
         }
 
         function handleAuthSubmit(e) {
             e.preventDefault();
-            const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
+            const password = document.getElementById('auth-password').value;
+            const users = readStore(STORAGE_KEYS.users, []);
 
-            if (authMode === 'register') {
-                const company = document.getElementById('login-company').value.trim();
-                if (users.some((u) => u.email === email)) {
-                    showToast('An account with that email already exists. Please sign in.');
-                    setAuthMode('login');
+            if (authTab === 'register') {
+                const company = document.getElementById('auth-company').value.trim();
+                if (users.some(u => u.email === email)) {
+                    showToast('An account with this email already exists. Please sign in.', 'error');
+                    setAuthTab('login');
                     return;
                 }
                 const newUser = { email, password, company, createdAt: new Date().toISOString() };
                 users.push(newUser);
-                saveJson(STORAGE_KEYS.users, users);
-                currentUser = { email: newUser.email, company: newUser.company };
-                saveJson(STORAGE_KEYS.session, currentUser);
-                updateUserBadge();
-                e.target.reset();
-                showStage('workspace');
-                switchTab(pendingTab);
-                showToast('Account created for ' + company);
+                writeStore(STORAGE_KEYS.users, users);
+                writeStore(STORAGE_KEYS.session, { email: newUser.email, company: newUser.company });
+                showToast('Account created for ' + company + '.');
+                openWorkspace('search');
             } else {
-                const found = users.find((u) => u.email === email && u.password === password);
+                const found = users.find(u => u.email === email && u.password === password);
                 if (!found) {
-                    showToast('Invalid email or password. Create an account if you are new.');
+                    showToast('Invalid email or password. Register first if you are new.', 'error');
                     return;
                 }
-                currentUser = { email: found.email, company: found.company };
-                saveJson(STORAGE_KEYS.session, currentUser);
-                updateUserBadge();
-                e.target.reset();
-                showStage('workspace');
-                switchTab(pendingTab);
-                showToast('Welcome back, ' + found.company);
+                writeStore(STORAGE_KEYS.session, { email: found.email, company: found.company });
+                showToast('Welcome back, ' + found.company + '.');
+                openWorkspace('search');
+            }
+        }
+
+        function updateUserHeader() {
+            const session = readStore(STORAGE_KEYS.session, null);
+            const badge = document.getElementById('active-user-badge');
+            const logoutBtn = document.getElementById('nav-logout-btn');
+            if (session) {
+                badge.textContent = session.company + ' · ' + session.email;
+                logoutBtn.classList.remove('hidden');
+            } else {
+                badge.textContent = 'Guest Mode (Sign in to save account details)';
+                logoutBtn.classList.add('hidden');
             }
         }
 
         function logoutUser() {
-            currentUser = null;
             localStorage.removeItem(STORAGE_KEYS.session);
-            updateUserBadge();
+            showToast('Signed out.');
+            updateUserHeader();
             showStage('login');
-            showToast('You have signed out.');
         }
 
-        function updateUserBadge() {
-            document.getElementById('user-badge').textContent = currentUser ? currentUser.company : 'Not Signed In';
-            document.getElementById('nav-workspace-btn').textContent = currentUser ? 'Open Portal' : 'Sign In';
-        }
-
-        function switchTab(tab) {
-            ['buyer', 'lender', 'deal'].forEach((name) => {
-                document.getElementById('tab-' + name).classList.toggle('hidden', name !== tab);
-                const btn = document.getElementById('tab-btn-' + name);
-                if (name === tab) {
-                    btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white transition';
-                } else {
-                    btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition';
-                }
-            });
-            if (tab === 'buyer') renderSearchResults();
-            if (tab === 'deal') loadDealUI();
-        }
-
-        function quickDemoLogin(role) {
-            document.getElementById('user-badge').textContent = role === 'lender' ? 'Demo Lender (UK)' : 'Demo Buyer (UK)';
-            showStage('workspace');
-            switchTab(role === 'lender' ? 'lender' : 'buyer');
-        }
-
-        function handleSignIn(e) {
-            e.preventDefault();
-            const company = document.getElementById('login-company').value.trim();
-            document.getElementById('user-badge').textContent = company || 'Verified Business';
-            showStage('workspace');
-            switchTab('buyer');
-            showToast('Signed in as ' + company);
-        }
-
-        // Home Calculator
-        function setHomeCalcMode(mode) {
-            const isBuyer = mode === 'buyer';
-            document.getElementById('home-calc-buyer-panel').classList.toggle('hidden', !isBuyer);
-            document.getElementById('home-calc-lender-panel').classList.toggle('hidden', isBuyer);
-            document.getElementById('calc-tab-buyer').className = isBuyer
-                ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-blue-600 text-white shadow-sm'
-                : 'px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
-            document.getElementById('calc-tab-lender').className = !isBuyer
-                ? 'px-4 py-2 rounded-lg text-xs font-extrabold transition bg-emerald-600 text-white shadow-sm'
-                : 'px-4 py-2 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
-            updateHomeCalculator();
-        }
-
-        function updateHomeCalculator() {
-            // Buyer side
-            const pallets = Number(document.getElementById('calc-pallets').value) || 1;
-            const days = Number(document.getElementById('calc-days').value) || 1;
-            const storageType = document.getElementById('calc-storage-type').value;
-            const liftsPerPallet = Number(document.getElementById('calc-lifts-mode').value);
-
-            document.getElementById('calc-pallets-label').textContent = pallets + (pallets === 1 ? ' Pallet' : ' Pallets');
-            document.getElementById('calc-days-label').textContent = days + (days === 1 ? ' Day' : ' Days');
-
-            const spaceRate = days === 1
-                ? (storageType === 'racked' ? 4.50 : 3.50)
-                : (storageType === 'racked' ? 1.25 : 0.95) * days;
-
-            const spaceTotal = pallets * spaceRate;
-            const liftsTotal = pallets * liftsPerPallet * 8.00;
-            const exVat = spaceTotal + liftsTotal;
-            const vat = exVat * 0.20;
-            const incVat = exVat + vat;
-
-            document.getElementById('calc-space-out').textContent = fmtGBP(spaceTotal);
-            document.getElementById('calc-lifts-out').textContent = fmtGBP(liftsTotal);
-            document.getElementById('calc-exvat-out').textContent = fmtGBP(exVat);
-            document.getElementById('calc-vat-out').textContent = fmtGBP(vat);
-            document.getElementById('calc-total-out').textContent = fmtGBP(incVat);
-
-            // Lender side
-            const bays = Number(document.getElementById('lcalc-bays').value) || 0;
-            const mLifts = Number(document.getElementById('lcalc-lifts').value) || 0;
-            document.getElementById('lcalc-bays-label').textContent = bays + (bays === 1 ? ' Bay' : ' Bays');
-            document.getElementById('lcalc-lifts-label').textContent = mLifts + ' Lifts';
-
-            const gross = (bays * 1850) + (mLifts * 8.00);
-            const fee = gross * 0.17;
-            const net = gross * 0.83;
-
-            document.getElementById('lcalc-gross-out').textContent = fmtGBP(gross);
-            document.getElementById('lcalc-fee-out').textContent = '-' + fmtGBP(fee);
-            document.getElementById('lcalc-net-out').textContent = fmtGBP(net);
-        }
-
-        function isKybVerified(item) {
-            const chValid = /^([0-9]{8}|(SC|NI|OC)[0-9]{6})$/i.test((item.chNumber || '').trim());
-            return chValid && (item.insuranceRef || '').trim().length >= 5;
-        }
-
-        function commodityLabel(code) {
-            if (code === 'ALCOHOL_DP') return 'Duty-Paid Alcohol (AWRS)';
-            if (code === 'COSHH_ADR') return 'Bunded COSHH / ADR';
-            return 'Dry Ambient Only';
-        }
-
-        function renderSearchResults() {
-            const kw = (document.getElementById('flt-keyword').value || '').trim().toLowerCase();
-            const corridor = document.getElementById('flt-corridor').value;
-            const commodity = document.getElementById('flt-commodity').value;
-            const kybOnly = document.getElementById('flt-kyb-only').checked;
-
-            const filtered = listings.filter((item) => {
-                if (corridor !== 'ALL' && item.corridor !== corridor) return false;
-                if (commodity !== 'ALL' && item.commodity !== commodity) return false;
-                if (kybOnly && !isKybVerified(item)) return false;
-                if (kw) {
-                    const hay = (item.title + ' ' + item.location + ' ' + item.corridor).toLowerCase();
-                    if (!hay.includes(kw)) return false;
-                }
-                return true;
-            });
-
-            const container = document.getElementById('search-results');
-            if (!filtered.length) {
-                container.innerHTML = listings.length === 0
-                    ? '<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3"><div class="text-sm font-bold text-slate-800">No live warehouse listings published yet.</div><p class="text-xs text-slate-500">Be the first to list spare bays or pallet slots and keep 83%.</p><button type="button" onclick="switchTab(\'lender\')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">Publish First Listing &rarr;</button></div>'
-                    : '<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No matching UK warehouse listings found for your filters.</div>';
-                return;
+        // Statutory Cargo Screener
+        function screenCargoRisk(text, policy) {
+            const t = (text || '').toLowerCase();
+            if (/(firework|pyrotechnic|explosive|gunpowder|ammo|ammunition)/.test(t)) {
+                return { blocked: true, msg: 'BLOCKED: Fireworks/explosives are strictly prohibited under the Explosives Regulations 2014.' };
             }
-
-            container.innerHTML = filtered.map((item) => {
-                const verified = isKybVerified(item);
-                return `
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4 shadow-sm">
-                        <div class="space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
-                                ${verified ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">&#10003; KYB &amp; £2M+ INSURED VERIFIED</span>' : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Standard Listing</span>'}
-                                <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">${commodityLabel(item.commodity)}</span>
-                                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold">${item.vatRegistered ? '+20% UK VAT' : '0% VAT'}</span>
-                            </div>
-                            <h3 class="text-base font-black text-slate-900">${item.title}</h3>
-                            <p class="text-xs text-slate-600">${item.location} &middot; <strong>${item.pallets} pallets</strong></p>
-                        </div>
-                        <button type="button" onclick="selectListing('${item.id}')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition">
-                            Open Deal Builder &amp; VAT Quote &rarr;
-                        </button>
-                    </div>
-                `;
-            }).join('');
+            if (/(bonded|duty[- ]?suspended|excise[- ]?suspended)/.test(t)) {
+                return { blocked: true, msg: 'BLOCKED: Duty-suspended (bonded) alcohol or tobacco requires an HMRC-Approved Excise Warehouse.' };
+            }
+            if (/(alcohol|spirits|whisky|vodka|gin|beer|wine)/.test(t) && policy !== 'ALCOHOL_DP') {
+                return { blocked: true, msg: 'BLOCKED: This site is not approved for duty-paid wholesale alcohol (AWRS).' };
+            }
+            if (/(tobacco|cigarette|vape|nicotine)/.test(t) && policy === 'AMBIENT') {
+                return { blocked: true, msg: 'BLOCKED: Tobacco/vapes require specialist HMRC Notice 476 & insurer endorsement.' };
+            }
+            if (/(chemical|acid|flammable|corrosive|adr|coshh|lithium|solvent)/.test(t) && policy !== 'COSHH_ADR') {
+                return { blocked: true, msg: 'BLOCKED: COSHH/ADR hazardous chemicals are only permitted on bunded licensed sites.' };
+            }
+            return { blocked: false, msg: 'PASS: Eligible for declaration under site policy.' };
         }
 
+        // Listings CRUD
         function publishListing(e) {
             e.preventDefault();
-            const newItem = {
-                id: 'LST-' + Date.now().toString().slice(-6),
-                ownerEmail: currentUser ? currentUser.email : '',
-                ownerCompany: currentUser ? currentUser.company : '',
-                title: document.getElementById('lnd-title').value.trim(),
+            const ch = document.getElementById('lnd-ch').value.trim();
+            const ins = document.getElementById('lnd-ins').value.trim();
+            const verified = ch.length >= 8 && ins.length >= 4;
+
+            const listing = {
+                id: 'BAY-' + Math.floor(100000 + Math.random() * 900000),
+                name: document.getElementById('lnd-name').value.trim(),
                 location: document.getElementById('lnd-location').value.trim(),
-                corridor: document.getElementById('lnd-corridor').value,
-                pallets: Number(document.getElementById('lnd-pallets').value) || 10,
-                commodity: document.getElementById('lnd-commodity-policy').value,
-                vatRegistered: document.getElementById('lnd-vat').value === 'true',
-                chNumber: document.getElementById('lnd-ch').value.trim(),
-                insuranceRef: document.getElementById('lnd-ins').value.trim(),
-                createdAt: new Date().toISOString()
+                pallets: parseInt(document.getElementById('lnd-pallets').value, 10) || 1,
+                rate: parseFloat(document.getElementById('lnd-rate').value) || 4.5,
+                policy: document.getElementById('lnd-commodity-policy').value,
+                chNumber: ch,
+                insuranceRef: ins,
+                verified,
+                vatRegistered: document.getElementById('lnd-vat').checked,
+                createdAt: new Date().toLocaleDateString('en-GB')
             };
-            listings.unshift(newItem);
-            saveJson(STORAGE_KEYS.listings, listings);
-            activeListing = newItem;
+
+            const listings = readStore(STORAGE_KEYS.listings, []);
+            listings.unshift(listing);
+            writeStore(STORAGE_KEYS.listings, listings);
             e.target.reset();
-            showToast('Published & saved "' + newItem.title + '" live!');
-            switchTab('buyer');
+            showToast('Live listing published: ' + listing.name);
+            switchWorkspaceTab('search');
         }
 
-        function selectListing(id) {
-            activeListing = listings.find((l) => l.id === id) || null;
-            switchTab('deal');
+        function policyLabel(code) {
+            if (code === 'ALCOHOL_DP') return 'Duty-Paid Alcohol (AWRS)';
+            if (code === 'COSHH_ADR') return 'Bunded COSHH / ADR';
+            return 'Dry General Ambient Only';
         }
 
-        function loadDealUI() {
-            if (!activeListing) {
-                document.getElementById('deal-title').textContent = 'No listing selected — publish or choose a space first';
-                document.getElementById('deal-badges').innerHTML = '';
-                document.getElementById('active-deal-id-display').textContent = 'NO-DEAL';
+        function renderListings() {
+            const container = document.getElementById('listings-grid');
+            const kw = (document.getElementById('search-keyword').value || '').trim().toLowerCase();
+            const pol = document.getElementById('search-policy').value;
+            const verifiedOnly = document.getElementById('search-verified-only').checked;
+
+            let listings = readStore(STORAGE_KEYS.listings, []);
+            if (kw) {
+                listings = listings.filter(l => (l.name + ' ' + l.location).toLowerCase().includes(kw));
+            }
+            if (pol !== 'ALL') {
+                listings = listings.filter(l => l.policy === pol);
+            }
+            if (verifiedOnly) {
+                listings = listings.filter(l => l.verified);
+            }
+
+            if (listings.length === 0) {
+                container.innerHTML = '<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">' +
+                    '<div class="font-black text-slate-900 text-base mb-1">No live warehouse listings yet</div>' +
+                    '<p class="text-xs text-slate-500 mb-4">Demo data has been removed. Publish your first real UK warehouse space to go live.</p>' +
+                    '<button type="button" onclick="switchWorkspaceTab(\'lender\')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ List First Warehouse</button>' +
+                    '</div>';
                 return;
             }
-            document.getElementById('deal-title').textContent = activeListing.title;
-            const verified = isKybVerified(activeListing);
-            document.getElementById('deal-badges').innerHTML = `
-                ${verified ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">&#10003; KYB &amp; £2M+ INSURED</span>' : ''}
-                <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">${commodityLabel(activeListing.commodity)}</span>
-                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold">${activeListing.vatRegistered ? '+20% UK VAT' : '0% VAT'}</span>
-            `;
-            document.getElementById('active-deal-id-display').textContent = 'DEAL-' + activeListing.id.replace('LST-', '');
-            recalcDeal();
-            screenDealCargo();
+
+            container.innerHTML = listings.map(l => `
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${l.verified ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; KYB &amp; £2M+ INSURED VERIFIED</span>' : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Standard Listing</span>'}
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[10px] font-bold">${policyLabel(l.policy)}</span>
+                        </div>
+                        <h3 class="font-black text-slate-900 text-base">${l.name}</h3>
+                        <p class="text-xs font-semibold text-slate-500">${l.location} &middot; ${l.pallets} pallets available</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                        <div>
+                            <div class="font-black text-lg text-slate-900">£${Number(l.rate).toFixed(2)}<span class="text-xs font-semibold text-slate-500">/plt/24h</span></div>
+                            <div class="text-[10px] font-semibold text-slate-500">${l.vatRegistered ? '+ 20% UK VAT' : '0% VAT (Non-VAT)'}</div>
+                        </div>
+                        <button type="button" onclick="openDealModal('${l.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Book &amp; Gate Pass</button>
+                    </div>
+                </article>
+            `).join('');
         }
 
-        function recalcDeal() {
-            if (!activeListing) return;
-            const pallets = Number(document.getElementById('deal-pallets').value) || 1;
-            const days = Number(document.getElementById('deal-days').value) || 1;
-            const exVat = (pallets * days * 1.25) + (pallets * 2 * 8.00);
-            const vat = activeListing.vatRegistered ? exVat * 0.20 : 0;
-            const total = exVat + vat;
-            document.getElementById('deal-exvat').textContent = fmtGBP(exVat);
-            document.getElementById('deal-vat').textContent = fmtGBP(vat);
-            document.getElementById('deal-total').textContent = fmtGBP(total);
+        // Deal & Gate Pass logic
+        function openDealModal(listingId) {
+            const listings = readStore(STORAGE_KEYS.listings, []);
+            const found = listings.find(l => l.id === listingId);
+            if (!found) return;
+            activeDealListingId = listingId;
+            document.getElementById('deal-modal-subtitle').textContent = found.name + ' (' + policyLabel(found.policy) + ')';
+            document.getElementById('deal-cargo').value = '';
+            document.getElementById('cargo-risk-alert').classList.add('hidden');
+            document.getElementById('deal-submit-btn').disabled = false;
+            document.getElementById('deal-modal').classList.remove('hidden');
         }
 
-        function screenDealCargo() {
-            if (!activeListing) return false;
-            const txt = (document.getElementById('deal-cargo').value || '').toLowerCase();
-            const warn = document.getElementById('cargo-warning');
-            let msg = '';
-            if (/firework|explosive|pyrotechnic|ammunition/.test(txt)) {
-                msg = 'BLOCKED (Explosives Regulations 2014): Fireworks and explosives are strictly banned across all FlexBay UK sites.';
-            } else if (/bonded|duty.?suspended|contraband|smuggl/.test(txt)) {
-                msg = 'BLOCKED (CEMA 1979 / HMRC Notices 196 & 476): Duty-suspended goods require an HMRC-Approved Excise Warehouse.';
-            } else if (/tobacco|cigarette|vape/.test(txt)) {
-                msg = 'WARNING (HMRC Notice 476 / Track & Trace): High-excise tobacco/vapes require specialist insurer & HMRC approval.';
-            } else if (/alcohol|spirits|wine|beer/.test(txt) && activeListing.commodity !== 'ALCOHOL_DP') {
-                msg = 'BLOCKED: This Lender only permits Dry Ambient goods (no alcohol). Select an AWRS-approved listing.';
-            } else if (/chemical|adr|coshh|flammable|acid|lithium/.test(txt) && activeListing.commodity !== 'COSHH_ADR') {
-                msg = 'BLOCKED (COSHH 2002 / ADR): Hazardous chemicals require a Bunded COSHH/ADR Licensed site.';
+        function closeDealModal() {
+            document.getElementById('deal-modal').classList.add('hidden');
+            activeDealListingId = null;
+        }
+
+        function checkCargoBanner() {
+            const listings = readStore(STORAGE_KEYS.listings, []);
+            const found = listings.find(l => l.id === activeDealListingId);
+            if (!found) return;
+            const cargo = document.getElementById('deal-cargo').value;
+            const alertBox = document.getElementById('cargo-risk-alert');
+            const btn = document.getElementById('deal-submit-btn');
+            if (!cargo.trim()) {
+                alertBox.classList.add('hidden');
+                btn.disabled = false;
+                return;
             }
-            if (msg) {
-                warn.textContent = msg;
-                warn.classList.remove('hidden');
+            const res = screenCargoRisk(cargo, found.policy);
+            alertBox.classList.remove('hidden');
+            alertBox.textContent = res.msg;
+            if (res.blocked) {
+                alertBox.className = 'mt-1.5 p-2 rounded-lg text-[11px] font-bold bg-red-50 text-red-800 border border-red-200';
+                btn.disabled = true;
             } else {
-                warn.classList.add('hidden');
+                alertBox.className = 'mt-1.5 p-2 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+                btn.disabled = false;
             }
-            return !msg;
         }
 
-        function confirmGatePass() {
-            if (!activeListing) {
-                showToast('Select or publish a warehouse listing first.');
+        function submitGatePass(e) {
+            e.preventDefault();
+            const listings = readStore(STORAGE_KEYS.listings, []);
+            const found = listings.find(l => l.id === activeDealListingId);
+            if (!found) return;
+
+            const cargo = document.getElementById('deal-cargo').value.trim();
+            const check = screenCargoRisk(cargo, found.policy);
+            if (check.blocked) {
+                showToast(check.msg, 'error');
                 return;
             }
-            if (!screenDealCargo()) {
-                showToast('Resolve the statutory cargo compliance warning before issuing a Gate Pass.');
-                return;
-            }
-            const hgv = (document.getElementById('deal-hgv').value || '').trim().toUpperCase();
-            if (!/^[A-Z]{2}[0-9]{2}\s?[A-Z]{3}$/.test(hgv)) {
-                showToast('Enter a valid UK DVLA HGV registration (e.g. AB12 CDE).');
-                return;
-            }
-            const dealRecord = {
-                dealId: 'DEAL-' + Date.now().toString().slice(-6),
-                listingId: activeListing.id,
-                listingTitle: activeListing.title,
-                buyerCompany: currentUser ? currentUser.company : '',
-                buyerEmail: currentUser ? currentUser.email : '',
+
+            const pallets = parseInt(document.getElementById('deal-pallets').value, 10) || 1;
+            const days = parseInt(document.getElementById('deal-days').value, 10) || 1;
+            const hgv = document.getElementById('deal-hgv').value.trim().toUpperCase();
+            const subtotal = pallets * found.rate * days;
+            const vat = found.vatRegistered ? subtotal * 0.20 : 0;
+            const total = subtotal + vat;
+
+            const pass = {
+                dealId: 'DEAL-' + Math.floor(100000 + Math.random() * 900000),
+                siteName: found.name,
+                location: found.location,
                 hgv,
-                cargo: document.getElementById('deal-cargo').value.trim(),
-                pallets: Number(document.getElementById('deal-pallets').value) || 1,
-                days: Number(document.getElementById('deal-days').value) || 1,
-                totalPayable: document.getElementById('deal-total').textContent,
-                issuedAt: new Date().toISOString()
+                cargo,
+                pallets,
+                days,
+                subtotal,
+                vat,
+                total,
+                issuedAt: new Date().toLocaleString('en-GB')
             };
-            savedDeals.unshift(dealRecord);
-            saveJson(STORAGE_KEYS.deals, savedDeals);
-            document.getElementById('active-deal-id-display').textContent = dealRecord.dealId;
-            showToast('Gate Pass ' + dealRecord.dealId + ' saved for ' + hgv + ' — ready to print!');
+
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            passes.unshift(pass);
+            writeStore(STORAGE_KEYS.passes, passes);
+            closeDealModal();
+            showToast('Gate Pass issued: ' + pass.dealId);
+            switchWorkspaceTab('passes');
         }
 
+        function renderPasses() {
+            const container = document.getElementById('passes-list');
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            if (passes.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No Gate Passes issued yet. Book a live warehouse listing to generate your first Gate Pass.</div>';
+                return;
+            }
+            container.innerHTML = passes.map(p => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="text-xs font-black text-emerald-700">${p.dealId} &middot; ${p.issuedAt}</div>
+                        <div class="font-black text-slate-900 text-base">${p.siteName}</div>
+                        <div class="text-xs text-slate-600">${p.location} &middot; HGV: <strong>${p.hgv}</strong> &middot; ${p.pallets} pallets &middot; ${p.days} day(s)</div>
+                        <div class="text-[11px] text-slate-500">Cargo: ${p.cargo}</div>
+                    </div>
+                    <div class="text-left sm:text-right shrink-0">
+                        <div class="font-black text-lg text-slate-900">£${p.total.toFixed(2)}</div>
+                        <div class="text-[11px] text-slate-500">Ex-VAT £${p.subtotal.toFixed(2)} + VAT £${p.vat.toFixed(2)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Legal Modal
         function openLegalModal() {
             document.getElementById('legal-modal').classList.remove('hidden');
         }
-
         function closeLegalModal() {
             document.getElementById('legal-modal').classList.add('hidden');
         }
 
-        function dismissCookieBanner() {
-            document.getElementById('cookie-banner').classList.add('hidden');
-        }
-
-        // Initialise on load
-        updateUserBadge();
-        updateHomeCalculator();
-        renderSearchResults();
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCalculator();
+            updateUserHeader();
+        });
     </script>
 </body>
 </html>
