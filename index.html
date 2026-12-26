@@ -15,7 +15,6 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
-        /* Custom range slider styling for smooth mobile & desktop touch */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
@@ -51,7 +50,7 @@
     <!-- STICKY TOP NAVIGATION -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <!-- Brand Logo (Custom Warehouse Bay & Pallet SVG — Not Facebook) -->
+            <!-- Brand Logo (Custom Warehouse Bay & Pallet SVG) -->
             <button type="button" onclick="showStage('login')" class="flex items-center gap-2.5 text-left min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -82,7 +81,7 @@
         </div>
     </header>
 
-    <!-- INLINE NOTIFICATION BANNER (Replaces alert/confirm) -->
+    <!-- INLINE NOTIFICATION BANNER -->
     <div id="toast-banner" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-50 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition">
         <span id="toast-message"></span>
         <button type="button" onclick="hideToast()" class="font-bold text-base leading-none opacity-70 hover:opacity-100">&times;</button>
@@ -106,7 +105,7 @@
                             Book spare UK warehouse bays &amp; pallet space — or earn <span class="text-emerald-600">83%</span> lending yours.
                         </h1>
                         <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                            Fast 24-hour cross-docking, short-term pallet storage, and dedicated bays for UK hauliers, importers, and 3PLs. Powered by LTA 1954-excluded licences, 20% UK VAT transparency, and instant Gate Passes.
+                            Fast 24-hour cross-docking, short-term pallet storage, and dedicated bays for UK hauliers, importers, and 3PLs. Protected in-app enquiries, 20% UK VAT transparency, and instant Gate Passes.
                         </p>
                         <div class="flex flex-col sm:flex-row gap-3 pt-1">
                             <button type="button" onclick="openWorkspace('search')" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition">
@@ -120,7 +119,7 @@
                             <span>&#10003; 83% Lender Payout</span>
                             <span>&#10003; Insured &amp; Verified Sites</span>
                             <span>&#10003; Zero Listing Fee</span>
-                            <span>&#10003; Printable QR Gate Pass</span>
+                            <span>&#10003; Anti-Circumvention Protected</span>
                         </div>
                     </div>
 
@@ -182,21 +181,21 @@
                         <div class="w-7 h-7 rounded-lg bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">1</div>
                         <div>
                             <div class="font-extrabold text-sm text-slate-900">List or Search Space</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Filter by UK motorway, racking, HGV access, and site commodity policy.</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Filter by town, postcode, motorway, racking, and site commodity policy.</div>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="w-7 h-7 rounded-lg bg-blue-600 text-white font-black text-xs flex items-center justify-center shrink-0">2</div>
                         <div>
-                            <div class="font-extrabold text-sm text-slate-900">Statutory Check &amp; Quote</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Auto-screens fireworks, alcohol, tobacco &amp; ADR chemicals with live VAT.</div>
+                            <div class="font-extrabold text-sm text-slate-900">Protected In-App Enquiry</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Ask questions safely inside FlexBay UK — contact details stay masked until booked.</div>
                         </div>
                     </div>
                     <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">3</div>
                         <div>
                             <div class="font-extrabold text-sm text-slate-900">Issue Gate Pass &amp; Load</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Generate a printable Gate Pass with HGV reg, deal ID &amp; ePOD summary.</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Generate a printable Gate Pass with HGV reg, deal ID &amp; 20% VAT summary.</div>
                         </div>
                     </div>
                 </div>
@@ -298,7 +297,7 @@
                         </button>
                     </form>
                     <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">
-                        Accounts, published listings, and Gate Passes save directly in your browser (<strong>localStorage</strong>) with zero demo data.
+                        Accounts, listings, masked messages, and Gate Passes save directly in your browser (<strong>localStorage</strong>) with zero demo data.
                     </p>
                 </div>
             </div>
@@ -318,43 +317,53 @@
             <div class="flex flex-wrap gap-2">
                 <button type="button" id="tab-btn-search" onclick="switchWorkspaceTab('search')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold transition">Find Space</button>
                 <button type="button" id="tab-btn-lender" onclick="switchWorkspaceTab('lender')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">List Space</button>
+                <button type="button" id="tab-btn-messages" onclick="switchWorkspaceTab('messages')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">Messages</button>
                 <button type="button" id="tab-btn-passes" onclick="switchWorkspaceTab('passes')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">Saved Gate Passes</button>
             </div>
         </div>
 
         <!-- TAB: SEARCH LIVE LISTINGS -->
         <section id="tab-search" class="space-y-4">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 shadow-sm">
-                <input id="search-keyword" type="text" oninput="renderListings()" placeholder="Search town, postcode, M5/M6..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <select id="search-policy" onchange="renderListings()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-                    <option value="ALL">All Commodity Policies</option>
-                    <option value="AMBIENT">Dry General Ambient Only</option>
-                    <option value="ALCOHOL_DP">Duty-Paid Alcohol (AWRS)</option>
-                    <option value="COSHH_ADR">Bunded COSHH / ADR Licensed</option>
-                </select>
-                <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
-                    <input id="search-verified-only" type="checkbox" onchange="renderListings()" class="rounded text-emerald-600">
-                    Insured &amp; Verified Only
-                </label>
-                <button type="button" onclick="switchWorkspaceTab('lender')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                    + Publish New Warehouse
-                </button>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input id="search-keyword" type="text" oninput="renderListings()" placeholder="Enter town, postcode, or motorway (e.g. TA6, M5, Bristol)..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="button" onclick="switchWorkspaceTab('lender')" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shrink-0">
+                        + List Your Space
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" data-filter="ALL" onclick="setQuickFilter('ALL')" class="filter-pill px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold transition">All</button>
+                    <button type="button" data-filter="CROSSDOCK" onclick="setQuickFilter('CROSSDOCK')" class="filter-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">24h Cross-Dock</button>
+                    <button type="button" data-filter="BAYS" onclick="setQuickFilter('BAYS')" class="filter-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">Full Bays</button>
+                    <button type="button" data-filter="INSURED" onclick="setQuickFilter('INSURED')" class="filter-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition">Insured Only</button>
+                </div>
             </div>
             <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- TAB: LENDER PUBLISH SPACE (FAST & FRICTION-FREE) -->
+        <!-- TAB: LENDER PUBLISH SPACE (FAST & FRICTION-FREE, EMAIL KEPT PRIVATE) -->
         <section id="tab-lender" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
             <h2 class="text-lg font-black text-slate-900 mb-1">Publish Live UK Warehouse Space</h2>
-            <p class="text-xs text-slate-500 mb-5">List in under 30 seconds — no insurance policy numbers needed upfront.</p>
+            <p class="text-xs text-slate-500 mb-5">List in under 30 seconds — your contact email stays <strong>hidden from Buyers</strong> to protect your bookings on FlexBay UK.</p>
             <form onsubmit="publishListing(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Site / Warehouse Name</label>
-                    <input id="lnd-name" type="text" required placeholder="e.g. Taunton M5 Cross-Dock Bay 4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="lnd-name" type="text" required placeholder="e.g. Bridgwater M5 Cross-Dock" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Town, Postcode &amp; Corridor</label>
                     <input id="lnd-location" type="text" required placeholder="e.g. Bridgwater TA6 — M5 J24" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Space Type</label>
+                    <select id="lnd-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                        <option value="CROSSDOCK">24h Cross-Dock / Pallet Spaces</option>
+                        <option value="BAYS">Full Bay(s) for Rent</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">24h Rate per Pallet (£ Ex-VAT)</label>
+                    <input id="lnd-rate" type="number" min="1" step="0.25" required value="4.50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Number of Bays</label>
@@ -365,20 +374,16 @@
                     <input id="lnd-pallets" type="number" min="1" required value="48" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">24h Rate per Pallet (£ Ex-VAT)</label>
-                    <input id="lnd-rate" type="number" min="1" step="0.25" required value="4.50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Seller Contact Email</label>
-                    <input id="lnd-email" type="email" required placeholder="bookings@yourwarehouse.co.uk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                </div>
-                <div class="sm:col-span-2">
                     <label class="block text-xs font-bold text-slate-700 mb-1">What Can Be Stored Here?</label>
                     <select id="lnd-commodity-policy" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
-                        <option value="AMBIENT">Dry General Ambient Only (No Fireworks/Alcohol/Tobacco/ADR)</option>
-                        <option value="ALCOHOL_DP">Duty-Paid Alcohol Approved (AWRS Compliant)</option>
-                        <option value="COSHH_ADR">Bunded COSHH / ADR Licensed (SDS Mandatory)</option>
+                        <option value="AMBIENT">Dry General Ambient Only</option>
+                        <option value="ALCOHOL_DP">Duty-Paid Alcohol Approved (AWRS)</option>
+                        <option value="COSHH_ADR">Bunded COSHH / ADR Licensed</option>
                     </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Private Admin Email (Never shown publicly)</label>
+                    <input id="lnd-email" type="email" required placeholder="bookings@yourwarehouse.co.uk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
                     <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
@@ -398,11 +403,43 @@
             </form>
         </section>
 
+        <!-- TAB: PROTECTED IN-APP MESSAGES -->
+        <section id="tab-messages" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+                <strong>Commission Protection Active:</strong> Email addresses and phone numbers typed into messages are automatically masked as <code>[Contact hidden until booked]</code> so all deals stay protected inside FlexBay UK.
+            </div>
+            <div id="messages-list" class="space-y-3"></div>
+        </section>
+
         <!-- TAB: SAVED GATE PASSES -->
         <section id="tab-passes" class="hidden space-y-4">
             <div id="passes-list" class="space-y-3"></div>
         </section>
     </main>
+
+    <!-- IN-APP PROTECTED MESSAGE MODAL -->
+    <div id="message-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-black text-sm sm:text-base">Protected Enquiry to Seller</h3>
+                    <p id="msg-modal-subtitle" class="text-[11px] text-emerald-300 font-semibold"></p>
+                </div>
+                <button type="button" onclick="closeMessageModal()" class="text-white/70 hover:text-white font-bold text-xl leading-none">&times;</button>
+            </div>
+            <form onsubmit="submitProtectedMessage(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+                <p class="text-[11px] text-slate-500">Direct emails and phone numbers are automatically hidden until a booking is confirmed and paid through FlexBay UK.</p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Message (Pallets, Dates, Access Questions)</label>
+                    <textarea id="msg-body" rows="4" required placeholder="Hi, do you have 2 bays available from Monday for 48 pallets/lane?" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeMessageModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Send In-App Enquiry</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- DEAL / GATE PASS BOOKING MODAL -->
     <div id="deal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -471,23 +508,23 @@
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">4. Prohibited &amp; Regulated Commodities (Statutory Controls)</h4>
                     <ul class="list-disc pl-5 space-y-1">
-                        <li><strong>Fireworks &amp; Explosives (Explosives Regulations 2014):</strong> Strictly prohibited on all FlexBay UK sites. Storing over 5kg net explosive content requires an HSE/Local Authority Explosives Licence and voids standard warehouse insurance.</li>
-                        <li><strong>Alcohol (CEMA 1979, HMRC Notice 196 &amp; AWRS):</strong> Duty-suspended (bonded) alcohol is strictly banned outside HMRC-Approved Excise Warehouses. Duty-paid wholesale alcohol is permitted only on Lenders explicitly marked <em>Duty-Paid Alcohol Approved (AWRS)</em>.</li>
-                        <li><strong>Tobacco &amp; Vapes (HMRC Notice 476 &amp; Track &amp; Trace Regs 2019):</strong> Duty-suspended tobacco is strictly banned; duty-paid tobacco/vapes require specialist insurer endorsement and HMRC Economic Operator/Facility ID compliance.</li>
-                        <li><strong>Chemicals &amp; Dangerous Goods (COSHH 2002 / ADR / COMAH 2015):</strong> Hazardous, flammable, corrosive, or lithium-battery bulk loads are blocked on ambient sites and permitted only on <em>Bunded COSHH / ADR Licensed</em> sites with valid Safety Data Sheets (SDS).</li>
+                        <li><strong>Fireworks &amp; Explosives (Explosives Regulations 2014):</strong> Strictly prohibited on all FlexBay UK sites.</li>
+                        <li><strong>Alcohol (CEMA 1979, HMRC Notice 196 &amp; AWRS):</strong> Duty-suspended (bonded) alcohol is strictly banned outside HMRC-Approved Excise Warehouses.</li>
+                        <li><strong>Tobacco &amp; Vapes (HMRC Notice 476 &amp; Track &amp; Trace Regs 2019):</strong> Duty-suspended tobacco is strictly banned; duty-paid loads require specialist insurer endorsement.</li>
+                        <li><strong>Chemicals &amp; Dangerous Goods (COSHH 2002 / ADR / COMAH 2015):</strong> Permitted only on <em>Bunded COSHH / ADR Licensed</em> sites with valid Safety Data Sheets (SDS).</li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">5. Insurance &amp; Liability</h4>
-                    <p>Lenders displaying the <strong>Insured Site</strong> badge have confirmed they hold active commercial warehousekeepers' or public liability insurance for their facility. Proof of cover may be requested during payout verification. Goods remain subject to declared weight, packaging, and UKWA-aligned bailee limits.</p>
+                    <p>Lenders displaying the <strong>Insured Site</strong> badge have confirmed they hold active commercial warehousekeepers' or public liability insurance for their facility. Proof of cover may be requested during payout verification.</p>
                 </div>
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">6. Data Protection (UK GDPR, DPA 2018 &amp; PECR)</h4>
-                    <p>FlexBay UK processes business contact names, emails, HGV registration plates, and booking logs solely for contract fulfilment, site security, and statutory record-keeping. No third-party advertising trackers are used. Live public operators should maintain active ICO registration.</p>
+                    <p>FlexBay UK processes business contact names, emails, HGV registration plates, and booking logs solely for contract fulfilment, site security, and statutory record-keeping.</p>
                 </div>
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">7. HGV Traffic Grace Window, Anti-Fraud (POCA 2002) &amp; Jurisdiction</h4>
-                    <p>Bookings include a <strong>2-hour HGV traffic grace window</strong> for documented UK motorway/A-road delays. Under the <strong>Proceeds of Crime Act 2002</strong>, FlexBay UK may freeze payouts, revoke Gate Passes, and share audit logs and HGV registrations with UK Police, NaVCIS, HMRC, and Border Force. Governed exclusively by the <strong>laws of England and Wales</strong>, with 7-day good-faith mediation prior to court action.</p>
+                    <h4 class="font-extrabold text-slate-900 mb-1">7. Anti-Fraud (POCA 2002) &amp; Jurisdiction</h4>
+                    <p>Bookings include a <strong>2-hour HGV traffic grace window</strong>. Under the <strong>Proceeds of Crime Act 2002</strong>, FlexBay UK may freeze payouts and share audit logs with UK Police, NaVCIS, HMRC, and Border Force. Governed exclusively by the <strong>laws of England and Wales</strong>.</p>
                 </div>
             </div>
             <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 text-right">
@@ -505,18 +542,20 @@
     </footer>
 
     <script>
-        // Storage keys (zero demo data — all saved from real user inputs)
         const STORAGE_KEYS = {
             users: 'flexbay_live_users_v1',
             session: 'flexbay_live_session_v1',
             listings: 'flexbay_live_listings_v1',
+            messages: 'flexbay_live_messages_v1',
             passes: 'flexbay_live_passes_v1'
         };
 
         let calcMode = 'buyer';
         let authTab = 'login';
         let authRole = 'buyer';
+        let quickFilter = 'ALL';
         let activeDealListingId = null;
+        let activeMsgListingId = null;
 
         function readStore(key, fallback) {
             try {
@@ -541,6 +580,14 @@
             return 'Dry Ambient Only';
         }
 
+        // Automatically masks email addresses & UK phone numbers to prevent off-platform bypass
+        function maskContactDetails(text) {
+            return String(text || '')
+                .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[Contact hidden until booked]')
+                .replace(/(\+44\s?7\d{3}|\(?0\d{3,4}\)?)\s?\d{3}\s?\d{3,4}/g, '[Contact hidden until booked]')
+                .replace(/\b07\d{9}\b/g, '[Contact hidden until booked]');
+        }
+
         function showToast(msg, type) {
             const banner = document.getElementById('toast-banner');
             const text = document.getElementById('toast-message');
@@ -556,7 +603,6 @@
             document.getElementById('toast-banner').classList.add('hidden');
         }
 
-        // Stage navigation
         function showStage(stage) {
             const loginEl = document.getElementById('stage-login');
             const workEl = document.getElementById('stage-workspace');
@@ -567,6 +613,7 @@
                 navWorkBtn.classList.add('hidden');
                 updateUserHeader();
                 renderListings();
+                renderMessages();
                 renderPasses();
             } else {
                 workEl.classList.add('hidden');
@@ -582,7 +629,7 @@
         }
 
         function switchWorkspaceTab(tab) {
-            ['search', 'lender', 'passes'].forEach(t => {
+            ['search', 'lender', 'messages', 'passes'].forEach(t => {
                 document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById('tab-btn-' + t);
                 btn.className = t === tab
@@ -590,7 +637,19 @@
                     : 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition';
             });
             if (tab === 'search') renderListings();
+            if (tab === 'messages') renderMessages();
             if (tab === 'passes') renderPasses();
+        }
+
+        function setQuickFilter(filter) {
+            quickFilter = filter;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const isActive = btn.getAttribute('data-filter') === filter;
+                btn.className = isActive
+                    ? 'filter-pill px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold transition'
+                    : 'filter-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition';
+            });
+            renderListings();
         }
 
         // Live Cost & 83% Calculator
@@ -606,21 +665,16 @@
         function updateCalculator() {
             const pallets = parseInt(document.getElementById('calc-pallets').value, 10) || 1;
             const days = parseInt(document.getElementById('calc-days').value, 10) || 1;
-            const racked = true;
-            const forklift = true;
-            const addVat = true;
-
-            document.getElementById('calc-pallets-val').textContent = pallets + (pallets === 1 ? ' pallet' : ' pallets') + (pallets === 26 ? ' (1 Artic)' : '');
-            document.getElementById('calc-days-val').textContent = days + (days === 1 ? ' day (Cross-Dock)' : ' days');
-
-            const spaceRate = days === 1 ? (racked ? 4.50 : 3.50) : (racked ? 1.25 : 0.95);
+            const spaceRate = days === 1 ? 4.50 : 1.25;
             const spaceCost = pallets * spaceRate * days;
-            const liftCost = forklift ? (pallets * 2 * 8.00) : 0; // in + out lifts @ £8/lift
+            const liftCost = pallets * 2 * 8.00;
             const subtotal = spaceCost + liftCost;
-            const vatAmount = addVat ? subtotal * 0.20 : 0;
+            const vatAmount = subtotal * 0.20;
             const buyerTotal = subtotal + vatAmount;
             const lenderPayout = subtotal * 0.83;
 
+            document.getElementById('calc-pallets-val').textContent = pallets + (pallets === 1 ? ' pallet' : ' pallets') + (pallets === 26 ? ' (1 Artic)' : '');
+            document.getElementById('calc-days-val').textContent = days + (days === 1 ? ' day (Cross-Dock)' : ' days');
             document.getElementById('calc-space-out').textContent = '£' + spaceCost.toFixed(2);
             document.getElementById('calc-lift-out').textContent = '£' + liftCost.toFixed(2);
             document.getElementById('calc-vat-out').textContent = '£' + vatAmount.toFixed(2);
@@ -642,7 +696,7 @@
             }
         }
 
-        // Auth logic (Real browser-persisted accounts with Buyer / Seller role)
+        // Auth logic
         function setAuthRole(role) {
             authRole = role;
             const bBtn = document.getElementById('role-btn-buyer');
@@ -739,7 +793,7 @@
             return { blocked: false, msg: 'PASS: Eligible for declaration under site policy.' };
         }
 
-        // Listings CRUD (Fast, friction-free publishing)
+        // Publish live listing (email stored privately, never rendered on card)
         function publishListing(e) {
             e.preventDefault();
             const verified = document.getElementById('lnd-insured').checked;
@@ -749,10 +803,11 @@
                 id: 'BAY-' + Math.floor(100000 + Math.random() * 900000),
                 name: document.getElementById('lnd-name').value.trim(),
                 location: document.getElementById('lnd-location').value.trim(),
+                type: document.getElementById('lnd-type').value,
                 bays: parseInt(document.getElementById('lnd-bays').value, 10) || 1,
                 pallets: parseInt(document.getElementById('lnd-pallets').value, 10) || 1,
                 rate: parseFloat(document.getElementById('lnd-rate').value) || 4.5,
-                contactEmail: document.getElementById('lnd-email').value.trim() || (session ? session.email : ''),
+                privateEmail: document.getElementById('lnd-email').value.trim() || (session ? session.email : ''),
                 policy: document.getElementById('lnd-commodity-policy').value,
                 verified,
                 vatRegistered: document.getElementById('lnd-vat').checked,
@@ -770,37 +825,33 @@
         function renderListings() {
             const container = document.getElementById('listings-grid');
             const kw = (document.getElementById('search-keyword').value || '').trim().toLowerCase();
-            const pol = document.getElementById('search-policy').value;
-            const verifiedOnly = document.getElementById('search-verified-only').checked;
-
             let listings = readStore(STORAGE_KEYS.listings, []);
+
             if (kw) {
                 listings = listings.filter(l => (l.name + ' ' + l.location).toLowerCase().includes(kw));
             }
-            if (pol !== 'ALL') {
-                listings = listings.filter(l => l.policy === pol);
-            }
-            if (verifiedOnly) {
+            if (quickFilter === 'CROSSDOCK') {
+                listings = listings.filter(l => l.type !== 'BAYS');
+            } else if (quickFilter === 'BAYS') {
+                listings = listings.filter(l => l.type === 'BAYS');
+            } else if (quickFilter === 'INSURED') {
                 listings = listings.filter(l => l.verified);
             }
 
             if (listings.length === 0) {
                 container.innerHTML = '<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">' +
-                    '<div class="font-black text-slate-900 text-base mb-1">No live warehouse listings yet</div>' +
-                    '<p class="text-xs text-slate-500 mb-4">Demo data has been removed. Publish your first real UK warehouse space to go live.</p>' +
-                    '<button type="button" onclick="switchWorkspaceTab(\'lender\')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ List First Warehouse</button>' +
+                    '<div class="font-black text-slate-900 text-base mb-1">No matching warehouses found</div>' +
+                    '<p class="text-xs text-slate-500 mb-4">Publish a real UK warehouse space to start receiving protected enquiries and bookings.</p>' +
+                    '<button type="button" onclick="switchWorkspaceTab(\'lender\')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ List Warehouse Space</button>' +
                     '</div>';
                 return;
             }
 
             container.innerHTML = listings.map(l => {
                 const bays = l.bays || 3;
-                const emailHref = l.contactEmail
-                    ? `mailto:${encodeURIComponent(l.contactEmail)}?subject=${encodeURIComponent('FlexBay UK Enquiry: ' + l.name)}`
-                    : '';
                 return `
                 <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-400 transition flex flex-col justify-between gap-4">
-                    <div class="space-y-2 cursor-pointer" onclick="${emailHref ? `window.location.href='${emailHref}'` : `openDealModal('${l.id}')`}">
+                    <div class="space-y-2 cursor-pointer" onclick="openMessageModal('${l.id}')">
                         <div class="flex flex-wrap items-center gap-2">
                             ${l.verified ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; INSURED SITE</span>' : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Standard Listing</span>'}
                             <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[10px] font-bold">${policyLabel(l.policy)}</span>
@@ -815,13 +866,75 @@
                             <div class="text-[10px] font-semibold text-slate-500">${l.vatRegistered ? '+ 20% UK VAT' : '0% VAT (Non-VAT)'}</div>
                         </div>
                         <div class="flex items-center gap-2">
-                            ${emailHref ? `<a href="${emailHref}" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Email Seller</a>` : ''}
+                            <button type="button" onclick="openMessageModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Message Seller</button>
                             <button type="button" onclick="openDealModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Book &amp; Gate Pass</button>
                         </div>
                     </div>
                 </article>
             `;
             }).join('');
+        }
+
+        // Protected In-App Messaging
+        function openMessageModal(listingId) {
+            const listings = readStore(STORAGE_KEYS.listings, []);
+            const found = listings.find(l => l.id === listingId);
+            if (!found) return;
+            activeMsgListingId = listingId;
+            document.getElementById('msg-modal-subtitle').textContent = found.name + ' (' + found.location + ')';
+            document.getElementById('msg-body').value = '';
+            document.getElementById('message-modal').classList.remove('hidden');
+        }
+
+        function closeMessageModal() {
+            document.getElementById('message-modal').classList.add('hidden');
+            activeMsgListingId = null;
+        }
+
+        function submitProtectedMessage(e) {
+            e.preventDefault();
+            const listings = readStore(STORAGE_KEYS.listings, []);
+            const found = listings.find(l => l.id === activeMsgListingId);
+            if (!found) return;
+            const session = readStore(STORAGE_KEYS.session, null);
+            const rawBody = document.getElementById('msg-body').value.trim();
+            const safeBody = maskContactDetails(rawBody);
+            const wasMasked = safeBody !== rawBody;
+
+            const messages = readStore(STORAGE_KEYS.messages, []);
+            messages.unshift({
+                id: 'MSG-' + Math.floor(100000 + Math.random() * 900000),
+                listingId: found.id,
+                siteName: found.name,
+                location: found.location,
+                sender: session ? session.company : 'Guest Buyer',
+                body: safeBody,
+                wasMasked,
+                sentAt: new Date().toLocaleString('en-GB')
+            });
+            writeStore(STORAGE_KEYS.messages, messages);
+            closeMessageModal();
+            showToast(wasMasked ? 'Enquiry sent (direct contact details were masked).' : 'Protected enquiry sent to seller.');
+            switchWorkspaceTab('messages');
+        }
+
+        function renderMessages() {
+            const container = document.getElementById('messages-list');
+            const messages = readStore(STORAGE_KEYS.messages, []);
+            if (messages.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No messages yet. Click <strong>Message Seller</strong> on any warehouse card to start a protected enquiry.</div>';
+                return;
+            }
+            container.innerHTML = messages.map(m => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs font-black text-slate-900">${m.siteName} <span class="font-semibold text-slate-500">&middot; ${m.location}</span></div>
+                        <div class="text-[11px] font-semibold text-slate-500">${m.sentAt}</div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700">${m.body}</p>
+                    <div class="text-[11px] font-bold text-emerald-700">From: ${m.sender}${m.wasMasked ? ' · Contact info auto-redacted' : ''}</div>
+                </div>
+            `).join('');
         }
 
         // Deal & Gate Pass logic
@@ -923,15 +1036,17 @@
                         <div class="text-xs text-slate-600">${p.location} &middot; HGV: <strong>${p.hgv}</strong> &middot; ${p.pallets} pallets &middot; ${p.days} day(s)</div>
                         <div class="text-[11px] text-slate-500">Cargo: ${p.cargo}</div>
                     </div>
-                    <div class="text-left sm:text-right shrink-0">
-                        <div class="font-black text-lg text-slate-900">£${p.total.toFixed(2)}</div>
-                        <div class="text-[11px] text-slate-500">Ex-VAT £${p.subtotal.toFixed(2)} + VAT £${p.vat.toFixed(2)}</div>
+                    <div class="text-left sm:text-right shrink-0 space-y-2">
+                        <div>
+                            <div class="font-black text-lg text-slate-900">£${p.total.toFixed(2)}</div>
+                            <div class="text-[11px] text-slate-500">Ex-VAT £${p.subtotal.toFixed(2)} + VAT £${p.vat.toFixed(2)}</div>
+                        </div>
+                        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Print Gate Pass</button>
                     </div>
                 </div>
             `).join('');
         }
 
-        // Legal Modal
         function openLegalModal() {
             document.getElementById('legal-modal').classList.remove('hidden');
         }
@@ -939,7 +1054,6 @@
             document.getElementById('legal-modal').classList.add('hidden');
         }
 
-        // Init
         window.addEventListener('DOMContentLoaded', () => {
             updateCalculator();
             updateUserHeader();
