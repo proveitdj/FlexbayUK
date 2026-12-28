@@ -20,42 +20,42 @@
             appearance: none;
             height: 8px;
             border-radius: 9999px;
-            background: #e2e8f0;
-            outline: none;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 22px;
-            height: 22px;
-            border-radius: 9999px;
-            background: #0f172a;
-            border: 3px solid #10b981;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-        }
-        input[type="range"]::-moz-range-thumb {
-            width: 22px;
-            height: 22px;
-            border-radius: 9999px;
-            background: #0f172a;
-            border: 3px solid #10b981;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-        }
-        @media print {
-            body * {
-                visibility: hidden;
+        async function proceedToPayment(dealId) {
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            const p = passes.find(x => x.dealId === dealId);
+            if (!p) return;
+            if (!p.sellerSignature) {
+                showToast('Both Buyer and Seller must sign before payment.', 'error');
+                return;
             }
-            #single-print-area, #single-print-area * {
-                visibility: visible;
+            if (p.paid) {
+                showToast(dealId + ' is already paid. Ready to print your Gate Pass.');
+                return;
             }
-            #single-print-area {
-                position: fixed;
-                inset: 0;
-                width: 100%;
-                padding: 24px;
-                background: #ffffff;
+
+            const totalPence = Math.round(p.total * 100);
+            const vatPence = Math.round(p.vat * 100);
+            showToast('Connecting to Stripe Checkout for ' + dealId + '...');
+
+            try {
+                const res = await fetch('/.netlify/functions/create-checkout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        dealId: p.dealId,
+                        siteName: p.siteName,
+                        totalPence,
+                        vatPence,
+                        lenderStripeAccountId: p.lenderStripeAccountId || ''
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.url) {
+                    throw new Error(data.error || 'Checkout session could not be created.');
+                }
+                window.location.href = data.url;
+            } catch (err) {
+                showToast('Stripe error: ' + err.message, 'error');
             }
         }
     </style>
@@ -1288,17 +1288,17 @@
             }
             container.innerHTML = passes.map(p => {
                 const isFullySigned = Boolean(p.buyerSignature && p.sellerSignature);
-                const statusBadge = isFullySigned
-                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; BOTH SIGNED · READY TO PAY</span>'
-                    : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">AWAITING SELLER SIGNATURE</span>';
+                const statusBadge = p.paid
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">&#10003; PAID · GATE PASS UNLOCKED</span>'
+                    : isFullySigned
+                        ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; BOTH SIGNED · READY TO PAY</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">AWAITING SELLER SIGNATURE</span>';
 
-                const actionBtn = isFullySigned
-                    ? `<button type="button" onclick="proceedToPayment('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Proceed to Payment</button>`
-                    : `<button type="button" onclick="openSellerSignModal('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Seller Sign</button>`;
-
-                return `
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1.5">
+                const actionBtn = p.paid
+                    ? `<button type="button" onclick="printSinglePass('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Paid · Print Pass</button>`
+                    : isFullySigned
+                        ? `<button type="button" onclick="proceedToPayment('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Proceed to Payment</button>`
+                        : `<button type="button" onclick="openSellerSignModal('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Seller Sign</button>`;
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="text-xs font-black text-emerald-700">${p.dealId} &middot; ${p.issuedAt}</span>
                             ${statusBadge}
@@ -1437,6 +1437,26 @@
         window.addEventListener('DOMContentLoaded', () => {
             updateCalculator();
             updateUserHeader();
+
+            // Handle Stripe Checkout return (?paid=DEAL-XXXXXX or ?cancelled=DEAL-XXXXXX)
+            const params = new URLSearchParams(window.location.search);
+            const paidDealId = params.get('paid');
+            const cancelledDealId = params.get('cancelled');
+            if (paidDealId) {
+                const passes = readStore(STORAGE_KEYS.passes, []);
+                const idx = passes.findIndex(x => x.dealId === paidDealId);
+                if (idx !== -1) {
+                    passes[idx].paid = true;
+                    passes[idx].paidAt = new Date().toLocaleString('en-GB');
+                    passes[idx].status = 'PAID';
+                    writeStore(STORAGE_KEYS.passes, passes);
+                }
+                openWorkspace('passes');
+                showToast('Payment confirmed for ' + paidDealId + '! Gate Pass unlocked.');
+            } else if (cancelledDealId) {
+                openWorkspace('passes');
+                showToast('Payment cancelled for ' + cancelledDealId + '. You can try again anytime.', 'error');
+            }
         });
     </script>
 </body>
