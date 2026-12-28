@@ -66,32 +66,20 @@
         }
     </style>
 </head>
-<script>
+    <script>
 (function () {
-  function lockOpenExchange() {
-    var btns = document.querySelectorAll('button, a');
-    btns.forEach(function (btn) {
-      if (btn.textContent.trim() === 'Open Exchange') {
-        btn.addEventListener('click', function (e) {
-          var loggedIn = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
-          if (!loggedIn) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            if (typeof openAuthModal === 'function') {
-              openAuthModal('login');
-            } else {
-              alert('Please log in first to access the exchange.');
-            }
-          }
-        }, true);
+  function cleanHeaderButtons() {
+    document.querySelectorAll('button, a').forEach(function (el) {
+      var label = el.textContent.trim();
+      if (label === 'Open Exchange' || label === 'Sign Out') {
+        el.style.display = 'none';
       }
     });
   }
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', lockOpenExchange);
+    document.addEventListener('DOMContentLoaded', cleanHeaderButtons);
   } else {
-    lockOpenExchange();
+    cleanHeaderButtons();
   }
 })();
 </script>
