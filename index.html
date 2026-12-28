@@ -15,47 +15,53 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
+        /* Clean styled range sliders */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
+            width: 100%;
             height: 8px;
             border-radius: 9999px;
-        async function proceedToPayment(dealId) {
-            const passes = readStore(STORAGE_KEYS.passes, []);
-            const p = passes.find(x => x.dealId === dealId);
-            if (!p) return;
-            if (!p.sellerSignature) {
-                showToast('Both Buyer and Seller must sign before payment.', 'error');
-                return;
+            background: #e2e8f0;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #059669;
+            border: 3px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #059669;
+            border: 3px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+            cursor: pointer;
+        }
+        /* Single isolated Gate Pass print view */
+        @media print {
+            body * {
+                visibility: hidden;
             }
-            if (p.paid) {
-                showToast(dealId + ' is already paid. Ready to print your Gate Pass.');
-                return;
+            #single-print-area, #single-print-area * {
+                visibility: visible;
             }
-
-            const totalPence = Math.round(p.total * 100);
-            const vatPence = Math.round(p.vat * 100);
-            showToast('Connecting to Stripe Checkout for ' + dealId + '...');
-
-            try {
-                const res = await fetch('/.netlify/functions/create-checkout', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        dealId: p.dealId,
-                        siteName: p.siteName,
-                        totalPence,
-                        vatPence,
-                        lenderStripeAccountId: p.lenderStripeAccountId || ''
-                    })
-                });
-                const data = await res.json();
-                if (!res.ok || !data.url) {
-                    throw new Error(data.error || 'Checkout session could not be created.');
-                }
-                window.location.href = data.url;
-            } catch (err) {
-                showToast('Stripe error: ' + err.message, 'error');
+            #single-print-area {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 16px;
+                background: #ffffff;
             }
         }
     </style>
@@ -64,21 +70,34 @@
 
     <!-- STICKY TOP NAVIGATION -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <button type="button" onclick="showStage('login')" class="flex items-center gap-2.5 text-left min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 10.5L12 4L21 10.5V20H3V10.5Z" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
-                        <rect x="7" y="13" width="4" height="4" rx="0.5" fill="#34d399"/>
-                        <rect x="13" y="13" width="4" height="4" rx="0.5" fill="#ffffff"/>
-                        <path d="M7 19H17" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
-                    </svg>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" onclick="showStage('login')" class="flex items-center gap-2.5 text-left min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 10.5L12 4L21 10.5V20H3V10.5Z" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+                            <rect x="7" y="13" width="4" height="4" rx="0.5" fill="#34d399"/>
+                            <rect x="13" y="13" width="4" height="4" rx="0.5" fill="#ffffff"/>
+                            <path d="M7 19H17" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-black text-slate-900 text-base leading-tight truncate">FlexBay UK</div>
+                        <div class="text-[10px] font-bold tracking-wider uppercase text-slate-500 truncate">B2B Warehouse Exchange</div>
+                    </div>
+                </button>
+
+                <!-- TOP-LEFT LOGGED-IN USER BADGE + CLIENT ID + LOG OUT -->
+                <div id="header-client-bar" class="hidden flex items-center gap-2 pl-3 border-l border-slate-200 shrink-0">
+                    <div class="leading-tight">
+                        <div id="header-client-role" class="text-[10px] font-black uppercase tracking-wider text-emerald-700">BUYER</div>
+                        <div id="header-client-id" class="text-[11px] font-bold text-slate-800">ID: CL-000000</div>
+                    </div>
+                    <button type="button" onclick="logoutUser()" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold transition">
+                        Log Out
+                    </button>
                 </div>
-                <div class="min-w-0">
-                    <div class="font-black text-slate-900 text-base leading-tight truncate">FlexBay UK</div>
-                    <div class="text-[10px] font-bold tracking-wider uppercase text-slate-500 truncate">B2B Warehouse Exchange</div>
-                </div>
-            </button>
+            </div>
 
             <nav class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <button type="button" onclick="openLegalModal()" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-2 rounded-lg hover:bg-slate-100 transition">
@@ -116,7 +135,7 @@
                             Book spare UK warehouse bays &amp; pallet space — or earn <span class="text-emerald-600">83%</span> lending yours.
                         </h1>
                         <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                            Fast 24-hour cross-docking, short-term pallet storage, and dedicated bays for UK hauliers, importers, and 3PLs. Protected in-app enquiries, single-signature booking contracts, and instant Gate Passes.
+                            Fast 24-hour cross-docking, short-term pallet storage, and dedicated bays for UK hauliers, importers, and 3PLs. Protected in-app enquiries, dual-signature booking contracts, and instant Gate Passes.
                         </p>
                         <div class="flex flex-col sm:flex-row gap-3 pt-1">
                             <button type="button" onclick="openWorkspace('search')" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition">
@@ -128,8 +147,8 @@
                         </div>
                         <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-xs font-semibold text-slate-600">
                             <span>&#10003; 83% Lender Payout</span>
-                            <span>&#10003; Single-Signature Contract</span>
-                            <span>&#10003; Zero Listing Fee</span>
+                            <span>&#10003; Dual-Signature Contract</span>
+                            <span>&#10003; Auto Log-Out Privacy</span>
                             <span>&#10003; Safe Archive &amp; Deleted Folder</span>
                         </div>
                     </div>
@@ -183,35 +202,6 @@
             </div>
         </section>
 
-        <!-- Compact 3-Step How It Works -->
-        <section class="border-b border-slate-200 bg-white">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <div class="w-7 h-7 rounded-lg bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">1</div>
-                        <div>
-                            <div class="font-extrabold text-sm text-slate-900">List or Search Space</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Filter by town, postcode, motorway, racking, and available dates.</div>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <div class="w-7 h-7 rounded-lg bg-blue-600 text-white font-black text-xs flex items-center justify-center shrink-0">2</div>
-                        <div>
-                            <div class="font-extrabold text-sm text-slate-900">Sign One Simple Contract</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Buyer agrees to the Seller's card terms with 1 digital signature.</div>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">3</div>
-                        <div>
-                            <div class="font-extrabold text-sm text-slate-900">Print Gate Pass &amp; Archive</div>
-                            <div class="text-xs text-slate-600 mt-0.5">Print single passes anytime; deleted items are safely kept in your archive folder.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Interactive Live Calculator + Real Business Sign-In -->
         <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -229,18 +219,18 @@
 
                     <div class="space-y-4">
                         <div>
-                            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                            <div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
                                 <label for="calc-pallets" class="text-slate-700">Pallet Count</label>
                                 <span id="calc-pallets-val" class="text-slate-900">26 pallets (1 Artic)</span>
                             </div>
-                            <input id="calc-pallets" type="range" min="1" max="120" value="26" oninput="updateCalculator()" class="w-full">
+                            <input id="calc-pallets" type="range" min="1" max="120" value="26" oninput="updateCalculator()">
                         </div>
                         <div>
-                            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                            <div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
                                 <label for="calc-days" class="text-slate-700">Duration (Days)</label>
                                 <span id="calc-days-val" class="text-slate-900">1 day (Cross-Dock)</span>
                             </div>
-                            <input id="calc-days" type="range" min="1" max="30" value="1" oninput="updateCalculator()" class="w-full">
+                            <input id="calc-days" type="range" min="1" max="30" value="1" oninput="updateCalculator()">
                         </div>
                     </div>
 
@@ -303,7 +293,7 @@
                         </button>
                     </form>
                     <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">
-                        Accounts, listings, messages, contracts, and deleted/archived records are all preserved safely in your browser (<strong>localStorage</strong>).
+                        For security, users are automatically <strong>logged out when leaving or closing this page</strong>. Saved listings, contracts, and archived records remain preserved.
                     </p>
                 </div>
             </div>
@@ -437,12 +427,12 @@
         <!-- TAB: CONTRACTS & GATE PASSES -->
         <section id="tab-passes" class="hidden space-y-4">
             <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-900 font-medium">
-                <strong>Dual-Signature Contract &amp; Gate Pass:</strong> The <strong>Buyer signs first</strong>, then the <strong>Seller reviews and counter-signs</strong> to agree the fees. Once both signatures are complete, <strong>Proceed to Payment</strong> unlocks. Use <strong>Archive</strong> or <strong>Delete</strong> anytime to move records into your safe <strong>Deleted / Archive</strong> folder.
+                <strong>Dual-Signature Contract &amp; Gate Pass:</strong> The <strong>Buyer signs first</strong>, then the <strong>Seller reviews and counter-signs</strong> to agree the fees. Once both signatures are complete, <strong>Proceed to Payment</strong> unlocks.
             </div>
             <div id="passes-list" class="space-y-3"></div>
         </section>
 
-        <!-- TAB: DELETED & ARCHIVED VAULT (KEEPS ALL DATA) -->
+        <!-- TAB: DELETED & ARCHIVED VAULT -->
         <section id="tab-deleted" class="hidden space-y-5">
             <div class="p-4 rounded-2xl bg-slate-100 border border-slate-300 text-xs text-slate-800 font-medium">
                 <strong>Safe Data Retention Folder:</strong> Every deleted listing and archived/deleted contract is kept right here with timestamps so no record is ever lost. You can restore any item back to live with one click.
@@ -482,7 +472,7 @@
         </div>
     </div>
 
-    <!-- SINGLE-SIGNATURE CONTRACT & GATE PASS MODAL -->
+    <!-- BUYER SIGNATURE CONTRACT MODAL -->
     <div id="deal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between sticky top-0">
@@ -575,40 +565,19 @@
             </div>
             <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium">
-                    <strong>Legal Notice:</strong> This summary outlines FlexBay UK's B2B trading framework. Both Buyers and Lenders must ensure their own commercial insurance and statutory licences remain valid. Independent legal/tax advice should be taken before high-value or specialist storage.
+                    <strong>Legal Notice:</strong> This summary outlines FlexBay UK's B2B trading framework. Both Buyers and Lenders must ensure their own commercial insurance and statutory licences remain valid.
                 </div>
                 <div>
                     <h4 class="font-extrabold text-slate-900 mb-1">1. Licence to Occupy (LTA 1954 Exclusion)</h4>
-                    <p>All pallet slots, cross-dock bays, and temporary spaces booked via FlexBay UK operate strictly as a <strong>short-term commercial Licence to Occupy</strong>, not a lease, and confer no security of tenure under <strong>Sections 24–28 of the Landlord and Tenant Act 1954</strong>.</p>
+                    <p>All pallet slots, cross-dock bays, and temporary spaces booked via FlexBay UK operate strictly as a <strong>short-term commercial Licence to Occupy</strong>, not a lease, under <strong>Sections 24–28 of the Landlord and Tenant Act 1954</strong>.</p>
                 </div>
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">2. Commercial Split, Payment &amp; 12-Month Non-Circumvention</h4>
-                    <p>Standard platform fee split is <strong>83% Lender payout / 17% FlexBay UK platform fee</strong> (excluding VAT). Users agree not to bypass FlexBay UK to contract directly with counterparties introduced through the exchange for <strong>12 months</strong> following the last introduction or booking.</p>
+                    <h4 class="font-extrabold text-slate-900 mb-1">2. Commercial Split &amp; 12-Month Non-Circumvention</h4>
+                    <p>Standard platform fee split is <strong>83% Lender payout / 17% FlexBay UK platform fee</strong> (excluding VAT). Users agree not to bypass FlexBay UK for <strong>12 months</strong> following the last introduction or booking.</p>
                 </div>
                 <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">3. UK VAT &amp; Invoicing (Value Added Tax Act 1994)</h4>
-                    <p>Listings marked <strong>VAT-Registered</strong> automatically apply <strong>20% UK VAT</strong> on top of the Ex-VAT space hire and forklift handling subtotal. Non-VAT-registered Lenders display 0% VAT. Buyers receive an itemised Gate Pass &amp; VAT summary for accounting records.</p>
-                </div>
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">4. Prohibited &amp; Regulated Commodities (Statutory Controls)</h4>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li><strong>Fireworks &amp; Explosives (Explosives Regulations 2014):</strong> Strictly prohibited on all FlexBay UK sites.</li>
-                        <li><strong>Alcohol (CEMA 1979, HMRC Notice 196 &amp; AWRS):</strong> Duty-suspended (bonded) alcohol is strictly banned outside HMRC-Approved Excise Warehouses.</li>
-                        <li><strong>Tobacco &amp; Vapes (HMRC Notice 476 &amp; Track &amp; Trace Regs 2019):</strong> Duty-suspended tobacco is strictly banned; duty-paid loads require specialist insurer endorsement.</li>
-                        <li><strong>Chemicals &amp; Dangerous Goods (COSHH 2002 / ADR / COMAH 2015):</strong> Permitted only on <em>Bunded COSHH / ADR Licensed</em> sites with valid Safety Data Sheets (SDS).</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">5. Insurance &amp; Liability</h4>
-                    <p>Lenders displaying the <strong>Insured Site</strong> badge have confirmed they hold active commercial warehousekeepers' or public liability insurance for their facility. Proof of cover may be requested during payout verification.</p>
-                </div>
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">6. Data Protection (UK GDPR, DPA 2018 &amp; PECR)</h4>
-                    <p>FlexBay UK processes business contact names, emails, HGV registration plates, and booking logs solely for contract fulfilment, site security, and statutory record-keeping.</p>
-                </div>
-                <div>
-                    <h4 class="font-extrabold text-slate-900 mb-1">7. Anti-Fraud (POCA 2002) &amp; Jurisdiction</h4>
-                    <p>Bookings include a <strong>2-hour HGV traffic grace window</strong>. Under the <strong>Proceeds of Crime Act 2002</strong>, FlexBay UK may freeze payouts and share audit logs with UK Police, NaVCIS, HMRC, and Border Force. Governed exclusively by the <strong>laws of England and Wales</strong>.</p>
+                    <h4 class="font-extrabold text-slate-900 mb-1">3. Data Protection &amp; Auto Log-Out</h4>
+                    <p>Sessions automatically sign out when the browser tab or page is closed to protect account and booking records against unauthorised access.</p>
                 </div>
             </div>
             <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 text-right">
@@ -662,6 +631,10 @@
             } catch (e) {
                 showToast('Browser storage is full or blocked.', 'error');
             }
+        }
+
+        function generateClientId() {
+            return 'CL-' + Math.floor(100000 + Math.random() * 900000);
         }
 
         function todayISO() {
@@ -719,6 +692,7 @@
                 workEl.classList.add('hidden');
                 loginEl.classList.remove('hidden');
                 navWorkBtn.classList.remove('hidden');
+                updateUserHeader();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -767,8 +741,17 @@
         }
 
         function updateCalculator() {
-            const pallets = parseInt(document.getElementById('calc-pallets').value, 10) || 1;
-            const days = parseInt(document.getElementById('calc-days').value, 10) || 1;
+            const palletsEl = document.getElementById('calc-pallets');
+            const daysEl = document.getElementById('calc-days');
+            const pallets = parseInt(palletsEl.value, 10) || 1;
+            const days = parseInt(daysEl.value, 10) || 1;
+
+            // Update visual track fill on both sliders
+            const pPct = ((pallets - 1) / (120 - 1)) * 100;
+            const dPct = ((days - 1) / (30 - 1)) * 100;
+            palletsEl.style.background = 'linear-gradient(to right, #059669 0%, #059669 ' + pPct + '%, #cbd5e1 ' + pPct + '%, #cbd5e1 100%)';
+            daysEl.style.background = 'linear-gradient(to right, #059669 0%, #059669 ' + dPct + '%, #cbd5e1 ' + dPct + '%, #cbd5e1 100%)';
+
             const spaceRate = days === 1 ? 4.50 : 1.25;
             const spaceCost = pallets * spaceRate * days;
             const liftCost = pallets * 2 * 8.00;
@@ -836,20 +819,26 @@
                     setAuthTab('login');
                     return;
                 }
-                const newUser = { email, password, company, role: authRole, createdAt: new Date().toISOString() };
+                const clientId = generateClientId();
+                const newUser = { clientId, email, password, company, role: authRole, createdAt: new Date().toISOString() };
                 users.push(newUser);
                 writeStore(STORAGE_KEYS.users, users);
-                writeStore(STORAGE_KEYS.session, { email: newUser.email, company: newUser.company, role: authRole });
-                showToast('Account created for ' + company + ' (' + authRole.toUpperCase() + ').');
+                writeStore(STORAGE_KEYS.session, { clientId, email: newUser.email, company: newUser.company, role: authRole });
+                showToast('Account created for ' + company + ' (' + clientId + ').');
                 openWorkspace(authRole === 'seller' ? 'lender' : 'search');
             } else {
-                const found = users.find(u => u.email === email && u.password === password);
-                if (!found) {
+                const foundIdx = users.findIndex(u => u.email === email && u.password === password);
+                if (foundIdx === -1) {
                     showToast('Invalid email or password. Register first if you are new.', 'error');
                     return;
                 }
-                writeStore(STORAGE_KEYS.session, { email: found.email, company: found.company, role: authRole });
-                showToast('Welcome back, ' + found.company + ' (' + authRole.toUpperCase() + ').');
+                if (!users[foundIdx].clientId) {
+                    users[foundIdx].clientId = generateClientId();
+                    writeStore(STORAGE_KEYS.users, users);
+                }
+                const found = users[foundIdx];
+                writeStore(STORAGE_KEYS.session, { clientId: found.clientId, email: found.email, company: found.company, role: authRole });
+                showToast('Welcome back, ' + found.company + ' (' + found.clientId + ').');
                 openWorkspace(authRole === 'seller' ? 'lender' : 'search');
             }
         }
@@ -858,19 +847,29 @@
             const session = readStore(STORAGE_KEYS.session, null);
             const badge = document.getElementById('active-user-badge');
             const logoutBtn = document.getElementById('nav-logout-btn');
+            const headerBar = document.getElementById('header-client-bar');
+            const headerRole = document.getElementById('header-client-role');
+            const headerId = document.getElementById('header-client-id');
+
             if (session) {
                 const roleText = session.role === 'seller' ? 'SELLER' : 'BUYER';
-                badge.textContent = roleText + ' · ' + session.company + ' · ' + session.email;
+                const cId = session.clientId || 'CL-GUEST';
+                badge.textContent = roleText + ' · ' + cId + ' · ' + session.company + ' · ' + session.email;
+                headerRole.textContent = roleText + ' LOGGED IN';
+                headerRole.className = 'text-[10px] font-black uppercase tracking-wider ' + (session.role === 'seller' ? 'text-emerald-700' : 'text-blue-700');
+                headerId.textContent = 'ID: ' + cId;
+                headerBar.classList.remove('hidden');
                 logoutBtn.classList.remove('hidden');
             } else {
                 badge.textContent = 'Guest Mode (Sign in to save account details)';
+                headerBar.classList.add('hidden');
                 logoutBtn.classList.add('hidden');
             }
         }
 
         function logoutUser() {
             localStorage.removeItem(STORAGE_KEYS.session);
-            showToast('Signed out.');
+            showToast('Logged out safely.');
             updateUserHeader();
             showStage('login');
         }
@@ -926,18 +925,13 @@
             switchWorkspaceTab('search');
         }
 
-        // Soft-delete listing into Deleted / Archive folder (never loses data)
         function deleteListing(listingId) {
             const listings = readStore(STORAGE_KEYS.listings, []);
             const found = listings.find(l => l.id === listingId);
             if (!found) return;
             const remaining = listings.filter(l => l.id !== listingId);
             const deletedListings = readStore(STORAGE_KEYS.deletedListings, []);
-            deletedListings.unshift({
-                ...found,
-                deletedAt: new Date().toLocaleString('en-GB'),
-                archiveReason: 'Deleted'
-            });
+            deletedListings.unshift({ ...found, deletedAt: new Date().toLocaleString('en-GB'), archiveReason: 'Deleted' });
             writeStore(STORAGE_KEYS.listings, remaining);
             writeStore(STORAGE_KEYS.deletedListings, deletedListings);
             renderListings();
@@ -1020,7 +1014,6 @@
             }).join('');
         }
 
-        // Two-way Protected In-App Messaging
         function openMessageModal(listingId, fallbackSite, fallbackLocation) {
             const listings = readStore(STORAGE_KEYS.listings, []);
             const found = listings.find(l => l.id === listingId);
@@ -1088,7 +1081,6 @@
             `).join('');
         }
 
-        // Single-Signature Contract & Gate Pass
         function openDealModal(listingId) {
             const listings = readStore(STORAGE_KEYS.listings, []);
             const found = listings.find(l => l.id === listingId);
@@ -1223,7 +1215,6 @@
             passes[idx].status = 'READY_FOR_PAYMENT';
             writeStore(STORAGE_KEYS.passes, passes);
 
-            // Post completed contract & printable Gate Pass notice to Messages inbox
             const p = passes[idx];
             const messages = readStore(STORAGE_KEYS.messages, []);
             messages.unshift({
@@ -1245,7 +1236,7 @@
             renderMessages();
         }
 
-        function proceedToPayment(dealId) {
+        async function proceedToPayment(dealId) {
             const passes = readStore(STORAGE_KEYS.passes, []);
             const p = passes.find(x => x.dealId === dealId);
             if (!p) return;
@@ -1253,21 +1244,42 @@
                 showToast('Both Buyer and Seller must sign before payment.', 'error');
                 return;
             }
-            showToast('Both signatures verified for ' + dealId + ' (£' + p.total.toFixed(2) + '). Ready for Stripe Checkout once connected.');
+            if (p.paid) {
+                showToast(dealId + ' is already paid. Ready to print your Gate Pass.');
+                return;
+            }
+            const totalPence = Math.round(p.total * 100);
+            const vatPence = Math.round(p.vat * 100);
+            showToast('Connecting to Stripe Checkout for ' + dealId + '...');
+            try {
+                const res = await fetch('/.netlify/functions/create-checkout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        dealId: p.dealId,
+                        siteName: p.siteName,
+                        totalPence,
+                        vatPence,
+                        lenderStripeAccountId: p.lenderStripeAccountId || ''
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.url) {
+                    throw new Error(data.error || 'Checkout session could not be created.');
+                }
+                window.location.href = data.url;
+            } catch (err) {
+                showToast('Stripe error: ' + err.message, 'error');
+            }
         }
 
-        // Archive or Soft-Delete Contract/Pass (all data kept in Deleted / Archive folder)
         function movePassToDeleted(dealId, reason) {
             const passes = readStore(STORAGE_KEYS.passes, []);
             const found = passes.find(x => x.dealId === dealId);
             if (!found) return;
             const remaining = passes.filter(x => x.dealId !== dealId);
             const deletedPasses = readStore(STORAGE_KEYS.deletedPasses, []);
-            deletedPasses.unshift({
-                ...found,
-                deletedAt: new Date().toLocaleString('en-GB'),
-                archiveReason: reason || 'Deleted'
-            });
+            deletedPasses.unshift({ ...found, deletedAt: new Date().toLocaleString('en-GB'), archiveReason: reason || 'Deleted' });
             writeStore(STORAGE_KEYS.passes, remaining);
             writeStore(STORAGE_KEYS.deletedPasses, deletedPasses);
             renderPasses();
@@ -1310,6 +1322,10 @@
                     : isFullySigned
                         ? `<button type="button" onclick="proceedToPayment('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Proceed to Payment</button>`
                         : `<button type="button" onclick="openSellerSignModal('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Seller Sign</button>`;
+
+                return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="text-xs font-black text-emerald-700">${p.dealId} &middot; ${p.issuedAt}</span>
                             ${statusBadge}
@@ -1445,11 +1461,17 @@
             document.getElementById('legal-modal').classList.add('hidden');
         }
 
+        // Auto log-out when user leaves or closes the page (prevents data exposure on shared devices)
+        function autoLogoutOnLeave() {
+            localStorage.removeItem(STORAGE_KEYS.session);
+        }
+        window.addEventListener('beforeunload', autoLogoutOnLeave);
+        window.addEventListener('pagehide', autoLogoutOnLeave);
+
         window.addEventListener('DOMContentLoaded', () => {
             updateCalculator();
             updateUserHeader();
 
-            // Handle Stripe Checkout return (?paid=DEAL-XXXXXX or ?cancelled=DEAL-XXXXXX)
             const params = new URLSearchParams(window.location.search);
             const paidDealId = params.get('paid');
             const cancelledDealId = params.get('cancelled');
