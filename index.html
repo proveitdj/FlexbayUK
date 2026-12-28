@@ -399,6 +399,15 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1">Private Admin Email (Never shown publicly)</label>
                     <input id="lnd-email" type="email" required placeholder="bookings@yourwarehouse.co.uk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
+                <div class="sm:col-span-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                        <label for="lnd-stripe-id" class="block text-xs font-bold text-emerald-950 mb-1">Seller Bank Payout — Stripe Account ID (for your 83% payouts)</label>
+                        <input id="lnd-stripe-id" type="text" placeholder="e.g. acct_1Pxyz... (optional while testing)" class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div class="text-[11px] text-emerald-900 sm:max-w-[220px] leading-snug">
+                        Sellers paste their Stripe Connect Express <strong>acct_...</strong> ID here so Stripe automatically sends <strong>83%</strong> straight to their UK bank account.
+                    </div>
+                </div>
                 <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
                     <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
                         <input id="lnd-insured" type="checkbox" checked class="rounded text-emerald-600">
@@ -902,6 +911,7 @@
                 availableFrom: document.getElementById('lnd-from').value || todayISO(),
                 availableTo: document.getElementById('lnd-to').value || '',
                 privateEmail: document.getElementById('lnd-email').value.trim() || (session ? session.email : ''),
+                lenderStripeAccountId: (document.getElementById('lnd-stripe-id').value || '').trim(),
                 policy: document.getElementById('lnd-commodity-policy').value,
                 verified,
                 vatRegistered: document.getElementById('lnd-vat').checked,
@@ -1164,6 +1174,7 @@
                 subtotal,
                 vat,
                 total,
+                lenderStripeAccountId: found.lenderStripeAccountId || '',
                 buyerSignature: sig,
                 signedAt: new Date().toLocaleString('en-GB'),
                 sellerSignature: '',
