@@ -12,7 +12,7 @@ exports.handler = async (event) => {
     const exVatPence = totalPence - (vatPence || 0);
     const platformFeePence = Math.round(exVatPence * 0.17);
 
-    const session = await stripe.checkout.sessions.create({
+    const sessionConfig = {
       mode: 'payment',
       payment_method_types: ['card'],
       line_items: [
@@ -27,15 +27,21 @@ exports.handler = async (event) => {
           quantity: 1,
         },
       ],
-      payment_intent_data: {
+      success_url: `https://flexbayuk.netlify.app/?paid=${dealId}`,
+      cancel_url: `https://flexbayuk.netlify.app/?cancelled=${dealId}`,
+    };
+
+    // Only apply the 83% / 17% Connect split if the Seller supplied a real acct_... ID
+    if (lenderStripeAccountId && lenderStripeAccountId.trim().startsWith('acct_')) {
+      sessionConfig.payment_intent_data = {
         application_fee_amount: platformFeePence,
         transfer_data: {
-          destination: lenderStripeAccountId, // Lender's acct_... ID
+          destination: lenderStripeAccountId.trim(),
         },
-      },
-      success_url: `https://flexbayuk.co.uk/?paid=${dealId}`,
-      cancel_url: `https://flexbayuk.co.uk/?cancelled=${dealId}`,
-    });
+      };
+    }
+
+    const session = await stripe.checkout.sessions.create(sessionConfig);
 
     return {
       statusCode: 200,
