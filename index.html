@@ -1011,12 +1011,12 @@
         }
 
         // Two-way Protected In-App Messaging
-        function openMessageModal(listingId) {
+        function openMessageModal(listingId, fallbackSite, fallbackLocation) {
             const listings = readStore(STORAGE_KEYS.listings, []);
             const found = listings.find(l => l.id === listingId);
-            if (!found) return;
-            activeMsgListingId = listingId;
-            document.getElementById('msg-modal-subtitle').textContent = found.name + ' (' + found.location + ')';
+            activeMsgListingId = listingId || '';
+            const siteLabel = found ? (found.name + ' (' + found.location + ')') : ((fallbackSite || 'Warehouse Enquiry') + (fallbackLocation ? ' (' + fallbackLocation + ')' : ''));
+            document.getElementById('msg-modal-subtitle').textContent = siteLabel;
             document.getElementById('msg-body').value = '';
             document.getElementById('message-modal').classList.remove('hidden');
         }
@@ -1034,12 +1034,13 @@
             const rawBody = document.getElementById('msg-body').value.trim();
             const safeBody = maskContactDetails(rawBody);
             const wasMasked = safeBody !== rawBody;
+            const subtitle = document.getElementById('msg-modal-subtitle').textContent || 'Warehouse Enquiry';
 
             const messages = readStore(STORAGE_KEYS.messages, []);
             messages.unshift({
                 id: 'MSG-' + Math.floor(100000 + Math.random() * 900000),
-                listingId: found ? found.id : '',
-                siteName: found ? found.name : 'Warehouse Enquiry',
+                listingId: found ? found.id : (activeMsgListingId || ''),
+                siteName: found ? found.name : subtitle.split(' (')[0],
                 location: found ? found.location : '',
                 sender: session ? (session.company + ' (' + (session.role || 'buyer').toUpperCase() + ')') : 'Guest User',
                 body: safeBody,
@@ -1060,15 +1061,18 @@
                 return;
             }
             container.innerHTML = messages.map(m => `
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+                <div class="bg-white rounded-2xl border ${m.completedDealId ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} p-4 shadow-sm space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="text-xs font-black text-slate-900">${m.siteName} <span class="font-semibold text-slate-500">&middot; ${m.location}</span></div>
+                        <div class="text-xs font-black text-slate-900">${m.siteName} ${m.location ? '<span class="font-semibold text-slate-500">&middot; ' + m.location + '</span>' : ''}</div>
                         <div class="text-[11px] font-semibold text-slate-500">${m.sentAt}</div>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-700">${m.body}</p>
-                    <div class="flex items-center justify-between gap-2 pt-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <div class="text-[11px] font-bold text-emerald-700">From: ${m.sender}${m.wasMasked ? ' · Contact info auto-redacted' : ''}</div>
-                        ${m.listingId ? `<button type="button" onclick="openMessageModal('${m.listingId}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold">Reply</button>` : ''}
+                        <div class="flex items-center gap-2">
+                            ${m.completedDealId ? `<button type="button" onclick="printSinglePass('${m.completedDealId}')" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold">Print Gate Pass</button>` : ''}
+                            <button type="button" onclick="openMessageModal('${m.listingId || ''}', '${String(m.siteName || '').replace(/'/g, "\\'")}', '${String(m.location || '').replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold">Reply</button>
+                        </div>
                     </div>
                 </div>
             `).join('');
@@ -1207,9 +1211,27 @@
             passes[idx].sellerSignedAt = new Date().toLocaleString('en-GB');
             passes[idx].status = 'READY_FOR_PAYMENT';
             writeStore(STORAGE_KEYS.passes, passes);
+
+            // Post completed contract & printable Gate Pass notice to Messages inbox
+            const p = passes[idx];
+            const messages = readStore(STORAGE_KEYS.messages, []);
+            messages.unshift({
+                id: 'MSG-' + Math.floor(100000 + Math.random() * 900000),
+                listingId: '',
+                completedDealId: p.dealId,
+                siteName: p.siteName + ' (' + p.dealId + ')',
+                location: p.location,
+                sender: 'FlexBay UK (COMPLETED)',
+                body: 'Completed! Both Buyer (' + (p.buyerSignature || '—') + ') and Seller (' + p.sellerSignature + ') have signed and agreed to £' + p.total.toFixed(2) + '. Your printable Gate Pass is ready below.',
+                wasMasked: false,
+                sentAt: new Date().toLocaleString('en-GB')
+            });
+            writeStore(STORAGE_KEYS.messages, messages);
+
             closeSellerSignModal();
-            showToast('Both signatures complete on ' + passes[idx].dealId + '! Proceed to payment unlocked.');
+            showToast('Both signatures complete on ' + p.dealId + '! Added to Messages & Contracts.');
             renderPasses();
+            renderMessages();
         }
 
         function proceedToPayment(dealId) {
@@ -1250,6 +1272,20 @@
             const passes = readStore(STORAGE_KEYS.passes, []);
             const { deletedAt, archiveReason, ...clean } = found;
             passes.unshift(clean);
+            writeStore(STORAGE_KEYS.deletedPasses, remaining);
+            writeStore(STORAGE_KEYS.passes, passes);
+            renderPasses();
+            renderDeletedFolder();
+            showToast('Restored ' + dealId + ' back to Contracts & Passes.');
+        }
+
+        function renderPasses() {
+            const container = document.getElementById('passes-list');
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            if (passes.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No active contracts or Gate Passes yet. Book a warehouse card to create a contract.</div>';
+                return;
+            }
             container.innerHTML = passes.map(p => {
                 const isFullySigned = Boolean(p.buyerSignature && p.sellerSignature);
                 const statusBadge = isFullySigned
