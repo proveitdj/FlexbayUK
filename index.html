@@ -703,6 +703,14 @@
         }
 
         function switchWorkspaceTab(tab) {
+            const session = readStore(STORAGE_KEYS.session, null);
+            const role = session ? session.role : 'buyer';
+            if (role === 'buyer' && tab === 'lender') {
+                tab = 'search';
+            }
+            if (role === 'seller' && tab === 'search') {
+                tab = 'lender';
+            }
             ['search', 'lender', 'messages', 'passes', 'deleted'].forEach(t => {
                 document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById('tab-btn-' + t);
@@ -710,6 +718,8 @@
                     ? 'px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold transition'
                     : 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition';
             });
+            document.getElementById('tab-btn-search').classList.toggle('hidden', role === 'seller');
+            document.getElementById('tab-btn-lender').classList.toggle('hidden', role === 'buyer');
             if (tab === 'search') renderListings();
             if (tab === 'lender') {
                 const fromInput = document.getElementById('lnd-from');
@@ -957,6 +967,8 @@
         function renderListings() {
             const container = document.getElementById('listings-grid');
             const kw = (document.getElementById('search-keyword').value || '').trim().toLowerCase();
+            const session = readStore(STORAGE_KEYS.session, null);
+            const isSeller = session && session.role === 'seller';
             let listings = readStore(STORAGE_KEYS.listings, []);
 
             if (kw) {
@@ -973,8 +985,8 @@
             if (listings.length === 0) {
                 container.innerHTML = '<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">' +
                     '<div class="font-black text-slate-900 text-base mb-1">No matching warehouses found</div>' +
-                    '<p class="text-xs text-slate-500 mb-4">Publish a real UK warehouse space to start receiving protected enquiries and bookings.</p>' +
-                    '<button type="button" onclick="switchWorkspaceTab(\'lender\')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ List Warehouse Space</button>' +
+                    '<p class="text-xs text-slate-500 mb-4">' + (isSeller ? 'Publish a real UK warehouse space to start receiving protected enquiries and bookings.' : 'Try another town, postcode, or motorway corridor.') + '</p>' +
+                    (isSeller ? '<button type="button" onclick="switchWorkspaceTab(\'lender\')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">+ List Warehouse Space</button>' : '') +
                     '</div>';
                 return;
             }
@@ -990,7 +1002,7 @@
                                 ${l.verified ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; INSURED SITE</span>' : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Standard Listing</span>'}
                                 <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[10px] font-bold">${policyLabel(l.policy)}</span>
                             </div>
-                            <button type="button" onclick="deleteListing('${l.id}')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-red-600 hover:bg-red-50 transition shrink-0" title="Move to Deleted / Archive">Delete</button>
+                            ${isSeller ? `<button type="button" onclick="deleteListing('${l.id}')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-red-600 hover:bg-red-50 transition shrink-0" title="Move to Deleted / Archive">Delete</button>` : ''}
                         </div>
                         <div class="cursor-pointer space-y-1" onclick="openMessageModal('${l.id}')">
                             <h3 class="font-black text-slate-900 text-base">${l.name}</h3>
@@ -1006,7 +1018,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <button type="button" onclick="openMessageModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Message</button>
-                            <button type="button" onclick="openDealModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Book &amp; Contract</button>
+                            ${!isSeller ? `<button type="button" onclick="openDealModal('${l.id}')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Book &amp; Contract</button>` : ''}
                         </div>
                     </div>
                 </article>
@@ -1305,6 +1317,9 @@
         function renderPasses() {
             const container = document.getElementById('passes-list');
             const passes = readStore(STORAGE_KEYS.passes, []);
+            const session = readStore(STORAGE_KEYS.session, null);
+            const isSeller = session && session.role === 'seller';
+
             if (passes.length === 0) {
                 container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No active contracts or Gate Passes yet. Book a warehouse card to create a contract.</div>';
                 return;
@@ -1314,14 +1329,20 @@
                 const statusBadge = p.paid
                     ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">&#10003; PAID · GATE PASS UNLOCKED</span>'
                     : isFullySigned
-                        ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; BOTH SIGNED · READY TO PAY</span>'
+                        ? (isSeller
+                            ? '<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold">AWAITING BUYER PAYMENT</span>'
+                            : '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; BOTH SIGNED · READY TO PAY</span>')
                         : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">AWAITING SELLER SIGNATURE</span>';
 
                 const actionBtn = p.paid
                     ? `<button type="button" onclick="printSinglePass('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Paid · Print Pass</button>`
                     : isFullySigned
-                        ? `<button type="button" onclick="proceedToPayment('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Proceed to Payment</button>`
-                        : `<button type="button" onclick="openSellerSignModal('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Seller Sign</button>`;
+                        ? (isSeller
+                            ? `<span class="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold">Waiting for Buyer to Pay</span>`
+                            : `<button type="button" onclick="proceedToPayment('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Proceed to Payment</button>`)
+                        : (isSeller
+                            ? `<button type="button" onclick="openSellerSignModal('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Seller Sign</button>`
+                            : `<span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">Waiting for Seller to Sign</span>`);
 
                 return `
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
