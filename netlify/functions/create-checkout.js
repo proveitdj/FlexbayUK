@@ -14,6 +14,7 @@ exports.handler = async (event) => {
 
     const sessionConfig = {
       mode: 'payment',
+      managed_payments: { enabled: false },
       line_items: [
         {
           price_data: {
