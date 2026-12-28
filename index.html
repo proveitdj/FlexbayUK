@@ -428,7 +428,7 @@
         <!-- TAB: CONTRACTS & GATE PASSES -->
         <section id="tab-passes" class="hidden space-y-4">
             <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-900 font-medium">
-                <strong>Single-Signature Contract &amp; Gate Pass:</strong> One digital signature locks in the booking terms. <em>Note: Online Stripe card payments are not connected yet.</em> Use <strong>Archive</strong> or <strong>Delete</strong> to move old records into your safe <strong>Deleted / Archive</strong> folder (all data is kept).
+                <strong>Dual-Signature Contract &amp; Gate Pass:</strong> The <strong>Buyer signs first</strong>, then the <strong>Seller reviews and counter-signs</strong> to agree the fees. Once both signatures are complete, <strong>Proceed to Payment</strong> unlocks. Use <strong>Archive</strong> or <strong>Delete</strong> anytime to move records into your safe <strong>Deleted / Archive</strong> folder.
             </div>
             <div id="passes-list" class="space-y-3"></div>
         </section>
@@ -520,7 +520,35 @@
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeDealModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Cancel</button>
-                    <button type="submit" id="deal-submit-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Sign &amp; Save Gate Pass</button>
+                    <button type="submit" id="deal-submit-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Sign (Buyer) &amp; Send to Seller</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SELLER COUNTER-SIGNATURE MODAL -->
+    <div id="seller-sign-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-black text-sm sm:text-base">Seller Counter-Signature</h3>
+                    <p id="seller-sign-subtitle" class="text-[11px] text-emerald-300 font-semibold"></p>
+                </div>
+                <button type="button" onclick="closeSellerSignModal()" class="text-white/70 hover:text-white font-bold text-xl leading-none">&times;</button>
+            </div>
+            <form onsubmit="submitSellerSignature(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+                <div id="seller-sign-summary" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+                <label class="flex items-start gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                    <input id="seller-agree-check" type="checkbox" required class="mt-0.5 rounded text-emerald-600">
+                    <span>I agree to the stated booking terms, total fees (83% Seller payout / 17% FlexBay UK fee), and Licence to Occupy.</span>
+                </label>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Seller Digital Signature (Type Full Name)</label>
+                    <input id="seller-sig-input" type="text" required placeholder="e.g. Jane Doe" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm italic focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeSellerSignModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Agree Fees &amp; Counter-Sign</button>
                 </div>
             </form>
         </div>
@@ -608,6 +636,7 @@
         let quickFilter = 'ALL';
         let activeDealListingId = null;
         let activeMsgListingId = null;
+        let activeSellerSignDealId = null;
 
         function readStore(key, fallback) {
             try {
@@ -1133,6 +1162,9 @@
                 total,
                 buyerSignature: sig,
                 signedAt: new Date().toLocaleString('en-GB'),
+                sellerSignature: '',
+                sellerSignedAt: '',
+                status: 'AWAITING_SELLER',
                 issuedAt: new Date().toLocaleString('en-GB')
             };
 
@@ -1140,8 +1172,55 @@
             passes.unshift(contract);
             writeStore(STORAGE_KEYS.passes, passes);
             closeDealModal();
-            showToast('Contract signed & Gate Pass saved: ' + contract.dealId);
+            showToast('Buyer signed ' + contract.dealId + '. Awaiting Seller counter-signature.');
             switchWorkspaceTab('passes');
+        }
+
+        function openSellerSignModal(dealId) {
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            const found = passes.find(x => x.dealId === dealId);
+            if (!found) return;
+            activeSellerSignDealId = dealId;
+            document.getElementById('seller-sign-subtitle').textContent = found.dealId + ' · ' + found.siteName;
+            document.getElementById('seller-sign-summary').innerHTML = `
+                <div><strong>HGV:</strong> ${found.hgv} &middot; ${found.pallets} pallets &middot; ${found.days} day(s)</div>
+                <div><strong>Fees:</strong> Total £${found.total.toFixed(2)} (Ex-VAT £${found.subtotal.toFixed(2)} + VAT £${found.vat.toFixed(2)})</div>
+                <div><strong>Buyer Signed:</strong> <em>${found.buyerSignature || '—'}</em></div>
+            `;
+            document.getElementById('seller-agree-check').checked = false;
+            document.getElementById('seller-sig-input').value = '';
+            document.getElementById('seller-sign-modal').classList.remove('hidden');
+        }
+
+        function closeSellerSignModal() {
+            document.getElementById('seller-sign-modal').classList.add('hidden');
+            activeSellerSignDealId = null;
+        }
+
+        function submitSellerSignature(e) {
+            e.preventDefault();
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            const idx = passes.findIndex(x => x.dealId === activeSellerSignDealId);
+            if (idx === -1) return;
+            const sig = document.getElementById('seller-sig-input').value.trim();
+            passes[idx].sellerSignature = sig;
+            passes[idx].sellerSignedAt = new Date().toLocaleString('en-GB');
+            passes[idx].status = 'READY_FOR_PAYMENT';
+            writeStore(STORAGE_KEYS.passes, passes);
+            closeSellerSignModal();
+            showToast('Both signatures complete on ' + passes[idx].dealId + '! Proceed to payment unlocked.');
+            renderPasses();
+        }
+
+        function proceedToPayment(dealId) {
+            const passes = readStore(STORAGE_KEYS.passes, []);
+            const p = passes.find(x => x.dealId === dealId);
+            if (!p) return;
+            if (!p.sellerSignature) {
+                showToast('Both Buyer and Seller must sign before payment.', 'error');
+                return;
+            }
+            showToast('Both signatures verified for ' + dealId + ' (£' + p.total.toFixed(2) + '). Ready for Stripe Checkout once connected.');
         }
 
         // Archive or Soft-Delete Contract/Pass (all data kept in Deleted / Archive folder)
@@ -1171,32 +1250,30 @@
             const passes = readStore(STORAGE_KEYS.passes, []);
             const { deletedAt, archiveReason, ...clean } = found;
             passes.unshift(clean);
-            writeStore(STORAGE_KEYS.deletedPasses, remaining);
-            writeStore(STORAGE_KEYS.passes, passes);
-            renderPasses();
-            renderDeletedFolder();
-            showToast('Restored ' + dealId + ' back to Contracts & Passes.');
-        }
+            container.innerHTML = passes.map(p => {
+                const isFullySigned = Boolean(p.buyerSignature && p.sellerSignature);
+                const statusBadge = isFullySigned
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; BOTH SIGNED · READY TO PAY</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">AWAITING SELLER SIGNATURE</span>';
 
-        function renderPasses() {
-            const container = document.getElementById('passes-list');
-            const passes = readStore(STORAGE_KEYS.passes, []);
-            if (passes.length === 0) {
-                container.innerHTML = '<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">No active contracts yet. Click <strong>Book &amp; Contract</strong> on any warehouse listing to sign and save a Gate Pass.</div>';
-                return;
-            }
-            container.innerHTML = passes.map(p => `
+                const actionBtn = isFullySigned
+                    ? `<button type="button" onclick="proceedToPayment('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Proceed to Payment</button>`
+                    : `<button type="button" onclick="openSellerSignModal('${p.dealId}')" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Seller Sign</button>`;
+
+                return `
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="text-xs font-black text-emerald-700">${p.dealId} &middot; ${p.issuedAt}</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#10003; SIGNED</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Stripe Not Set Up Yet</span>
+                            ${statusBadge}
                         </div>
                         <div class="font-black text-slate-900 text-base">${p.siteName}</div>
                         <div class="text-xs text-slate-600">${p.location} &middot; Start: <strong>${p.startDate || 'Flexible'}</strong> &middot; HGV: <strong>${p.hgv}</strong> &middot; ${p.pallets} pallets &middot; ${p.days} day(s)</div>
                         <div class="text-[11px] text-slate-500">Cargo: ${p.cargo}</div>
-                        <div class="text-[11px] text-slate-600 pt-0.5"><strong>Signed by:</strong> <em>${p.buyerSignature || '—'}</em></div>
+                        <div class="text-[11px] text-slate-600 pt-0.5 flex flex-wrap gap-x-4 gap-y-1">
+                            <span><strong>Buyer:</strong> <em>${p.buyerSignature || '—'}</em></span>
+                            <span><strong>Seller:</strong> <em>${p.sellerSignature || 'Pending'}</em></span>
+                        </div>
                     </div>
                     <div class="text-left sm:text-right shrink-0 space-y-2">
                         <div>
@@ -1204,13 +1281,15 @@
                             <div class="text-[11px] text-slate-500">Ex-VAT £${p.subtotal.toFixed(2)} + VAT £${p.vat.toFixed(2)}</div>
                         </div>
                         <div class="flex flex-wrap sm:justify-end gap-2">
+                            ${actionBtn}
                             <button type="button" onclick="printSinglePass('${p.dealId}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Print</button>
                             <button type="button" onclick="movePassToDeleted('${p.dealId}', 'Archived')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold">Archive</button>
                             <button type="button" onclick="movePassToDeleted('${p.dealId}', 'Deleted')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">Delete</button>
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function renderDeletedFolder() {
@@ -1291,10 +1370,17 @@
                         <div><span style="font-weight: 700; color: #475569;">Agreed Card Terms:</span> ${p.cardTerms || 'Standard FlexBay UK Terms'}</div>
                         <div style="margin-top: 4px;"><span style="font-weight: 700; color: #475569;">Declared Cargo:</span> ${p.cargo}</div>
                     </div>
-                    <div style="margin-bottom: 20px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px;">
-                        <div style="font-weight: 700; color: #64748b;">Authorised Digital Signature</div>
-                        <div style="font-style: italic; font-size: 16px; font-weight: 700; margin-top: 2px;">${p.buyerSignature || '—'}</div>
-                        <div style="font-size: 10px; color: #64748b;">Signed: ${p.signedAt || p.issuedAt}</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; font-size: 12px;">
+                        <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px;">
+                            <div style="font-weight: 700; color: #64748b;">Buyer Digital Signature</div>
+                            <div style="font-style: italic; font-size: 16px; font-weight: 700; margin-top: 2px;">${p.buyerSignature || '—'}</div>
+                            <div style="font-size: 10px; color: #64748b;">Signed: ${p.signedAt || p.issuedAt}</div>
+                        </div>
+                        <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px;">
+                            <div style="font-weight: 700; color: #64748b;">Seller Digital Signature</div>
+                            <div style="font-style: italic; font-size: 16px; font-weight: 700; margin-top: 2px;">${p.sellerSignature || 'Pending'}</div>
+                            <div style="font-size: 10px; color: #64748b;">${p.sellerSignedAt ? 'Signed: ' + p.sellerSignedAt : 'Awaiting Seller Counter-Signature'}</div>
+                        </div>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #e2e8f0; padding-top: 16px;">
                         <div style="font-size: 12px; color: #475569;">Ex-VAT: £${p.subtotal.toFixed(2)} &middot; UK VAT: £${p.vat.toFixed(2)}</div>
